@@ -13,7 +13,7 @@
   'use strict';
   if (w.VVBot) return;
 
-  var LIVE = 0;
+  var LIVE = 1;
   var SB = 'https://nyyvsdkumxvuwimmucdb.supabase.co';
   var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55eXZzZGt1bXh2dXdpbW11Y2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM3MzY5OTQsImV4cCI6MjA1OTMxMjk5NH0.7m7R_8mBhp7X8itl5cR81xbX2AjJUm2SIPR0FUv6ouU';
   var TEAM = ['andrew@victoryvisionai.com', 'glaze@vvdoh.com', 'glaze@equitablecap.com'];
@@ -31,8 +31,8 @@
   };
 
   var HOOK = 'https://victoryvision.app.n8n.cloud/webhook/bot/chat';
-  var URLS = { profile: '/companyprofile', drafts: '/messages', deals: '/deals', gmail: '/settings', contacts: '/contacts', campaign: '/campaigns', ai: '/ai' };
-  var NAMES = { profile: 'Review my profile', drafts: 'Open my drafts', deals: 'See my deals', gmail: 'Connect Gmail', contacts: 'Add contacts', campaign: 'Launch a campaign', ai: 'See my top move' };
+  var URLS = { replies: '/messages', meeting: '/meetings', calrissian: '/calrissian', gold: '/calrissian', profile: '/companyprofile', drafts: '/messages', deals: '/deals', gmail: '/settings', contacts: '/contacts', campaign: '/campaigns', ai: '/ai' };
+  var NAMES = { replies: 'Open my replies', meeting: 'Prep my meeting', calrissian: 'Open Calrissian', gold: 'Review Gold signals', profile: 'Review my profile', drafts: 'Open my drafts', deals: 'See my deals', gmail: 'Connect Gmail', contacts: 'Add contacts', campaign: 'Launch a campaign', ai: 'See my top move' };
 
   function qs(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : null; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
