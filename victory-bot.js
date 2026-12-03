@@ -1,6 +1,6 @@
 /* Victory Bot: the in-app guide, shared by every member page.
  *
- * Shows the one or two next actions for the signed-in member (victory_bot_next), scrolls them across the chest
+ * Shows up to four next actions for the signed-in member (victory_bot_next), each with short bullets (who wrote, which meetings), scrolls them across the chest
  * plate, and takes the member there in two clicks: the bullet opens the page, then the button to press lights up.
  * Also records page visits (victory_bot_event). A link with ?vb=<key> (from the bot or an email) lights up the
  * same button on arrival.
@@ -165,14 +165,16 @@
     '.vvbot-chest span{display:inline-block;white-space:nowrap;padding-left:100%;animation:vvbotTick 9s linear infinite}' +
     '@keyframes vvbotTick{from{transform:translateX(0)}to{transform:translateX(-100%)}}' +
     '@keyframes vvbotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}' +
-    '.vvbot-card{position:relative;background:#fff;border:2px solid ' + NAVY + ';border-radius:10px;padding:10px 12px 8px;width:290px;max-width:calc(100vw - 30px);margin-bottom:22px;box-shadow:0 6px 18px rgba(0,0,0,.3);text-align:left}' +
+    '.vvbot-card{position:relative;background:#fff;border:2px solid ' + NAVY + ';border-radius:10px;padding:10px 12px 8px;width:340px;max-width:calc(100vw - 30px);max-height:calc(100vh - 40px);overflow-y:auto;margin-bottom:22px;box-shadow:0 6px 18px rgba(0,0,0,.3);text-align:left}' +
     '.vvbot-hot .vvbot-card{border-color:' + RED + '}' +
     '.vvbot-h{cursor:grab;touch-action:none;user-select:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:' + RED + ';margin:0 18px 6px 0}' +
-    '.vvbot-go{display:flex;gap:8px;align-items:center;padding:7px 8px;margin:0 -4px;border-radius:7px;text-decoration:none;color:' + NAVY + '}' +
+    '.vvbot-go{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;margin:0 -4px;border-radius:7px;text-decoration:none;color:' + NAVY + '}' +
     '.vvbot-go:hover{background:#EEF2F8}' +
     '.vvbot-n{flex:none;width:20px;height:20px;border-radius:50%;background:' + NAVY + ';color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}' +
     '.vvbot-go b{display:block;font-size:14px;font-weight:700;line-height:1.2;color:' + NAVY + '}' +
     '.vvbot-go i{display:block;font-style:normal;font-size:12px;line-height:1.3;color:#5E6876}' +
+    '.vvbot-ul{list-style:disc;margin:4px 0 2px;padding-left:15px;font-size:12px;line-height:1.35;color:#1B2433}' +
+    '.vvbot-ul li{margin:2px 0}' +
     '.vvbot-f{font-size:11px;color:#5E6876;margin-top:5px}' +
     '.vvbot-x{position:absolute;top:4px;right:6px;border:0;background:none;font-size:18px;line-height:1;color:#5E6876;cursor:pointer;padding:2px 4px}' +
     '.vvbot-target{outline:3px solid ' + RED + '!important;outline-offset:3px!important;animation:vvbotPulse 1.2s ease-in-out infinite!important}' +
@@ -286,7 +288,7 @@
     var dur = Math.max(7, Math.round(acts.map(function (a) { return a.label + ', ' + (a.sub || ''); }).join('   ').length * 0.22));
     var items = acts.map(function (a, i) {
       return '<a class="vvbot-go" href="' + esc(a.url) + '?vb=' + esc(a.key) + '" data-key="' + esc(a.key) + '" data-url="' + esc(a.url) + '">' +
-        '<span class="vvbot-n">' + (i + 1) + '</span><span><b>' + esc(fix(a.label)) + '</b><i>' + esc(a.sub || '') + '</i></span></a>';
+        '<span class="vvbot-n">' + (i + 1) + '</span><span><b>' + esc(fix(a.label)) + '</b><i>' + esc(a.sub || '') + '</i>' + ((a.items && a.items.length) ? '<ul class="vvbot-ul">' + a.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</span></a>';
     }).join('');
     var box = d.createElement('div');
     box.id = 'vvbot'; if (u >= 3) box.className = 'vvbot-hot';
