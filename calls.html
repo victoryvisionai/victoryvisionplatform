@@ -73,13 +73,14 @@ tr.sel td{background:#e8f2ff}
 
 <div class="wrap">
 <h1>&#128222; Calls</h1>
-<div class="sub">Ranked by tier and engagement. Click a name to load prep, then call. Or select several and enroll them in AI calling.
+<div class="sub">Today&#39;s 20: committed first, then soft circle, pitched, soft touch and not contacted, ranked inside each stage by the same score Pipeline uses. Anyone called today drops off, anyone called 3 days in a row rests for a week, and new people fill in. Click a name to load prep, then call.
   <button id="refreshCallListBtn" onclick="refreshCallList()" style="margin-left:12px;padding:4px 12px;font-size:12px;border-radius:6px;border:1px solid #0A3161;background:#fff;color:#0A3161;cursor:pointer;">↻ Refresh Call List</button>
   </div>
 
 <div class="bar">
   <span class="lbl">Segment</span>
-  <button class="chip f on" data-f="all">All</button>
+  <button class="chip f on" data-f="today">Today&#39;s 20</button>
+  <button class="chip f" data-f="all">All</button>
   <button class="chip f" data-f="t1">Tier 1</button>
   <button class="chip f" data-f="hot">Clicked</button>
   <button class="chip f" data-f="opened">Opened</button>
@@ -116,7 +117,7 @@ tr.sel td{background:#e8f2ff}
     <table>
       <thead><tr>
         <th style="width:28px"><input type="checkbox" id="selAll"></th>
-        <th style="width:48px">Tier</th><th>Name</th><th>Company</th>
+        <th style="width:96px">Rank</th><th>Name</th><th>Company</th>
         <th style="width:70px">Close</th><th style="width:112px">Signals</th><th style="width:100px">Phone</th>
       </tr></thead>
       <tbody id="rows"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody>
@@ -138,8 +139,103 @@ const EP={
   enrollAI:'https://victoryvision.app.n8n.cloud/webhook/calls/enroll-ai'
 };
 let sb=null,CID=null,ALL=[],VIEW=[],CUR=null;
-let FILT='all',RC='any',DEAL='',TAG='';
+let FILT='today',RC='any',DEAL='',TAG='';
 const PICKED=new Set();
+// ===== Today's 20 (v202612031630) =====
+let CALLDAYS={},DEALPRICE={},TODAY=[];
+const STAGE_RANK={'not-contacted':1,'soft-touch':2,'pitched':3,'soft-circle':4,'committed':5};
+const STAGE_LABEL={1:'Not contacted',2:'Soft touch',3:'Pitched',4:'Soft circle',5:'Committed'};
+const STAGE_QUOTA={5:99,4:99,3:6,2:6,1:4};
+const TODAY_N=20;
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dayKey(v){if(!v)return null;const s=String(v);if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const d=new Date(s);return isNaN(d)?null:ymd(d);}
+function shiftDay(n){const d=new Date();d.setDate(d.getDate()-n);return ymd(d);}
+function digits(p){return String(p||'').replace(/[^0-9]/g,'').slice(-10);}
+async function loadCallHistory(){
+  CALLDAYS={};
+  try{
+    const since=new Date(Date.now()-14*86400000).toISOString();
+    const r=await sb.from('calls').select('contact_id,number_called,created_at').eq('customer_id',CID).gte('created_at',since).limit(5000);
+    (r.data||[]).forEach(function(k){
+      const day=dayKey(k.created_at);if(!day)return;
+      if(k.contact_id){const a='id:'+k.contact_id;(CALLDAYS[a]=CALLDAYS[a]||{})[day]=1;}
+      const dg=digits(k.number_called);if(dg.length===10){const b='ph:'+dg;(CALLDAYS[b]=CALLDAYS[b]||{})[day]=1;}
+    });
+  }catch(e){console.warn('[calls] history',e);}
+}
+async function loadDealPrices(){
+  DEALPRICE={};
+  try{
+    const r=await sb.from('campaigns').select('slug,meta').eq('customer_id',CID).eq('type','deal');
+    (r.data||[]).forEach(function(d){
+      let m=d.meta;if(typeof m==='string'){try{m=JSON.parse(m);}catch(e){m={};}}
+      if(d.slug)DEALPRICE[d.slug]=num(String((m&&m.price)||'').split('/')[0]);
+    });
+  }catch(e){console.warn('[calls] prices',e);}
+}
+function callDays(c){
+  const s={};
+  [CALLDAYS['id:'+c.id],CALLDAYS['ph:'+digits(c.phone_number)]].forEach(function(m){if(m)Object.keys(m).forEach(function(k){s[k]=1;});});
+  const lc=dayKey(c.last_called);if(lc)s[lc]=1;
+  return s;
+}
+// Rotation: called today = done for today; called 3 days in a row = rests until a week after the last of those calls.
+function resting(c){
+  const s=callDays(c);
+  if(s[shiftDay(0)])return 'Called today';
+  for(let e=1;e<=7;e++){if(s[shiftDay(e)]&&s[shiftDay(e+1)]&&s[shiftDay(e+2)])return 'Called 3 days in a row';}
+  return null;
+}
+// Best open stage across this contact's deals; ties go to the higher-priced deal.
+// sc = the contact's 0-100 rank inside that deal (contacts.scores[slug], refreshed hourly),
+// the same number pipeline.html sorts each stage column by.
+function openStage(c){
+  let best=0,price=0,slug=null;
+  let sc=c.scores;if(typeof sc==='string'){try{sc=JSON.parse(sc);}catch(e){sc=null;}}
+  String(c.tags||'').split(',').forEach(function(t){
+    const m=t.trim().match(/^deal:([a-z0-9-]+):([a-z-]+)$/i);if(!m)return;
+    const r=STAGE_RANK[m[2].toLowerCase()];if(!r)return;
+    const p=DEALPRICE[m[1]]||0;
+    if(r>best||(r===best&&p>price)){best=r;price=p;slug=m[1];}
+  });
+  const ds=(sc&&slug&&sc[slug]!=null)?num(sc[slug]):-1;
+  return {rank:best,price:price,slug:slug,score:ds};
+}
+function todayBlock(c){
+  const tg=String(c.tags||'');
+  if(/do-not-call/.test(tg))return 'Do not call';
+  if(/(^|,)\s*archived:/.test(tg))return 'Archived';
+  const hold=tg.match(/hold-until:(\d{4}-\d{2}-\d{2})/);if(hold&&new Date(hold[1])>new Date())return 'On hold';
+  if(digits(c.phone_number).length<10)return 'No phone';
+  if(c.meeting_date){const d=days(c.meeting_date);if(d===null||d<0)return 'Meeting booked';if(d<14)return 'Met recently';}
+  return resting(c);
+}
+function todayScore(c){
+  let s=c._s;
+  if(excluded(c))s+=100000;
+  const la=days(c.last_called);if(la!==null&&la<3)s+=800;
+  return s;
+}
+function cmpToday(a,b){return b._st.rank-a._st.rank||b._st.price-a._st.price||b._st.score-a._st.score||b._ts-a._ts;}
+function buildToday(){
+  const pool=ALL.filter(function(c){return c._st.rank>0&&!todayBlock(c);}).sort(cmpToday);
+  const out=[],used={};
+  [5,4,3,2,1].forEach(function(r){
+    pool.filter(function(c){return c._st.rank===r;}).slice(0,STAGE_QUOTA[r]).forEach(function(c){
+      if(out.length<TODAY_N){out.push(c);used[c.id]=1;}
+    });
+  });
+  pool.forEach(function(c){if(out.length<TODAY_N&&!used[c.id]){out.push(c);used[c.id]=1;}});
+  return out.sort(cmpToday);
+}
+function tierCell(c){
+  if(FILT==='today'){
+    const r=c._st.rank,cls=r>=4?1:r===3?2:r===2?3:4;
+    return '<span class="tier t'+cls+'">#'+(TODAY.indexOf(c)+1)+'</span><br><span class="sig">'+STAGE_LABEL[r]+(c._st.score>=0?' · '+c._st.score:'')+'</span>';
+  }
+  return '<span class="tier t'+c._t+'">T'+c._t+'</span>';
+}
+// ===== end Today's 20 =====
 
 function toast(m,e){const t=document.getElementById('toast');t.textContent=m;t.className='toast'+(e?' err':'');t.style.display='block';setTimeout(function(){t.style.display='none';},4500);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -176,6 +272,7 @@ function tier(c){
 function score(c){
   const t=String(c.tags||'').match(/call-list-t([1-7])/);
   let s=t?(9000-parseInt(t[1],10)*1000):0;
+  const co=String(c.tags||'').match(/call-order:(\d+)/);if(co)s+=100000-parseInt(co[1],10)*100;
   s+=num(c.close_probability)*10;
   if(c.last_clicked_date){const d=days(c.last_clicked_date);s+=(d!==null&&d<7)?900:400;}
   if(c.last_responded)s+=700;
@@ -243,11 +340,13 @@ async function boot(){
 
 async function load(){
   try{
+    await Promise.all([loadCallHistory(),loadDealPrices()]);
     const r=await fetch(EP.getContacts,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer_id:CID})});
     let c=await r.json();if(!Array.isArray(c))c=[c];
     ALL=c.filter(function(x){return x&&x.phone_number&&String(x.phone_number).replace(/[^0-9]/g,'').length>=10;});
-    ALL.forEach(function(x){x._t=tier(x);x._s=score(x);});
+    ALL.forEach(function(x){x._t=tier(x);x._s=score(x);x._st=openStage(x);x._ts=todayScore(x);});
     ALL.sort(function(a,b){return a._t-b._t||b._s-a._s;});
+    TODAY=buildToday();
     buildDropdowns();
     render();
   }catch(e){document.getElementById('rows').innerHTML='<tr><td colspan="7" class="empty">Could not load contacts.</td></tr>';}
@@ -269,6 +368,7 @@ function buildDropdowns(){
 }
 
 function passSeg(c){
+  if(FILT==='today')return true;
   if(FILT==='t1')return c._t===1;
   if(FILT==='hot')return !!c.last_clicked_date;
   if(FILT==='opened')return !!c.last_opened_date&&!c.last_clicked_date;
@@ -286,20 +386,20 @@ function passRecency(c){
 }
 function render(){
   const q=(document.getElementById('q').value||'').toLowerCase();
-  VIEW=ALL.filter(function(c){
+  VIEW=(FILT==='today'?TODAY:ALL).filter(function(c){
     if(!passSeg(c)||!passRecency(c))return false;
     if(DEAL&&dealsOf(c).indexOf(DEAL)<0)return false;
     if(TAG&&plainTags(c).indexOf(TAG)<0)return false;
     if(q&&String(c.name||'').toLowerCase().indexOf(q)<0&&String(c.company||'').toLowerCase().indexOf(q)<0)return false;
     return true;
   });
-  document.getElementById('count').textContent=VIEW.length+' of '+ALL.length+' callable';
+  document.getElementById('count').textContent=FILT==='today'?(VIEW.length+' to call today'):(VIEW.length+' of '+ALL.length+' callable');
   const tb=document.getElementById('rows');
   if(!VIEW.length){tb.innerHTML='<tr><td colspan="7" class="empty">No matches.</td></tr>';updateSel();return;}
   tb.innerHTML=VIEW.slice(0,250).map(function(c){
     return '<tr id="r_'+c.id+'">'+
     '<td><input type="checkbox" class="cb" data-id="'+c.id+'"'+(PICKED.has(String(c.id))?' checked':'')+'></td>'+
-    '<td class="nm"><span class="tier t'+c._t+'">T'+c._t+'</span></td>'+
+    '<td class="nm">'+tierCell(c)+'</td>'+
     '<td class="nm"><b>'+esc(c.name||'(no name)')+'</b><br><span class="sig">'+esc(c.title||'')+'</span></td>'+
     '<td class="nm">'+esc(c.company||'')+'</td>'+
     '<td class="nm"><b>'+(num(c.close_probability)||0)+'%</b>'+(c.client_ann_est?'<br><span class="sig">$'+Math.round(num(c.client_ann_est)/1000)+'K</span>':'')+'</td>'+
