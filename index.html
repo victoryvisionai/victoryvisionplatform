@@ -1,361 +1,294 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Find a Business to Buy | Victory Vision Operator&rsquo;s Edge</title>
-  <meta name="description" content="Search businesses for sale, focus your acquisition criteria with AI, and join Andrew Glaze&rsquo;s Operator&rsquo;s Edge community. Annual membership plus Starter: $999.">
-  <link rel="canonical" href="https://www.victoryvisionai.com/">
-  <meta property="og:title" content="You can love your career and still want to own a business.">
-  <meta property="og:description" content="Business opportunities, Victory Vision AI and weekly live office hours with Andrew Glaze. Operator&rsquo;s Edge + Starter: $999/year.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.victoryvisionai.com/">
-  <meta property="og:image" content="https://res.cloudinary.com/dv94te4zt/image/upload/v1791148088/syuedliucvugrqjx0rn8.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
-
-  <!-- Microsoft Bing UET (unchanged) -->
-  <script>(function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[];f=function(){var o={ti:"97225334"};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")};n=d.createElement(t);n.src=r;n.async=1;n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!="loaded"&&s!="complete"||(f(),n.onload=n.onreadystatechange=null)};i=d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n,i)})(window,document,"script","//bat.bing.com/bat.js","uetq");</script>
-
-  <!-- LinkedIn Insight (unchanged) -->
-  <script type="text/javascript">_linkedin_partner_id="8929812";window._linkedin_data_partner_ids=window._linkedin_data_partner_ids||[];window._linkedin_data_partner_ids.push(_linkedin_partner_id);</script>
-  <script type="text/javascript">(function(l){if(!l){window.lintrk=function(a,b){window.lintrk.q.push([a,b])};window.lintrk.q=[]}var s=document.getElementsByTagName("script")[0];var b=document.createElement("script");b.type="text/javascript";b.async=true;b.src="https://snap.licdn.com/li.lms-analytics/insight.min.js";s.parentNode.insertBefore(b,s)})(window.lintrk);</script>
-  <noscript><img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=8929812&fmt=gif" /></noscript>
-
-  <!-- Google Ads gtag (unchanged) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18090497137"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'AW-18090497137');
-  </script>
-
-  <!-- VV engagement tracker (unchanged, slug updated to reflect new page intent) -->
-  <script>
-  (function(){
-    var CID="glaze@equitablecap.com", SLUG="__home_acquisition__", PTYPE="home";
-    var TRACK="https://victoryvision.app.n8n.cloud/webhook/engagement/track";
-    try {
-      var params = new URLSearchParams(window.location.search);
-      var utm = {
-        utm_source:   params.get("utm_source")   || "",
-        utm_medium:   params.get("utm_medium")   || "",
-        utm_campaign: params.get("utm_campaign") || "",
-        utm_content:  params.get("utm_content")  || "",
-        utm_term:     params.get("utm_term")     || "",
-        gclid:        params.get("gclid")        || "",
-        fbclid:       params.get("fbclid")       || "",
-        msclkid:      params.get("msclkid")      || "",
-        li_fat_id:    params.get("li_fat_id")    || ""
-      };
-      var vid = localStorage.getItem("vv_vid");
-      if (!vid) { vid = "v-" + Math.random().toString(36).slice(2,10) + "-" + Date.now(); localStorage.setItem("vv_vid", vid); }
-      if (Object.values(utm).some(function(v){ return v; })) sessionStorage.setItem("vv_utm", JSON.stringify(utm));
-      var stored = sessionStorage.getItem("vv_utm"); if (stored) utm = JSON.parse(stored);
-      fetch(TRACK, { method:"POST", headers:{"Content-Type":"application/json"}, keepalive:true,
-        body: JSON.stringify({ customer_id: CID, slug: SLUG, page_type: PTYPE, event_type:"page_view",
-          visitor_id: vid, utm: utm, referrer: document.referrer, user_agent: navigator.userAgent, url: window.location.href })
-      }).catch(function(){});
-      document.addEventListener("DOMContentLoaded", function(){
-        document.querySelectorAll("a[data-event]").forEach(function(a){
-          a.addEventListener("click", function(){
-            fetch(TRACK, { method:"POST", headers:{"Content-Type":"application/json"}, keepalive:true,
-              body: JSON.stringify({ customer_id: CID, slug: SLUG, page_type: PTYPE, event_type: a.getAttribute("data-event"),
-                placement: a.getAttribute("data-placement")||"", visitor_id: vid, utm: utm, url: a.href }) }).catch(function(){});
-          });
-        });
-      });
-    } catch(e) {}
-  })();
-  </script>
-
-  <style>
-    :root {
-      --navy:#0A3161; --surface:#ffffff; --bg:#F5F8FC; --ink:#13263D; --mute:#536579; --border:#DCE5EF;
-      --shadow:0 20px 50px rgba(10,49,97,0.10);
-    }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-    *{box-sizing:border-box;} html,body{margin:0;padding:0;}
-    body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--surface);line-height:1.6;-webkit-font-smoothing:antialiased;}
-    a{color:var(--navy);} a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline:3px solid #0A3161; outline-offset:2px; }
-    h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;color:var(--navy);margin:0;line-height:1.15;}
-    .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
-    @media (max-width:640px){.wrap{padding:0 20px;}}
-    header{padding:18px 0;border-bottom:1px solid var(--border);position:relative;}
-    nav{display:flex;align-items:center;justify-content:space-between;}
-    .brand{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:var(--navy);font-size:17px;}
-    .brand img{height:34px;width:auto;border-radius:6px;}
-    .navlinks{display:flex;align-items:center;gap:22px;}
-    .navlinks a.navlink{font-size:14px;font-weight:600;color:var(--navy);opacity:.82;}
-    .navlinks a.navlink:hover{opacity:1;}
-    .btn{display:inline-block;padding:14px 24px;border-radius:10px;font-weight:700;font-size:15.5px;min-height:48px;line-height:20px;text-align:center;transition:transform .15s,box-shadow .15s;}
-    .btn-primary{background:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(10,49,97,.22);}
-    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(10,49,97,.3);}
-    .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--border);}
-    .btn-ghost:hover{border-color:var(--navy);}
-    .mobile-menu-btn{display:none;background:none;border:1px solid var(--border);border-radius:8px;padding:8px 10px;}
-    @media (max-width:760px){
-      .navlinks{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:18px 20px;border-bottom:1px solid var(--border);gap:16px;display:none;}
-      .navlinks.open{display:flex;}
-      .mobile-menu-btn{display:block;}
-      .nav-primary-cta{display:none;}
-    }
-    section{padding:72px 0;}
-    @media (max-width:760px){section{padding:48px 0;}}
-    .hero{padding-top:56px;}
-    .eyebrow{font-size:13px;font-weight:700;color:var(--navy);opacity:.7;letter-spacing:.02em;margin-bottom:18px;}
-    h1{font-size:clamp(32px,5vw,58px);font-weight:900;margin-bottom:20px;letter-spacing:-0.02em;max-width:820px;}
-    .lede2{font-size:20px;font-weight:700;color:var(--navy);margin-bottom:14px;}
-    .hero p.body{font-size:clamp(17px,1.8vw,19px);color:var(--mute);max-width:680px;margin:0 0 30px;}
-    .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
-    .price-line{margin-top:16px;font-size:14px;color:var(--mute);font-weight:600;}
-    .small-note{margin-top:10px;font-size:14px;color:var(--mute);}
-    .proof-panel{margin-top:56px;}
-    .proof-img-wrap{border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:#fff;cursor:zoom-in;}
-    .proof-img-wrap img{display:block;width:100%;height:auto;}
-    .caption{font-size:13.5px;color:var(--mute);margin-top:12px;text-align:center;}
-    .enlarge-btn{display:none;}
-    @media (max-width:640px){
-      .enlarge-btn{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;background:none;border:1.5px solid var(--border);border-radius:8px;padding:10px 16px;color:var(--navy);}
-    }
-    .section-head{text-align:center;margin-bottom:44px;}
-    .section-head h2{font-size:clamp(26px,3.3vw,38px);margin-bottom:12px;}
-    .section-head p{color:var(--mute);font-size:17px;max-width:620px;margin:0 auto;}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-    @media (max-width:860px){.steps{grid-template-columns:1fr;}}
-    .step{background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px;}
-    .step h3{font-size:19px;margin-bottom:10px;}
-    .step p{font-size:15px;color:var(--mute);margin:0;}
-    .steps-footline{text-align:center;margin-top:30px;font-size:15px;color:var(--navy);font-weight:600;}
-    .community{background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-    .community .wrap{max-width:880px;}
-    .community blockquote{font-size:19px;color:var(--ink);border-left:3px solid var(--navy);padding-left:22px;margin:28px 0;font-style:normal;line-height:1.6;}
-    .community p{font-size:16px;color:var(--mute);line-height:1.65;}
-    .community .invite{font-weight:600;color:var(--navy);}
-    .founder .wrap{max-width:780px;}
-    .credential-line{font-size:15px;color:var(--mute);margin:14px 0 22px;}
-    .founder p{font-size:16px;color:var(--mute);}
-    .membership{background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-    .mem-card{max-width:560px;margin:0 auto;background:#fff;border:2px solid var(--navy);border-radius:18px;padding:40px 36px;box-shadow:var(--shadow);}
-    .mem-card .product-name{font-size:13px;font-weight:700;color:var(--navy);opacity:.75;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;}
-    .mem-card h3{font-size:24px;margin-bottom:16px;}
-    .mem-billing{font-size:14px;color:var(--mute);margin-top:8px;}
-    .mem-card ul{margin:26px 0;padding-left:20px;font-size:15px;color:var(--ink);line-height:1.85;}
-    .mem-card .btn-primary{width:100%;}
-    .mem-expect{text-align:center;margin-top:18px;font-size:14.5px;color:var(--navy);font-weight:600;}
-    .mem-source{text-align:center;margin-top:10px;font-size:13px;color:var(--mute);}
-    .faq .wrap{max-width:760px;}
-    details{border-bottom:1px solid var(--border);padding:18px 0;}
-    summary{font-weight:700;font-size:16.5px;cursor:pointer;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;}
-    summary::-webkit-details-marker{display:none;}
-    summary::after{content:'+';font-size:22px;font-weight:400;color:var(--mute);}
-    details[open] summary::after{content:'\2212';}
-    details p{margin:14px 0 0;color:var(--mute);font-size:15px;line-height:1.65;}
-    .final-cta{background:var(--navy);color:#fff;text-align:center;}
-    .final-cta h2{color:#fff;font-size:clamp(26px,3.3vw,36px);margin-bottom:16px;}
-    .final-cta p{font-size:17px;opacity:.92;max-width:620px;margin:0 auto 28px;}
-    .final-cta .btn-primary{background:#fff;color:var(--navy);}
-    .final-cta .btn-primary:hover{background:#f0f4fa;}
-    .final-sub{margin-top:18px;font-size:14px;opacity:.85;}
-    footer{padding:36px 0;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--border);}
-    footer a{color:var(--navy);font-weight:600;}
-    .footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:14px;}
-    .lightbox-overlay{position:fixed;inset:0;background:rgba(10,20,35,.82);display:none;align-items:center;justify-content:center;z-index:999;padding:20px;overflow:auto;}
-    .lightbox-overlay.open{display:flex;}
-    .lightbox-overlay img{max-width:100%;width:auto;height:auto;border-radius:8px;}
-    .lightbox-close{position:absolute;top:18px;right:22px;background:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer;}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victory Vision Gold | Get in front of the people who decide your year</title>
+<meta name="description" content="Victory Vision Gold pairs an AI business development platform with Andrew Glaze's network, introductions and judgment, for founders who sell to senior, hard-to-reach decision-makers.">
+<link rel="canonical" href="https://www.victoryvision.app/">
+<meta property="og:title" content="Victory Vision Gold">
+<meta property="og:description" content="Get in front of the people who decide your year. An outreach engine in your name, plus Andrew Glaze's network and judgment.">
+<meta property="og:url" content="https://www.victoryvision.app/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://res.cloudinary.com/dv94te4zt/image/upload/v1753320422/sd4auec2bgofhaleur7o.jpg">
+<link rel="icon" href="https://res.cloudinary.com/dv94te4zt/image/upload/v1753320422/sd4auec2bgofhaleur7o.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>(function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[];f=function(){var o={ti:"97225334"};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")};n=d.createElement(t);n.src=r;n.async=1;n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!="loaded"&&s!="complete"||(f(),n.onload=n.onreadystatechange=null)};i=d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n,i)})(window,document,"script","//bat.bing.com/bat.js","uetq");</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18090497137"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18090497137');</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1B2533;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0B3162}a:hover{color:#BC133E}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.eb{font:600 13px/1.2 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8A6A12;margin:0 0 14px}
+.eb.light{color:#E2C266}
+.h2{font:800 40px/1.15 'Plus Jakarta Sans',sans-serif;color:#0B3162;margin:0 0 16px;letter-spacing:-.01em}
+.h2.light{color:#fff}
+.lead{font:400 18px/1.6 Inter,sans-serif;color:#3D4A5C;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:8px;font:600 16px/1 Inter,sans-serif;text-decoration:none}
+.btn-red{background:#BC133E;color:#fff}.btn-red:hover{background:#9E0F33;color:#fff}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid #6F8AB0}.btn-ghost:hover{color:#fff;border-color:#fff}
+.card{background:#fff;border:1px solid #DCE3EC;border-radius:14px;padding:28px}
+.ct{font:700 20px/1.3 'Plus Jakarta Sans',sans-serif;color:#0B3162;margin:0 0 10px}
+.cb{font:400 16px/1.6 Inter,sans-serif;color:#3D4A5C;margin:0}
+.li{display:flex;gap:12px;align-items:flex-start;font:400 16px/1.55 Inter,sans-serif;color:#2A3646;margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.sec{padding:96px 0}.alt{background:#F7F9FC;border-top:1px solid #E1E7EF;border-bottom:1px solid #E1E7EF}.navy{background:#0B3162}
+.intro{max-width:760px;margin-bottom:44px}
+header{background:#0B3162;border-bottom:1px solid #1E4478}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.brand{font:800 20px/1 'Plus Jakarta Sans',sans-serif;color:#fff;text-decoration:none}.brand span{color:#E2C266}
+nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+nav a.n{color:#DCE6F4;text-decoration:none;font:500 15px/1 Inter,sans-serif}nav a.n:hover{color:#fff}
+.hero{background:#0B3162;padding:88px 0 96px}
+.hero h1{margin:0 0 22px;font:800 58px/1.08 'Plus Jakarta Sans',sans-serif;color:#fff;letter-spacing:-.02em}
+.row{display:flex;gap:56px;align-items:center;flex-wrap:wrap}
+.pill{display:flex;gap:16px;align-items:flex-start}
+.pill svg{flex:none;margin-top:2px}
+.pt{margin:0 0 4px;font:700 18px/1.3 'Plus Jakarta Sans',sans-serif;color:#fff}.pd{margin:0;font:400 15px/1.55 Inter,sans-serif;color:#C9D6E8}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:#0B3162;color:#fff;display:flex;align-items:center;justify-content:center;font:700 16px/1 Inter,sans-serif}
+details.card{padding:22px 26px}summary{cursor:pointer;font:700 18px/1.4 'Plus Jakarta Sans',sans-serif;color:#0B3162}
+@media (max-width:760px){.h2{font-size:30px}.wrap{padding:0 20px}.hero h1{font-size:40px}.hero{padding:56px 0 64px}.sec{padding:64px 0}nav{gap:16px}nav a.n[href^="#"]{display:none}.sep{display:none}}
+</style>
 </head>
 <body>
 
 <header>
-  <div class="wrap">
-    <nav>
-      <div class="brand"><img src="https://res.cloudinary.com/dv94te4zt/image/upload/v1753320422/sd4auec2bgofhaleur7o.jpg" alt="Victory Vision">Victory Vision</div>
-      <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" id="menuBtn">&#9776;</button>
-      <div class="navlinks" id="navlinks">
-        <a href="#how-it-works" class="navlink">How It Works</a>
-        <a href="#community" class="navlink">Community</a>
-        <a href="#membership" class="navlink">Membership</a>
-        <a href="https://www.victoryvision.app/ai.html" class="navlink">Member Log In</a>
-        <a href="https://www.skool.com/victoryvision/about" target="_blank" rel="noopener" class="btn btn-primary nav-primary-cta" data-event="annual_membership_click" data-placement="nav">Join &amp; Start Your Search</a>
-      </div>
-    </nav>
-  </div>
+<div class="wrap hdr">
+<a class="brand" href="#top">Victory Vision <span>Gold</span></a>
+<nav aria-label="Main">
+<a class="n" href="#how">How it works</a>
+<a class="n" href="#fit">Who it's for</a>
+<a class="n" href="#membership">Membership</a>
+<a class="n" href="https://www.victoryvision.app/ai.html" data-track="nav_login">Member log in</a>
+<a class="btn btn-red" style="min-height:44px;padding:0 18px;font-size:15px" href="https://calendar.app.google/NQdpcCKsx1rQtfdn9" data-cta="nav" target="_blank" rel="noopener">Talk with Andrew</a>
+</nav>
+</div>
 </header>
 
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="eyebrow">For professionals planning to buy a business</div>
-    <h1>You can love your career and still want to own a business.</h1>
-    <div class="lede2">Start with what&rsquo;s for sale in your state.</div>
-    <p class="body">Explore 500+ listings reporting $1M+ annual revenue. Use Victory Vision AI to focus your search, and bring your questions to weekly live office hours with Andrew Glaze, CFA, and a community built from decades of trusted relationships.</p>
-    <div class="cta-row">
-      <a href="https://www.skool.com/victoryvision/about" target="_blank" rel="noopener" class="btn btn-primary" data-event="annual_membership_click" data-placement="hero">Join &amp; Start Your Search</a>
-      <a href="#marketplace-preview" class="btn btn-ghost" data-event="marketplace_preview_open" data-placement="hero">See the Marketplace Preview</a>
-    </div>
-    <div class="price-line">$999/year, billed annually. Includes Operator&rsquo;s Edge and 12 months of Victory Vision Starter.</div>
-    <div class="small-note">Buying within the next 12 months? Make your search concrete.</div>
-
-    <div class="proof-panel" id="marketplace-preview">
-      <div class="section-head" style="text-align:left;margin-bottom:24px;">
-        <h2 style="font-size:clamp(22px,2.6vw,30px)">What would you want to own in your state?</h2>
-        <p style="margin:10px 0 0;max-width:640px;text-align:left">Compare asking price, reported revenue and cash flow. Look for seller financing or management staying. Save businesses that deserve a closer look.</p>
-      </div>
-      <div class="proof-img-wrap" id="proofImgWrap" role="button" tabindex="0" aria-label="Enlarge marketplace preview">
-        <img src="https://res.cloudinary.com/dv94te4zt/image/upload/v1791148088/syuedliucvugrqjx0rn8.png" width="1672" height="941" alt="Victory Vision marketplace preview showing selected Florida businesses, asking prices, reported revenue and cash flow.">
-      </div>
-      <button class="enlarge-btn" id="enlargeBtn">Enlarge marketplace preview</button>
-      <div class="caption">Selected Florida listings. Seller/broker-reported figures; availability changes.</div>
-    </div>
-  </div>
+<main>
+<section id="top" class="hero">
+<div class="wrap row">
+<div style="flex:1 1 560px;min-width:0">
+<p class="eb light">For founders whose buyers don't take cold meetings</p>
+<h1>Get in front of the people who decide your year.</h1>
+<p style="margin:0 0 32px;font:400 20px/1.6 Inter,sans-serif;color:#D3DDEB;max-width:600px">Gold pairs an AI business development platform that runs your outreach with Andrew Glaze's network, introductions and judgment. It's built for owners who sell to senior, hard-to-reach decision-makers and need to reach them personally.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap">
+<a class="btn btn-red" href="https://calendar.app.google/NQdpcCKsx1rQtfdn9" data-cta="hero" target="_blank" rel="noopener">Request a conversation</a>
+<a class="btn btn-ghost" href="#membership" data-track="hero_see_included">See what's included</a>
+</div>
+<p style="margin:22px 0 0;font:400 14px/1.5 Inter,sans-serif;color:#A9BBD3">$14,000 per year, billed annually. Andrew works personally with every Gold member.</p>
+</div>
+<div style="flex:1 1 380px;min-width:0;background:#12407A;border:1px solid #2A5791;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px">
+<p class="eb light" style="margin:0">What Gold puts to work for you</p>
+<div class="pill"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E2C266" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 9 11 15.5M15.5 9 13 15.5M9 7h6"/></svg><div><p class="pt">Andrew's network</p><p class="pd">Introductions to hard-to-reach people when they move your goals forward.</p></div></div>
+<div class="pill"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E2C266" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><p class="pt">An outreach engine in your name</p><p class="pd">Your own domain and mailbox, set up and warmed. The platform writes, sends, schedules and follows up.</p></div></div>
+<div class="pill"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E2C266" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg><div><p class="pt">Andrew's judgment</p><p class="pd">One-on-one setup and direct access to someone who has spent 30 years building relationships with decision-makers.</p></div></div>
+</div>
+</div>
 </section>
 
-<section id="how-it-works">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Give your search a practical next step.</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><h3>1. Find opportunities in your state.</h3><p>Browse business listings from multiple marketplaces in one view. Compare the disclosed numbers and save opportunities that interest you.</p></div>
-      <div class="step"><h3>2. Focus on what fits you.</h3><p>Define your acquisition criteria. AI fit scores and short explanations help you prioritize the businesses you review.</p></div>
-      <div class="step"><h3>3. Work through the questions.</h3><p>Bring your goals and questions to weekly live office hours. Learn from experienced peers and connect through introductions when there is a strong fit.</p></div>
-    </div>
-    <div class="steps-footline">Your first goal: choose one state, set your criteria and save three businesses worth investigating.</div>
-  </div>
+<section aria-label="Who Gold is built for" style="background:#F3F6FA;border-bottom:1px solid #E1E7EF;padding:28px 0">
+<div class="wrap" style="display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center;justify-content:center;font:600 15px/1.4 Inter,sans-serif;color:#2A3B54">
+<span style="color:#5A6880;font-weight:500">Built for</span>
+<span>Executive search founders</span><span class="sep" aria-hidden="true" style="color:#B7C2D2">/</span>
+<span>Insurance and risk producers</span><span class="sep" aria-hidden="true" style="color:#B7C2D2">/</span>
+<span>Service providers to alternative asset managers</span><span class="sep" aria-hidden="true" style="color:#B7C2D2">/</span>
+<span>Boutique M&amp;A and capital markets principals</span><span class="sep" aria-hidden="true" style="color:#B7C2D2">/</span>
+<span>Founder-led professional services firms</span>
+</div>
 </section>
 
-<section class="community" id="community">
-  <div class="wrap">
-    <div class="section-head" style="text-align:left;max-width:none;">
-      <h2>A founding room built on decades of trust.</h2>
-    </div>
-    <blockquote>A number of our founding members are West Point friends I&rsquo;ve known for decades. They include a Caldwell recruiter, a managing director in asset management, a technology executive with major data-center construction experience, and a senior executive at a private equity-owned company pursuing a multimillion-dollar acquisition.</blockquote>
-    <p>They bring experience in hiring, investing, building and operating. Weekly office hours give us a place to work through real goals, share useful experience and recognize connections that fit.</p>
-    <p class="invite">Business buyers, owners and advisors are welcome. Bring a clear objective and something to contribute.</p>
-  </div>
+<section class="sec">
+<div class="wrap">
+<div class="intro">
+<p class="eb">The problem</p>
+<h2 class="h2">Your best buyers are the hardest people to reach.</h2>
+<p class="lead">The people who sign your biggest engagements run funds, firms and boards. They have assistants, gatekeepers and full calendars. They rarely answer cold email, and they almost never buy from a stranger.</p>
+</div>
+<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card"><h3 class="ct">Cold volume doesn't work up here</h3><p class="cb">Sending more email to senior buyers mostly gets you filtered. What gets you a meeting is a name they trust.</p></div>
+<div class="card"><h3 class="ct">Warm relationships go quiet</h3><p class="cb">You know more of the right people than you think. Without a system, years pass between conversations and the relationship cools.</p></div>
+<div class="card"><h3 class="ct">Your time is the constraint</h3><p class="cb">You're the one who closes. Every hour spent writing follow-ups is an hour not spent in front of a buyer.</p></div>
+</div>
+</div>
 </section>
 
-<section class="founder" id="andrew">
-  <div class="wrap">
-    <div class="section-head" style="text-align:left;max-width:none;">
-      <h2>Built by Andrew Glaze, CFA.</h2>
-    </div>
-    <div class="credential-line">West Point &rsquo;00 &middot; Columbia MBA &middot; Iraq War veteran &middot; Investor and former public-company director</div>
-    <p>Andrew is the founder of Equitable Capital Advisors and Victory Vision. His experience includes public markets, corporate boards and approximately $150 million of billboard M&amp;A. He built Victory Vision for use in his own business and brings the platform, weekly office hours and his relationships into Operator&rsquo;s Edge.</p>
-  </div>
+<section id="how" class="sec alt">
+<div class="wrap">
+<div class="intro">
+<p class="eb">How Gold works</p>
+<h2 class="h2">A network that opens doors, and a system that keeps them open.</h2>
+<p class="lead">Gold isn't a software seat. It's a working relationship with Andrew, backed by the platform he built to run his own business development.</p>
+</div>
+<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+<div class="card" style="border-top:4px solid #C9A227">
+<p style="margin:0 0 10px;font:700 14px/1 Inter,sans-serif;color:#8A6A12">01</p>
+<h3 class="ct">Introductions</h3>
+<p class="cb" style="margin-bottom:8px">Andrew introduces you to people in his network when the introduction serves both sides. That's how his own best relationships started, and it's the part of Gold no software can copy.</p>
+<div class="li"><span aria-hidden="true" style="color:#C9A227;font-weight:700">+</span><span>Ongoing, not one or two a year</span></div>
+<div class="li"><span aria-hidden="true" style="color:#C9A227;font-weight:700">+</span><span>Made personally, by Andrew</span></div>
+</div>
+<div class="card" style="border-top:4px solid #0B3162">
+<p style="margin:0 0 10px;font:700 14px/1 Inter,sans-serif;color:#0B3162">02</p>
+<h3 class="ct">Outreach that runs for you</h3>
+<p class="cb" style="margin-bottom:8px">The platform writes in your voice from your real relationship history, then sends, schedules and follows up from your own domain and mailbox.</p>
+<div class="li"><span aria-hidden="true" style="color:#0B3162;font-weight:700">+</span><span>Domain and mailbox set up and warmed for you</span></div>
+<div class="li"><span aria-hidden="true" style="color:#0B3162;font-weight:700">+</span><span>15,000 credits a month, six times Starter</span></div>
+</div>
+<div class="card" style="border-top:4px solid #BC133E">
+<p style="margin:0 0 10px;font:700 14px/1 Inter,sans-serif;color:#BC133E">03</p>
+<h3 class="ct">Andrew in your corner</h3>
+<p class="cb" style="margin-bottom:8px">Setup is one-on-one and built around how you sell. After that you have direct access to Andrew, plus office hours, group working sessions and the member speaker series.</p>
+<div class="li"><span aria-hidden="true" style="color:#BC133E;font-weight:700">+</span><span>Help deciding who matters most this quarter</span></div>
+<div class="li"><span aria-hidden="true" style="color:#BC133E;font-weight:700">+</span><span>A second set of eyes on your biggest asks</span></div>
+</div>
+</div>
+</div>
 </section>
 
-<section class="membership" id="membership">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Put a year of focused searching behind your ownership goal.</h2>
-    </div>
-    <div class="mem-card">
-      <div class="product-name">Victory Vision Operator&rsquo;s Edge</div>
-      <h3>$999/year</h3>
-      <div class="mem-billing">Billed annually. Equivalent to $83.25/month.</div>
-      <ul>
-        <li>12 months of Operator&rsquo;s Edge community membership.</li>
-        <li>12 months of Victory Vision Starter.</li>
-        <li>Acquisition marketplace access.</li>
-        <li>AI fit scoring against your acquisition profile.</li>
-        <li>Saved listings and a path from interest into the deal pipeline.</li>
-        <li>Weekly live office hours with Andrew.</li>
-        <li>Member connections and introductions when there is a strong fit.</li>
-        <li>Practical workbooks, templates and implementation support.</li>
-      </ul>
-      <a href="https://www.skool.com/victoryvision/about" target="_blank" rel="noopener" class="btn btn-primary" data-event="annual_membership_click" data-placement="membership_card">Join &amp; Start Your Search</a>
-    </div>
-    <div class="mem-expect">Start with the marketplace. Choose your state, set your criteria and save businesses worth investigating.</div>
-    <div class="mem-source">Listing figures are seller/broker reported. Availability changes.</div>
-  </div>
+<section class="sec">
+<div class="wrap row" style="gap:48px">
+<div style="flex:1 1 420px;min-width:0">
+<p class="eb">A Gold member today</p>
+<h2 class="h2">An insurance founder building a new practice.</h2>
+<p class="lead">He joined Gold to reach fund managers and operators who buy E&amp;O and D&amp;O coverage, buyers he knew he needed and couldn't get in front of on his own. Andrew makes the introductions. The platform keeps each of those relationships moving between meetings.</p>
+</div>
+<div style="flex:1 1 420px;min-width:0;background:#0B3162;border-radius:16px;padding:36px">
+<p class="eb light" style="margin-bottom:18px">Why it fit</p>
+<div style="display:flex;flex-direction:column;gap:14px;font:400 17px/1.5 Inter,sans-serif;color:#E3EAF4">
+<p style="margin:0">He owns the business and makes the call himself.</p>
+<p style="margin:0">His buyers are senior and protected by gatekeepers.</p>
+<p style="margin:0">One right introduction is worth more to him than a year of cold email.</p>
+</div>
+</div>
+</div>
 </section>
 
-<section class="faq" id="faq">
-  <div class="wrap">
-    <div class="section-head"><h2>Questions</h2></div>
-
-    <details><summary>Can I start while I have a demanding job?</summary><p>Yes. Begin by making your acquisition criteria specific and reviewing opportunities in your preferred state. Your operating role, time commitment and career timing are part of evaluating any business you might acquire.</p></details>
-
-    <details><summary>Why join if some listings are available on other sites?</summary><p>Victory Vision brings opportunities from multiple sources into one view, adds AI fit scoring and connects your search to a deal pipeline. The membership also includes weekly office hours, practical resources and the Operator&rsquo;s Edge community. You can review information at the original source as part of your evaluation.</p></details>
-
-    <details><summary>Do I need to own a business already?</summary><p>No. Professionals preparing for their first acquisition are welcome, alongside existing business owners and advisors. Bring a clear objective and an interest in contributing to the room.</p></details>
-
-    <details><summary>What does the AI score mean?</summary><p>It helps prioritize a listing against the acquisition profile you provide and explains the fit. The financials, customers, team and operating demands still need to be investigated.</p></details>
-
-    <details><summary>How current are the listings?</summary><p>Sources update on different schedules. The platform shows source and verification information and retires listings using its source update rules. Confirm availability with the broker or seller before proceeding.</p></details>
-
-    <details><summary>What happens after I join?</summary><p>You join Operator&rsquo;s Edge and receive access to Victory Vision Starter through the membership setup process. Start by choosing your preferred state, completing your acquisition profile and saving businesses worth investigating. Bring your questions to live office hours.</p></details>
-
-    <details><summary>Does membership include someone closing the acquisition for me?</summary><p>Membership includes platform access, community and group office hours. Individual acquisition advisory and financing execution require separate arrangements. An acquisition depends on your evaluation, financing and agreement with the seller.</p></details>
-
-    <details><summary>Are guest speakers included now?</summary><p>Guest conversations are planned. Speakers and dates will be announced in the community. Weekly live office hours with Andrew are part of the current membership.</p></details>
-  </div>
+<section class="sec alt">
+<div class="wrap" style="max-width:900px">
+<p class="eb">Who you'll work with</p>
+<h2 class="h2">Andrew Glaze, CFA</h2>
+<p style="margin:0 0 22px;font:600 16px/1.5 Inter,sans-serif;color:#0B3162">West Point '00 · Columbia MBA · Iraq War veteran · Investor and former public-company director</p>
+<p class="lead" style="margin-bottom:16px">Andrew has spent about 30 years building relationships across capital markets, M&amp;A, private credit, executive search and insurance. His experience includes public markets, corporate boards and approximately $150 million of billboard M&amp;A.</p>
+<p class="lead">He is the founder of Equitable Capital Advisors and Victory Vision. He built Victory Vision to run his own business development, and he still uses it every day to stay close to the people who matter to his business.</p>
+</div>
 </section>
 
-<section class="final-cta" id="start-your-search">
-  <div class="wrap">
-    <h2>Buying a business in the next 12 months? Start with a real search.</h2>
-    <p>Find opportunities in your state. Focus your criteria. Bring your questions to people you trust.</p>
-    <a href="https://www.skool.com/victoryvision/about" target="_blank" rel="noopener" class="btn btn-primary" data-event="annual_membership_click" data-placement="final_cta">Join &amp; Start Your Search</a>
-    <div class="final-sub">$999/year. Operator&rsquo;s Edge + 12 months of Victory Vision Starter.</div>
-  </div>
+<section id="fit" class="sec">
+<div class="wrap">
+<div class="intro" style="margin-bottom:40px">
+<p class="eb">Is Gold right for you?</p>
+<h2 class="h2">Gold is the right fit if you answer yes to these.</h2>
+</div>
+<div class="grid3" style="margin-bottom:28px">
+<div class="card" style="display:flex;gap:16px"><span class="num">1</span><p class="cb" style="font-size:17px;color:#1B2533">Do the people you most need to reach ignore cold outreach?</p></div>
+<div class="card" style="display:flex;gap:16px"><span class="num">2</span><p class="cb" style="font-size:17px;color:#1B2533">Would one right introduction change your year?</p></div>
+<div class="card" style="display:flex;gap:16px"><span class="num">3</span><p class="cb" style="font-size:17px;color:#1B2533">Do you own the decision to buy, with no one above you to approve it?</p></div>
+</div>
+<div style="background:#FBF6E8;border:1px solid #EADBA8;border-radius:14px;padding:24px 28px">
+<p style="margin:0 0 10px;font:700 17px/1.3 'Plus Jakarta Sans',sans-serif;color:#5C4508">Gold isn't the right fit if</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 28px;font:400 16px/1.55 Inter,sans-serif;color:#4A3A10">
+<p style="margin:0">You need high-volume cold outreach to strangers.</p>
+<p style="margin:0">Someone above you must sign off on new tools.</p>
+<p style="margin:0">You're looking for investors for a securities offering.</p>
+</div>
+</div>
+</div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <div class="footer-links">
-      <a href="https://www.victoryvision.app/ai.html">Member Log In</a>
-      <a href="https://www.victoryvisionai.com/ai-sales-desk.html">AI Sales Desk</a>
-      <a href="https://www.victoryvision.app/privacy.html">Privacy</a>
-      <a href="https://www.victoryvision.app/terms.html">Terms</a>
-      <a href="mailto:andrew@victoryvisionai.com">andrew@victoryvisionai.com</a>
-    </div>
-    <div>Victory Vision &middot; Equitable Capital Advisors. Securities offered through GT Securities, Inc., member FINRA/SIPC.</div>
-  </div>
+<section id="membership" class="sec navy">
+<div class="wrap row" style="gap:48px;align-items:flex-start">
+<div style="flex:1 1 420px;min-width:0">
+<p class="eb light">Membership</p>
+<h2 class="h2 light">Victory Vision Gold</h2>
+<p style="margin:0 0 8px;font:800 52px/1 'Plus Jakarta Sans',sans-serif;color:#fff">$14,000<span style="font:500 18px/1 Inter,sans-serif;color:#A9BBD3"> / year</span></p>
+<p style="margin:0 0 28px;font:400 15px/1.5 Inter,sans-serif;color:#A9BBD3">Billed annually. Gold is limited by how many members Andrew can work with personally.</p>
+<a class="btn btn-red" href="https://calendar.app.google/NQdpcCKsx1rQtfdn9" data-cta="membership" target="_blank" rel="noopener">Request a conversation</a>
+</div>
+<div style="flex:1 1 520px;min-width:0;background:#fff;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:6px">
+<p style="margin:0 0 4px;font:700 18px/1.3 'Plus Jakarta Sans',sans-serif;color:#0B3162">Everything in Gold</p>
+<div class="li"><span aria-hidden="true" style="color:#C9A227;font-weight:700">✓</span><span>Ongoing introductions from Andrew's network when they move your goals forward</span></div>
+<div class="li"><span aria-hidden="true" style="color:#C9A227;font-weight:700">✓</span><span>Your own outreach domain and mailbox, set up, warmed and connected</span></div>
+<div class="li"><span aria-hidden="true" style="color:#C9A227;font-weight:700">✓</span><span>AI drafts in your voice, sent, scheduled and followed up for you</span></div>
+<div class="li"><span aria-hidden="true" style="color:#C9A227;font-weight:700">✓</span><span>15,000 credits a month for email, calls, texts, campaigns and AI video</span></div>
+<div class="li"><span aria-hidden="true" style="color:#C9A227;font-weight:700">✓</span><span>One-on-one setup built around how you sell</span></div>
+<div class="li"><span aria-hidden="true" style="color:#C9A227;font-weight:700">✓</span><span>Direct access to Andrew, plus office hours, group working sessions and the member speaker series</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="intro" style="margin-bottom:40px">
+<p class="eb">How it starts</p>
+<h2 class="h2">Three steps, and the first one is a conversation.</h2>
+</div>
+<div class="grid3">
+<div class="card"><p style="margin:0 0 12px;font:800 32px/1 'Plus Jakarta Sans',sans-serif;color:#C9A227">1</p><h3 class="ct">Talk with Andrew</h3><p class="cb">Thirty minutes on who you need to reach and whether his network can help. If it can't, he'll tell you.</p></div>
+<div class="card"><p style="margin:0 0 12px;font:800 32px/1 'Plus Jakarta Sans',sans-serif;color:#C9A227">2</p><h3 class="ct">Set up around you</h3><p class="cb">Your domain and mailbox, your contacts and relationship history, and your goals, configured with you one-on-one.</p></div>
+<div class="card"><p style="margin:0 0 12px;font:800 32px/1 'Plus Jakarta Sans',sans-serif;color:#C9A227">3</p><h3 class="ct">Reach the people who matter</h3><p class="cb">Together you decide who matters most this quarter. The platform starts the outreach, and Andrew makes introductions where they help.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec alt" style="border-bottom:0">
+<div class="wrap" style="max-width:900px">
+<p class="eb">Questions</p>
+<h2 class="h2" style="margin-bottom:32px">What people ask before joining</h2>
+<div style="display:flex;flex-direction:column;gap:14px">
+<details class="card" data-faq="software_or_service"><summary>Is Gold software or a service?</summary><p class="cb" style="margin-top:12px">Both. You get the full Victory Vision platform, and you get Andrew: his introductions, his time and his judgment on where to focus.</p></details>
+<details class="card" data-faq="guarantee"><summary>Do you guarantee introductions or new clients?</summary><p class="cb" style="margin-top:12px">No. Andrew makes introductions when he believes they serve both people. What happens next depends on your offer and your follow-through.</p></details>
+<details class="card" data-faq="who_sends"><summary>Who sends the emails?</summary><p class="cb" style="margin-top:12px">The platform writes in your voice from your relationship history and sends from your own domain and mailbox, then schedules and follows up. You decide who it reaches, and every message is in your Messages page.</p></details>
+<details class="card" data-faq="investors"><summary>Will Andrew introduce me to investors?</summary><p class="cb" style="margin-top:12px">Not through Gold. Introductions to investors for a securities offering are handled separately, through Equitable Capital Advisors and GT Securities, under their own agreement.</p></details>
+<details class="card" data-faq="start_smaller"><summary>Can I start with something smaller?</summary><p class="cb" style="margin-top:12px">Yes. <a href="https://www.victoryvision.app/operators-edge.html" data-track="faq_operators_edge">Operator's Edge</a> includes the platform, weekly office hours and the member community, with drafts you send from your own inbox. It suits people who can do their own sending and follow-up.</p></details>
+</div>
+</div>
+</section>
+
+<section class="navy" style="padding:88px 0">
+<div class="wrap" style="text-align:center;max-width:820px">
+<h2 style="margin:0 0 16px;font:800 42px/1.15 'Plus Jakarta Sans',sans-serif;color:#fff">Who are the five people you most need to meet this year?</h2>
+<p style="margin:0 0 32px;font:400 19px/1.6 Inter,sans-serif;color:#C9D6E8">Bring the list to a conversation with Andrew. You'll leave knowing whether Gold can get you there.</p>
+<a class="btn btn-red" href="https://calendar.app.google/NQdpcCKsx1rQtfdn9" data-cta="final" target="_blank" rel="noopener">Request a conversation</a>
+</div>
+</section>
+</main>
+
+<footer style="background:#071F3E;padding:36px 0">
+<div class="wrap" style="display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;font:400 14px/1.6 Inter,sans-serif;color:#A9BBD3">
+<div style="display:flex;gap:20px;flex-wrap:wrap">
+<a href="https://www.victoryvision.app/ai.html" style="color:#DCE6F4">Member log in</a>
+<a href="https://www.victoryvision.app/operators-edge.html" style="color:#DCE6F4">Operator's Edge</a>
+<a href="https://www.victoryvision.app/privacy.html" style="color:#DCE6F4">Privacy</a>
+<a href="https://www.victoryvision.app/terms.html" style="color:#DCE6F4">Terms</a>
+<a href="mailto:andrew@victoryvisionai.com" style="color:#DCE6F4">andrew@victoryvisionai.com</a>
+</div>
+<p style="margin:0;max-width:560px">Victory Vision · Equitable Capital Advisors. Securities offered through GT Securities, Inc., member FINRA/SIPC. Victory Vision memberships do not include securities-related services.</p>
+</div>
 </footer>
 
-<div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged marketplace preview">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
-  <img src="https://res.cloudinary.com/dv94te4zt/image/upload/v1791148088/syuedliucvugrqjx0rn8.png" alt="Victory Vision marketplace preview showing selected Florida businesses, asking prices, reported revenue and cash flow.">
-</div>
-
+<script type="text/javascript">_linkedin_partner_id="8929812";window._linkedin_data_partner_ids=window._linkedin_data_partner_ids||[];window._linkedin_data_partner_ids.push(_linkedin_partner_id);</script>
+<script type="text/javascript">(function(l){if(!l){window.lintrk=function(a,b){window.lintrk.q.push([a,b])};window.lintrk.q=[]}var s=document.getElementsByTagName("script")[0];var b=document.createElement("script");b.type="text/javascript";b.async=true;b.src="https://snap.licdn.com/li.lms-analytics/insight.min.js";s.parentNode.insertBefore(b,s)})(window.lintrk);</script>
+<noscript><img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=8929812&fmt=gif"></noscript>
 <script>
-  var menuBtn = document.getElementById('menuBtn');
-  var navlinks = document.getElementById('navlinks');
-  menuBtn.addEventListener('click', function(){
-    var open = navlinks.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  var lightbox = document.getElementById('lightbox');
-  var proofImgWrap = document.getElementById('proofImgWrap');
-  var enlargeBtn = document.getElementById('enlargeBtn');
-  var lightboxClose = document.getElementById('lightboxClose');
-  var lastFocused = null;
-
-  function openLightbox(trigger){
-    lastFocused = trigger;
-    lightbox.classList.add('open');
-    lightboxClose.focus();
-    document.addEventListener('keydown', onLightboxKey);
-  }
-  function closeLightbox(){
-    lightbox.classList.remove('open');
-    document.removeEventListener('keydown', onLightboxKey);
-    if (lastFocused) lastFocused.focus();
-  }
-  function onLightboxKey(e){ if (e.key === 'Escape') closeLightbox(); }
-
-  proofImgWrap.addEventListener('click', function(){ openLightbox(proofImgWrap); });
-  proofImgWrap.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(proofImgWrap); } });
-  enlargeBtn.addEventListener('click', function(){ openLightbox(enlargeBtn); });
-  lightboxClose.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', function(e){ if (e.target === lightbox) closeLightbox(); });
+(function(){var CID="glaze@vvdoh.com",SLUG="gold",PTYPE="landing";var TRACK="https://victoryvision.app.n8n.cloud/webhook/engagement/track";
+try{var q=new URLSearchParams(location.search);var utm={utm_source:q.get("utm_source")||"",utm_medium:q.get("utm_medium")||"",utm_campaign:q.get("utm_campaign")||"",utm_content:q.get("utm_content")||"",utm_term:q.get("utm_term")||"",gclid:q.get("gclid")||"",fbclid:q.get("fbclid")||"",msclkid:q.get("msclkid")||"",li_fat_id:q.get("li_fat_id")||""};
+var vid=null;try{vid=localStorage.getItem("vv_vid");if(!vid){vid="v-"+Math.random().toString(36).slice(2,10)+"-"+Date.now();localStorage.setItem("vv_vid",vid);}}catch(e){vid="v-anon"}
+try{if(Object.values(utm).some(function(v){return v}))sessionStorage.setItem("vv_utm",JSON.stringify(utm));var st=sessionStorage.getItem("vv_utm");if(st)utm=JSON.parse(st);}catch(e){}
+var cidq="",emq="";try{cidq=q.get("cid")||"";emq=q.get("e")||q.get("email")||"";if(cidq)localStorage.setItem("vv_cid",cidq);else cidq=localStorage.getItem("vv_cid")||"";if(emq)localStorage.setItem("vv_em",emq);else emq=localStorage.getItem("vv_em")||"";}catch(e){}
+function send(ev,extra){var b={customer_id:CID,slug:SLUG,page_type:PTYPE,event_type:ev,visitor_id:vid,utm:utm,referrer:document.referrer,user_agent:navigator.userAgent,url:location.href};if(cidq&&/^[0-9a-f-]{36}$/i.test(cidq))b.contact_id=cidq;if(emq&&emq.indexOf("@")>0)b.email=emq;for(var k in extra)b[k]=extra[k];try{fetch(TRACK,{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify(b)}).catch(function(){})}catch(e){}}
+window.vvSend=send;send("page_view",{});
+function wire(){
+document.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){var cta=a.getAttribute("data-cta");var el=cta?("cta_"+cta):(a.getAttribute("data-track")||a.textContent.trim().slice(0,60));send("link_click",{url:a.href,element:el});if(cta){try{gtag("event","gold_conversation_click",{placement:cta})}catch(e){}try{window.uetq&&window.uetq.push("event","gold_conversation_click",{event_label:cta})}catch(e){}}});});
+document.querySelectorAll("details[data-faq]").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)send("faq_open",{element:d.getAttribute("data-faq")});});});
+if("IntersectionObserver"in window){var seen={};["how","fit","membership"].forEach(function(id){var n=document.getElementById(id);if(!n)return;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen[id]){seen[id]=1;send("section_view",{element:id});}})},{threshold:.4}).observe(n);});}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else wire();
+}catch(e){}})();
 </script>
-
 </body>
 </html>
