@@ -1396,29 +1396,24 @@ function showComposeForm(replyTo=null, forwardFrom=null, replyAll=false) {
   applySignatureToBody();
 }
 
-// New email, reply or forward: put the saved signature into the message itself, above any quoted
-// original, and leave the cursor at the top. The Send Now workflow sees it there and does not add it twice.
+// New email, reply or forward: the Send Now workflow appends the saved signature to every email,
+// exactly as saved (it carries its own closing). So the signature is shown under the message, not typed into it.
 function applySignatureToBody() {
-  if (!userSignature) { updateSignaturePreview(); return; }
   const ta = document.getElementById('composeBody');
-  if (!ta.value.includes(userSignature)) {
-    const rest = ta.value.replace(/^\n+/, '');
-    ta.value = '\n\n' + userSignature + (rest ? '\n\n\n' + rest : '');
-  }
   try { ta.setSelectionRange(0, 0); ta.scrollTop = 0; } catch(e) {}
   updateSignaturePreview();
 }
 
-// The signature bar under the message: closed by default, click to open (remembered in this browser).
+// The signature bar under the message: open by default, click to collapse (remembered in this browser).
 function updateSignaturePreview() {
   const bar = document.getElementById('sigBar');
   const preview = document.getElementById('signaturePreview');
   if (!bar || !preview) return;
   if (!userSignature) { bar.style.display = 'none'; preview.style.display = 'none'; return; }
-  let open = false;
-  try { open = localStorage.getItem('vv_sig_open') === '1'; } catch(e) {}
+  let open = true;
+  try { open = localStorage.getItem('vv_sig_open') !== '0'; } catch(e) {}
   const body = document.getElementById('composeBody').value || '';
-  document.getElementById('sigNote').textContent = body.includes(userSignature) ? '· in your message' : '· added when sent';
+  document.getElementById('sigNote').textContent = body.includes(userSignature) ? '· also typed in your message, so it will appear twice' : '· added when sent';
   preview.textContent = userSignature;
   bar.style.display = 'flex';
   bar.classList.toggle('open', open);
