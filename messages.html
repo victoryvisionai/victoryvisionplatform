@@ -1396,24 +1396,42 @@ function showComposeForm(replyTo=null, forwardFrom=null, replyAll=false) {
   applySignatureToBody();
 }
 
-// New email, reply or forward: the Send Now workflow appends the saved signature to every email,
-// exactly as saved (it carries its own closing). So the signature is shown under the message, not typed into it.
+// The signature lives in the message itself, where you can see and edit it. Sends from this page
+// carry signature_in_body: true, so the Send Now workflow adds nothing (2026-12-22).
+// withSignature(): the saved signature goes in once, above any quoted original, or at the end.
+function withSignature(text) {
+  const t = String(text || '');
+  if (!userSignature || t.includes(userSignature)) return t;
+  const m = t.search(/\n*--- (Original|Forwarded) Message ---/);
+  if (m >= 0) {
+    const top = t.slice(0, m).replace(/\s+$/, '');
+    return (top ? top + '\n\n' : '\n\n') + userSignature + '\n\n\n' + t.slice(m).replace(/^\n+/, '');
+  }
+  return (t.replace(/\s+$/, '') ? t.replace(/\s+$/, '') + '\n\n' : '\n\n') + userSignature;
+}
+
+// New email, reply or forward (and a draft opened for editing): put the signature in the message.
 function applySignatureToBody() {
   const ta = document.getElementById('composeBody');
-  try { ta.setSelectionRange(0, 0); ta.scrollTop = 0; } catch(e) {}
+  const before = ta.value;
+  ta.value = withSignature(before);
+  // New email, reply or forward: cursor at the top, above the signature
+  if (!before.trim() || /^\s*---/.test(before)) {
+    try { ta.setSelectionRange(0, 0); ta.scrollTop = 0; } catch(e) {}
+  }
   updateSignaturePreview();
 }
 
-// The signature bar under the message: open by default, click to collapse (remembered in this browser).
+// The signature bar under the message: closed by default, click to open (remembered in this browser).
 function updateSignaturePreview() {
   const bar = document.getElementById('sigBar');
   const preview = document.getElementById('signaturePreview');
   if (!bar || !preview) return;
   if (!userSignature) { bar.style.display = 'none'; preview.style.display = 'none'; return; }
-  let open = true;
-  try { open = localStorage.getItem('vv_sig_open') !== '0'; } catch(e) {}
+  let open = false;
+  try { open = localStorage.getItem('vv_sig_open') === '1'; } catch(e) {}
   const body = document.getElementById('composeBody').value || '';
-  document.getElementById('sigNote').textContent = body.includes(userSignature) ? '· also typed in your message, so it will appear twice' : '· added when sent';
+  document.getElementById('sigNote').textContent = body.includes(userSignature) ? '· in your message' : '· not in this message (the email goes out exactly as written)';
   preview.textContent = userSignature;
   bar.style.display = 'flex';
   bar.classList.toggle('open', open);
@@ -1487,6 +1505,7 @@ async function sendEmail() {
     bcc: mergedBcc,
     body: document.getElementById('composeBody').value,
     attachments: attachedFiles,
+    signature_in_body: true, // the signature is in the message here; Send Now adds none
     draft: false
   };
 
@@ -1587,9 +1606,8 @@ function editDraft(emailId) {
   const delBtn = document.getElementById('composeDeleteBtn');
   if (delBtn) delBtn.style.display = 'inline-block';
 
-  // Show signature preview underneath (decorative — the actual signature gets appended at send time
-  // by the existing Render Initial Email node in the Send Now workflow, so we don't double-append here)
-  if (typeof updateSignaturePreview === 'function') updateSignaturePreview();
+  // Put the signature in the message so it can be seen and edited (the send adds nothing).
+  if (typeof applySignatureToBody === 'function') applySignatureToBody();
 }
 
 /* ══════════════════════════════════════════════
@@ -1617,9 +1635,11 @@ async function sendDraftAsIs(emailId) {
 
   // Ensure body_html is populated — the Send Now workflow renders body_html for the HTML email part.
   // If the draft only has plain body, build the html version here.
-  let bodyHtml = draft.body_html || '';
-  if (!bodyHtml && draft.body) {
-    bodyHtml = String(draft.body)
+  // The send adds no signature, so put it in the message first (once) if the draft lacks it.
+  const sendBody = withSignature(draft.body || '');
+  let bodyHtml = sendBody === (draft.body || '') ? (draft.body_html || '') : '';
+  if (!bodyHtml && sendBody) {
+    bodyHtml = String(sendBody)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -1641,9 +1661,10 @@ async function sendDraftAsIs(emailId) {
     cc:   draft.cc || null,
     bcc:  mergedBcc,
     subject: draft.subject || '',
-    body: draft.body || '',
+    body: sendBody,
     body_html: bodyHtml,
     attachments: atts,
+    signature_in_body: true, // signature already put in the message above; Send Now adds none
     draft: false
   };
 
@@ -1857,8 +1878,9 @@ async function aiAssist(action) {
       const result = await r.json();
       const body = result.email_body_plain || result.body || result.content || '';
       const subj = result.email_subject || result.subject || '';
-      document.getElementById('composeBody').value = body;
+      document.getElementById('composeBody').value = withSignature(body);
       if (subj) document.getElementById('composeSubject').value = subj;
+      updateSignaturePreview();
       showToast('✨ AI applied!');
     } else { showToast('AI assist failed', true); }
   } catch(e) { showToast('AI assist error', true); }
