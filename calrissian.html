@@ -422,7 +422,7 @@ function renderOverview() {
   const act = allUsers.filter(u => u.last_active && daysAgo(u.last_active) <= 30).length;
   const churn = allUsers.filter(isRisk).length;
   let mrr = 0;
-  allUsers.forEach(u => { mrr += u.subscription_plan === 'Gold' ? 12500/12 : 999/12; });
+  allUsers.forEach(u => { mrr += u.subscription_plan === 'Gold' ? 14000/12 : 1499/12; });
   document.getElementById('mTotal').textContent = tot;
   document.getElementById('mActive').textContent = act;
   document.getElementById('mActivePct').textContent = tot ? Math.round(act/tot*100)+'% of total' : '';
