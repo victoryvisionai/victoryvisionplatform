@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Victory Vision AI - Messages</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a3161'/%3E%3Cpath d='M7 7 L16 25 L25 7' stroke='%23bb133e' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root { --navy:#0a3161; --red:#bb133e; --ink:#1a1a2e; --mute:#5e6876; --line:#e3e7ee; --bg:#f0f2f5; --soft:#f6f8fb; }
+  body { margin:0; font-family:'Segoe UI', system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink); }
+  a { color:var(--navy); }
+  button { font-family:inherit; }
+
+  .navbar { background:var(--navy); color:#fff; padding:0 20px; display:flex; justify-content:space-between; align-items:center; height:56px; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+  .logo img { height:44px; width:auto; }
+  .navbar nav ul { display:flex; list-style:none; margin:0; padding:0; gap:2px; }
+  .navbar nav ul li a { color:rgba(255,255,255,.85); text-decoration:none; padding:6px 10px; border-radius:4px; font-size:13px; }
+  .navbar nav ul li a:hover, .navbar nav ul li a.active { color:#fff; background:rgba(255,255,255,.15); }
+  .user-info { display:flex; align-items:center; gap:8px; }
+  #userEmail { font-size:12px; color:rgba(255,255,255,.7); }
+  .medal { padding:4px 12px; border-radius:12px; font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#fff; background:linear-gradient(45deg,#0B3162,#1D4F91); }
+  .medal.gold { background:linear-gradient(45deg,#FFD700,#FFA500); color:#333; }
+
+  .ws { display:grid; grid-template-columns:360px minmax(0,1fr); height:calc(100vh - 56px); }
+  .content { min-height:0; overflow-y:auto; }
+  .inner { display:grid; grid-template-columns:minmax(0,1fr) 360px; align-items:start; }
+  .side { background:#fff; border-right:1px solid var(--line); display:flex; flex-direction:column; overflow:hidden; }
+  .side-top { padding:12px 14px 8px; border-bottom:1px solid var(--line); }
+  .side-title { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .side-title h1 { font-size:17px; margin:0; color:var(--navy); }
+  .side-title .links { display:flex; gap:6px; align-items:center; }
+  .linkbtn { font-size:12px; color:var(--mute); text-decoration:none; border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:#fff; cursor:pointer; }
+  .linkbtn:hover { color:var(--navy); border-color:var(--navy); }
+  .primary { background:var(--navy); color:#fff; border:0; border-radius:6px; padding:7px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+  .primary:hover { background:#082650; }
+  .primary.red { background:var(--red); }
+  .ghost { background:#fff; color:var(--navy); border:1px solid #c9d1dd; border-radius:6px; padding:6px 11px; font-size:13px; font-weight:600; cursor:pointer; }
+  .ghost:hover { border-color:var(--navy); }
+  .ghost:disabled, .primary:disabled { opacity:.5; cursor:default; }
+  .search { width:100%; border:1px solid #c9d1dd; border-radius:7px; padding:8px 10px; font-size:13px; outline:none; }
+  .search:focus { border-color:var(--navy); }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+  .chip { border:1px solid #d3d9e3; background:#fff; border-radius:14px; padding:3px 9px; font-size:12px; cursor:pointer; color:#333; }
+  .chip b { font-weight:600; color:var(--mute); margin-left:3px; }
+  .chip.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .chip.on b { color:#cdd8ea; }
+  .sortrow { display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:12px; color:var(--mute); }
+  .sortrow select { border:1px solid #d3d9e3; border-radius:6px; font-size:12px; padding:2px 4px; }
+  .plist { flex:1; overflow-y:auto; }
+  .prow { display:flex; gap:10px; padding:10px 14px; border-bottom:1px solid #eef1f5; cursor:pointer; }
+  .prow:hover { background:var(--soft); }
+  .prow.on { background:#e8eef8; border-left:3px solid var(--navy); padding-left:11px; }
+  .av { flex:none; width:34px; height:34px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+  .pmain { min-width:0; flex:1; }
+  .pline1 { display:flex; justify-content:space-between; gap:6px; }
+  .pname { font-weight:600; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pdate { font-size:11px; color:var(--mute); white-space:nowrap; }
+  .pfirm { font-size:12px; color:var(--mute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .psnip { font-size:12px; color:#3b4352; margin-top:3px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .psnip i { font-style:normal; color:var(--mute); }
+  .unread .pname::after { content:''; display:inline-block; width:7px; height:7px; background:#1d6fe0; border-radius:50%; margin-left:6px; vertical-align:middle; }
+  .st { display:inline-block; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:10px; white-space:nowrap; margin-top:4px; }
+  .st.you_owe { background:#fde7ec; color:var(--red); }
+  .st.draft_ready { background:#e3f2e6; color:#1f7a3a; }
+  .st.follow_up_due { background:#fff1d6; color:#9a5b00; }
+  .st.waiting { background:#e7eefb; color:var(--navy); }
+  .st.quiet, .st.none, .st.other { background:#eef0f3; color:var(--mute); }
+  .owebadge { font-size:10.5px; color:var(--red); font-weight:700; margin-left:6px; }
+  .empty { padding:40px 20px; text-align:center; color:var(--mute); font-size:13px; }
+
+  .main { padding:18px 22px 40px; }
+  .phead { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .phead h2 { margin:0; font-size:20px; color:var(--navy); }
+  .phead .sub { font-size:13px; color:var(--mute); margin-top:3px; }
+  .tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+  .tag { font-size:11px; background:#eef2f8; color:#33415c; border-radius:4px; padding:2px 6px; }
+  .actions { display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-top:14px; }
+  .card h3 { margin:0 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); display:flex; justify-content:space-between; align-items:center; }
+  .meta { display:grid; grid-template-columns:70px 1fr; gap:3px 10px; font-size:13px; margin-bottom:10px; }
+  .meta span:nth-child(odd) { color:var(--mute); }
+  .subject { font-size:16px; font-weight:600; margin:0 0 8px; }
+  .body { white-space:pre-wrap; word-wrap:break-word; font-size:14px; line-height:1.55; }
+  .quoted { white-space:pre-wrap; word-wrap:break-word; font-size:13px; line-height:1.5; color:#5a6272; border-left:3px solid #dde3ec; padding-left:10px; margin-top:10px; }
+  .toggle { font-size:12px; color:var(--navy); cursor:pointer; background:none; border:0; padding:6px 0 0; text-decoration:underline; }
+  .note { font-size:12px; color:var(--mute); background:#f7f8fa; border-radius:6px; padding:6px 9px; margin-bottom:10px; }
+  .atts { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px; }
+  .att { font-size:12px; border:1px solid #d3d9e3; border-radius:6px; padding:3px 8px; text-decoration:none; color:#33415c; background:#fafbfc; }
+
+  .composer { display:none; }
+  .composer.on { display:block; }
+  .composer label { display:block; font-size:12px; color:var(--mute); margin:8px 0 3px; }
+  .composer input, .composer textarea { width:100%; border:1px solid #c9d1dd; border-radius:6px; padding:7px 9px; font-size:14px; font-family:inherit; outline:none; }
+  .composer textarea { min-height:240px; resize:vertical; line-height:1.5; }
+  .composer input:focus, .composer textarea:focus { border-color:var(--navy); }
+  .crow { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+  .crow .spacer { flex:1; }
+
+  .hsearch { width:100%; border:1px solid #d3d9e3; border-radius:6px; padding:6px 9px; font-size:13px; margin-bottom:8px; }
+  .thread { border:1px solid #eef1f5; border-radius:8px; margin-bottom:8px; overflow:hidden; }
+  .thead { display:flex; justify-content:space-between; gap:8px; padding:8px 10px; background:var(--soft); cursor:pointer; font-size:13px; }
+  .thead b { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .thead span { color:var(--mute); white-space:nowrap; font-size:12px; }
+  .msg { border-top:1px solid #eef1f5; padding:8px 10px; font-size:13px; }
+  .msg.minor { opacity:.6; }
+  .mline { display:flex; gap:8px; justify-content:space-between; cursor:pointer; }
+  .mdir { font-weight:700; font-size:11px; padding:1px 6px; border-radius:4px; }
+  .mdir.in { background:#e7eefb; color:var(--navy); }
+  .mdir.out { background:#eef0f3; color:#444; }
+  .mdir.draft { background:#e3f2e6; color:#1f7a3a; }
+  .mtext { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#3b4352; }
+  .mbody { display:none; margin-top:8px; }
+  .msg.open .mbody { display:block; }
+  .msg.flash { animation:flash 1.6s ease-out; }
+  @keyframes flash { 0% { background:#fff3c4; } 100% { background:transparent; } }
+
+  .right { padding:18px 16px 40px 0; position:sticky; top:0; max-height:calc(100vh - 56px); overflow-y:auto; }
+  .right .card:first-child { margin-top:0; }
+  .lh { font-size:14px; line-height:1.45; margin:0 0 10px; }
+  .next { background:#f2f6fc; border-left:3px solid var(--navy); border-radius:6px; padding:8px 10px; font-size:14px; line-height:1.45; margin-bottom:12px; }
+  .next small { display:block; color:var(--mute); font-size:11px; margin-top:4px; }
+  .owe h4 { margin:10px 0 6px; font-size:12px; color:var(--navy); }
+  .oitem { border:1px solid #eef1f5; border-radius:7px; padding:7px 9px; margin-bottom:6px; font-size:13px; line-height:1.4; }
+  .oitem.done { opacity:.5; text-decoration:line-through; }
+  .oitem .ev { display:block; color:var(--mute); font-size:12px; margin-top:3px; font-style:italic; }
+  .oitem .obtn { display:flex; gap:6px; margin-top:6px; }
+  .oitem .obtn button { font-size:11px; border:1px solid #d3d9e3; background:#fff; border-radius:5px; padding:2px 7px; cursor:pointer; color:#33415c; }
+  .oitem .obtn button:hover { border-color:var(--navy); color:var(--navy); }
+  .kv { display:grid; grid-template-columns:110px 1fr; gap:5px 8px; font-size:13px; }
+  .kv span:nth-child(odd) { color:var(--mute); }
+  .muted { color:var(--mute); font-size:12px; }
+  .spin { display:inline-block; width:12px; height:12px; border:2px solid #c9d1dd; border-top-color:var(--navy); border-radius:50%; animation:sp .8s linear infinite; vertical-align:-2px; margin-right:6px; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+  textarea.ns { width:100%; min-height:80px; border:1px solid #d3d9e3; border-radius:6px; padding:6px 8px; font-size:13px; font-family:inherit; line-height:1.4; }
+  .mt { font-size:13px; border-bottom:1px solid #eef1f5; padding:6px 0; }
+  .mt:last-child { border-bottom:0; }
+
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1a1a2e; color:#fff; padding:10px 16px; border-radius:8px; font-size:13px; opacity:0; transition:opacity .2s; z-index:999; pointer-events:none; }
+  .toast.show { opacity:1; }
+  .toast.err { background:var(--red); }
+
+  @media (max-width:1250px) { .inner { grid-template-columns:minmax(0,1fr); } .right { position:static; max-height:none; padding:0 22px 40px; } .main { padding-bottom:0; } }
+  @media (max-width:800px) { .ws { grid-template-columns:1fr; height:auto; } .side { max-height:45vh; } .navbar nav { display:none; } }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo"><img src="logo.jpg" alt="Victory Vision" onerror="this.style.display='none'"/></div>
+  <nav>
+    <ul>
+      <li><a href="ai">AI</a></li><li><a href="meetings-analysis">Meetings</a></li><li><a href="calls">Calls</a></li><li><a href="deals">Deals</a></li><li><a href="pipeline">Pipeline</a></li><li><a href="inbox" class="active">Messages</a></li><li><a href="contacts">Contacts</a></li><li><a href="social">Social</a></li><li><a href="ads">Ads</a></li><li><a href="campaigns">Campaigns</a></li><li><a href="media">Media</a></li><li><a href="pages">Pages</a></li><li><a href="companyprofile">Profile</a></li><li><a href="settings">Settings</a></li>
+    </ul>
+  </nav>
+  <div class="user-info"><span id="userEmail"></span><div id="medal" class="medal">Starter</div></div>
+</header>
+
+<div class="ws" id="ws">
+  <aside class="side">
+    <div class="side-top">
+      <div class="side-title">
+        <h1>People</h1>
+        <div class="links">
+          <a class="linkbtn" href="messages" title="Open the classic inbox">Classic inbox</a>
+          <button class="primary" onclick="openNew()">New email</button>
+        </div>
+      </div>
+      <input id="q" class="search" type="search" placeholder="Search people, firms, subjects, attachments" autocomplete="off"/>
+      <div class="chips" id="chips"></div>
+      <div class="sortrow">
+        <span id="count"></span>
+        <label>Sort <select id="sort"><option value="attention">Needs attention</option><option value="recent">Most recent</option></select></label>
+      </div>
+    </div>
+    <div class="plist" id="plist"><div class="empty"><span class="spin"></span>Loading your people…</div></div>
+  </aside>
+
+  <div class="content"><div class="inner">
+  <main class="main" id="main">
+    <div class="empty" id="mainEmpty">Pick a person on the left. You will see the latest real exchange, who owes what, and the full history.</div>
+    <div id="person" style="display:none">
+      <div class="phead">
+        <div style="min-width:0">
+          <h2 id="pName"></h2>
+          <div class="sub" id="pSub"></div>
+          <div class="tags" id="pTags"></div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="btnReply" onclick="openReply()">Reply</button>
+          <button class="primary red" id="btnDraft" style="display:none" onclick="openDraft()">Open draft</button>
+          <button class="ghost" onclick="openNew(currentEmail)">New email</button>
+          <a class="ghost" id="btnClassic" href="messages" style="text-decoration:none">Full editor</a>
+        </div>
+      </div>
+
+      <div class="card composer" id="composer">
+        <h3><span id="cTitle">Reply</span><button class="linkbtn" onclick="closeComposer()">Close</button></h3>
+        <label>To</label><input id="cTo"/>
+        <label>Cc</label><input id="cCc"/>
+        <label>Subject</label><input id="cSubject"/>
+        <label>Message</label><textarea id="cBody"></textarea>
+        <div class="crow">
+          <button class="primary" id="cSend" onclick="sendEmail()">Send</button>
+          <button class="ghost" onclick="saveDraft()">Save draft</button>
+          <span class="spacer"></span>
+          <span class="muted" id="cFrom"></span>
+          <button class="ghost" id="cDelete" style="display:none" onclick="deleteDraft()">Delete draft</button>
+        </div>
+      </div>
+
+      <div class="card" id="latestCard">
+        <h3><span>Latest meaningful email</span><span class="muted" id="lWhen"></span></h3>
+        <div class="note" id="lNote" style="display:none"></div>
+        <div class="subject" id="lSubject"></div>
+        <div class="meta" id="lMeta"></div>
+        <div class="atts" id="lAtts"></div>
+        <div class="body" id="lBody"></div>
+        <button class="toggle" id="lToggle" onclick="toggleLatestQuote()">Show quoted text</button>
+        <div class="quoted" id="lQuoted" style="display:none"></div>
+      </div>
+
+      <div class="card">
+        <h3><span>History</span><span class="muted" id="hCount"></span></h3>
+        <input class="hsearch" id="hq" placeholder="Search this history" oninput="renderHistory()"/>
+        <div id="history"></div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="right" id="right" style="display:none">
+    <div class="card" id="briefCard">
+      <h3><span>Who owes what</span><button class="linkbtn" id="briefBtn" onclick="requestBrief(true)">Refresh</button></h3>
+      <div id="brief"></div>
+    </div>
+    <div class="card">
+      <h3><span>Relationship</span></h3>
+      <div class="kv" id="stats"></div>
+    </div>
+    <div class="card" id="analysisCard">
+      <h3><span>Saved analysis</span><span class="muted">from Contacts</span></h3>
+      <div id="analysis"></div>
+    </div>
+    <div class="card" id="mtgCard" style="display:none">
+      <h3><span>Meetings</span></h3>
+      <div id="mtgs"></div>
+    </div>
+  </aside>
+  </div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SUPABASE_URL = 'https://nyyvsdkumxvuwimmucdb.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55eXZzZGt1bXh2dXdpbW11Y2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM3MzY5OTQsImV4cCI6MjA1OTMxMjk5NH0.7m7R_8mBhp7X8itl5cR81xbX2AjJUm2SIPR0FUv6ouU';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const N8N = 'https://victoryvision.app.n8n.cloud/webhook';
+const EP = {
+  send: N8N + '/emails/send', draft: N8N + '/emails/draft', del: N8N + '/emails/delete',
+  read: N8N + '/emails/mark-read', user: N8N + '/user/get', brief: N8N + '/relationship/brief'
+};
+const STATUS = {
+  you_owe: 'You owe a reply', draft_ready: 'Draft ready', follow_up_due: 'Follow-up due',
+  waiting: 'Waiting on them', quiet: 'Quiet', none: 'No action', other: 'Other mail'
+};
+const FILTERS = [
+  ['attention', 'Needs attention', p => ['you_owe', 'draft_ready', 'follow_up_due', 'waiting'].includes(p.status)],
+  ['you_owe', 'You owe', p => p.status === 'you_owe'],
+  ['draft_ready', 'Drafts', p => p.status === 'draft_ready' || !!p.draft_id],
+  ['follow_up_due', 'Follow-up due', p => p.status === 'follow_up_due'],
+  ['waiting', 'Waiting', p => p.status === 'waiting'],
+  ['quiet', 'Quiet', p => p.status === 'quiet' || p.status === 'none'],
+  ['other', 'Other mail', p => p.status === 'other'],
+  ['all', 'All', p => true]
+];
+
+let TOKEN = null, ME = null, SIGNATURE = '', FROM = '';
+let people = [], filter = 'attention', currentEmail = null, current = null, latest = null;
+let composeDraftId = null, sending = false, briefBusy = false, searchTimer = null;
+
+/* ---------- utils ---------- */
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function toast(msg, err) { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast show' + (err ? ' err' : ''); clearTimeout(t._t); t._t = setTimeout(() => t.className = 'toast', 3200); }
+function fmtDate(d, long) {
+  if (!d) return '';
+  const x = new Date(d), now = new Date(), days = (now - x) / 86400000;
+  if (long) return x.toLocaleString([], { month: 'short', day: 'numeric', year: x.getFullYear() === now.getFullYear() ? undefined : 'numeric', hour: 'numeric', minute: '2-digit' });
+  if (days < 1 && x.getDate() === now.getDate()) return x.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  if (days < 6) return x.toLocaleDateString([], { weekday: 'short' });
+  return x.toLocaleDateString([], { month: 'short', day: 'numeric', year: x.getFullYear() === now.getFullYear() ? undefined : '2-digit' });
+}
+function fmtDay(d) { if (!d) return ''; const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/); const x = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(d); return x.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }); }
+function ago(d) { if (!d) return ''; const days = Math.floor((Date.now() - new Date(d)) / 86400000); return days <= 0 ? 'today' : days === 1 ? '1 day ago' : days + ' days ago'; }
+function color(s) { const c = ['#0a3161', '#bb133e', '#2e7d32', '#6a1b9a', '#00695c', '#e65100', '#1565c0', '#5d4037']; let h = 0; for (const ch of String(s || '?')) h = ((h << 5) - h) + ch.charCodeAt(0); return c[Math.abs(h) % c.length]; }
+function initial(s) { return (String(s || '?').trim()[0] || '?').toUpperCase(); }
+function addr(s) { const m = String(s || '').match(/[A-Za-z0-9._%+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/); return m ? m[0] : String(s || ''); }
+function hdrs() { return { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + TOKEN }; }
+function attList(a) {
+  if (!Array.isArray(a)) return [];
+  return a.map(x => typeof x === 'string' ? { name: x.split('/').pop(), url: /^https?:/.test(x) ? x : '' } : { name: x.name || x.filename || x.title || 'Attachment', url: x.url || x.URL || x.link || x.href || '' });
+}
+function quotedPart(m) {
+  const body = String(m.body || ''), top = String(m.top || '');
+  if (!top) return body.trim();
+  const i = body.indexOf(top.slice(0, 60));
+  const rest = i >= 0 ? body.slice(i + top.length) : body.slice(top.length);
+  return rest.trim();
+}
+
+/* ---------- auth + boot ---------- */
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session || !session.user) { location.href = 'https://www.victoryvision.app'; return; }
+  TOKEN = session.access_token; ME = String(session.user.email || '').toLowerCase();
+  document.getElementById('userEmail').textContent = ME;
+  FROM = ME;
+  loadUser();
+  renderChips();
+  await loadPeople();
+  const want = new URLSearchParams(location.search).get('email');
+  if (want) openPerson(want.toLowerCase());
+}
+sb.auth.onAuthStateChange((_e, s) => { if (s && s.access_token) TOKEN = s.access_token; });
+setInterval(async () => { const { data: { session } } = await sb.auth.getSession(); if (session) TOKEN = session.access_token; }, 240000);
+
+async function loadUser() {
+  try {
+    const r = await fetch(EP.user + '?customer_id=' + encodeURIComponent(ME));
+    const d = await r.json(); const u = Array.isArray(d) ? d[0] : d;
+    if (!u) return;
+    if (u.signature) SIGNATURE = u.signature;
+    if (u.vv_email) FROM = u.vv_email;
+    const plan = String(u.subscription_plan || 'starter');
+    const m = document.getElementById('medal'); m.textContent = plan; m.className = 'medal ' + plan.toLowerCase();
+    document.getElementById('cFrom').textContent = 'From ' + FROM;
+  } catch (e) {}
+}
+
+/* ---------- people list ---------- */
+async function loadPeople(q) {
+  const { data, error } = await sb.rpc('vv_inbox_people', { p_q: q || null });
+  if (error) { document.getElementById('plist').innerHTML = '<div class="empty">Could not load your people: ' + esc(error.message) + '</div>'; return; }
+  people = data || [];
+  renderChips(); renderList();
+}
+function renderChips() {
+  document.getElementById('chips').innerHTML = FILTERS.map(f => {
+    const n = people.filter(f[2]).length;
+    return '<span class="chip' + (f[0] === filter ? ' on' : '') + '" onclick="setFilter(\'' + f[0] + '\')">' + esc(f[1]) + (people.length ? '<b>' + n + '</b>' : '') + '</span>';
+  }).join('');
+}
+function setFilter(f) { filter = f; renderChips(); renderList(); }
+function renderList() {
+  const f = FILTERS.find(x => x[0] === filter) || FILTERS[0];
+  let list = people.filter(f[2]);
+  const sort = document.getElementById('sort').value;
+  list.sort(sort === 'recent'
+    ? (a, b) => new Date(b.last_at || 0) - new Date(a.last_at || 0)
+    : (a, b) => (a.status_rank - b.status_rank) || (new Date(b.latest_at || b.last_at || 0) - new Date(a.latest_at || a.last_at || 0)));
+  document.getElementById('count').textContent = list.length + (list.length === 1 ? ' person' : ' people');
+  if (!list.length) { document.getElementById('plist').innerHTML = '<div class="empty">Nobody here. Try another filter or search.</div>'; return; }
+  document.getElementById('plist').innerHTML = list.map(p => {
+    const firm = [p.title, p.company].filter(Boolean).join(' · ') || p.email;
+    const snip = p.next_action ? '<i>Next:</i> ' + esc(p.next_action) : (p.latest_dir === 'out' ? '<i>You:</i> ' : '') + esc(p.latest_subject || '') + (p.latest_snippet ? ' <i>– ' + esc(p.latest_snippet) + '</i>' : '');
+    return '<div class="prow' + (p.email === currentEmail ? ' on' : '') + (p.n_unread > 0 ? ' unread' : '') + '" onclick="openPerson(\'' + esc(p.email) + '\')">' +
+      '<div class="av" style="background:' + color(p.email) + '">' + esc(initial(p.name)) + '</div>' +
+      '<div class="pmain"><div class="pline1"><span class="pname">' + esc(p.name) + '</span><span class="pdate">' + fmtDate(p.latest_at || p.last_at) + '</span></div>' +
+      '<div class="pfirm">' + esc(firm) + '</div>' +
+      '<div class="psnip">' + snip + '</div>' +
+      '<span class="st ' + esc(p.status) + '">' + esc(STATUS[p.status] || p.status) + '</span>' +
+      (p.owe_me > 0 ? '<span class="owebadge">' + p.owe_me + ' owed</span>' : '') +
+      '</div></div>';
+  }).join('');
+}
+document.getElementById('sort').addEventListener('change', renderList);
+document.getElementById('q').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  const v = e.target.value.trim();
+  searchTimer = setTimeout(() => { if (v && filter === 'attention') filter = 'all'; loadPeople(v); }, 350);
+});
+
+/* ---------- one person ---------- */
+async function openPerson(email) {
+  currentEmail = email; closeComposer(true); renderList();
+  document.getElementById('mainEmpty').style.display = 'none';
+  document.getElementById('person').style.display = 'block';
+  document.getElementById('right').style.display = 'block';
+  document.getElementById('history').innerHTML = '<div class="muted"><span class="spin"></span>Loading…</div>';
+  document.getElementById('brief').innerHTML = '<div class="muted"><span class="spin"></span>Loading…</div>';
+  const { data, error } = await sb.rpc('vv_inbox_person', { p_email: email });
+  if (currentEmail !== email) return;
+  if (error || !data) { toast('Could not load this person', true); return; }
+  current = data;
+  history.replaceState(null, '', '?email=' + encodeURIComponent(email));
+  renderPerson();
+  markRead();
+  const b = current.brief;
+  const stale = !b || !b.refreshed_at || (latest && new Date(b.refreshed_at) < new Date(latest.at));
+  if (stale) requestBrief(false); else renderBrief();
+}
+
+function renderPerson() {
+  const c = current.contact || {}, msgs = current.messages || [];
+  const p = people.find(x => x.email === currentEmail) || {};
+  const real = msgs.filter(m => m.dir !== 'draft');
+  latest = real.find(m => !m.trivial) || real[0] || null;
+  const draft = msgs.find(m => m.dir === 'draft');
+  document.getElementById('pName').textContent = c.name || p.name || currentEmail;
+  document.getElementById('pSub').innerHTML = esc([c.title, c.company].filter(Boolean).join(' · ')) + (c.title || c.company ? ' &nbsp;·&nbsp; ' : '') + '<a href="mailto:' + esc(currentEmail) + '">' + esc(currentEmail) + '</a>' + (c.phone_number ? ' &nbsp;·&nbsp; ' + esc(c.phone_number) : '');
+  const tags = String(c.tags || '').split(',').map(t => t.trim()).filter(t => t && !/^(reminder|exp|arm|grp|enrolled|day\d)/.test(t)).slice(0, 14);
+  document.getElementById('pTags').innerHTML = '<span class="st ' + esc(p.status || 'none') + '" style="margin:0">' + esc(STATUS[p.status] || '') + '</span>' + tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('');
+  document.getElementById('btnDraft').style.display = draft ? '' : 'none';
+  document.getElementById('btnReply').textContent = draft ? 'New reply' : 'Reply';
+  document.getElementById('btnClassic').href = 'messages?contact=' + encodeURIComponent(currentEmail);
+
+  const lc = document.getElementById('latestCard');
+  if (!latest) { lc.style.display = 'none'; }
+  else {
+    lc.style.display = '';
+    const newer = real.filter(m => new Date(m.at) > new Date(latest.at));
+    const note = document.getElementById('lNote');
+    if (newer.length) { note.style.display = ''; note.textContent = 'Shown first because it is the latest substantive message. ' + newer.length + ' minor message' + (newer.length > 1 ? 's' : '') + ' came after it (' + newer.map(m => m.subject || 'no subject').slice(0, 2).join('; ') + ').'; }
+    else note.style.display = 'none';
+    document.getElementById('lWhen').textContent = fmtDate(latest.at, true) + ' · ' + ago(latest.at);
+    document.getElementById('lSubject').textContent = latest.subject || '(no subject)';
+    document.getElementById('lMeta').innerHTML = '<span>From</span><span>' + esc(latest.from || '') + '</span><span>To</span><span>' + esc(latest.to || '') + '</span>' + (latest.cc ? '<span>Cc</span><span>' + esc(latest.cc) + '</span>' : '');
+    document.getElementById('lAtts').innerHTML = attList(latest.attachments).map(a => a.url ? '<a class="att" target="_blank" rel="noopener" href="' + esc(a.url) + '">📎 ' + esc(a.name) + '</a>' : '<span class="att">📎 ' + esc(a.name) + '</span>').join('');
+    document.getElementById('lBody').textContent = latest.top || latest.body || '';
+    const q = quotedPart(latest);
+    document.getElementById('lQuoted').textContent = q;
+    document.getElementById('lQuoted').style.display = 'none';
+    document.getElementById('lToggle').style.display = q ? '' : 'none';
+    document.getElementById('lToggle').textContent = 'Show quoted text';
+  }
+  document.getElementById('hq').value = '';
+  renderHistory();
+  renderStats();
+  renderAnalysis();
+  renderMeetings();
+}
+function toggleLatestQuote() {
+  const q = document.getElementById('lQuoted'), b = document.getElementById('lToggle');
+  const on = q.style.display === 'none'; q.style.display = on ? '' : 'none'; b.textContent = on ? 'Hide quoted text' : 'Show quoted text';
+}
+
+function renderHistory() {
+  const msgs = (current && current.messages) || [];
+  const term = document.getElementById('hq').value.trim().toLowerCase();
+  const list = term ? msgs.filter(m => (String(m.subject || '') + ' ' + String(m.body || '') + ' ' + JSON.stringify(m.attachments || '')).toLowerCase().includes(term)) : msgs;
+  document.getElementById('hCount').textContent = msgs.filter(m => m.dir === 'in').length + ' received · ' + msgs.filter(m => m.dir === 'out').length + ' sent';
+  const groups = {};
+  list.forEach(m => { const k = m.thread || ('x' + m.id); (groups[k] = groups[k] || []).push(m); });
+  const keys = Object.keys(groups).sort((a, b) => new Date(groups[b][0].at) - new Date(groups[a][0].at));
+  if (!keys.length) { document.getElementById('history').innerHTML = '<div class="muted">No messages match.</div>'; return; }
+  document.getElementById('history').innerHTML = keys.map((k, gi) => {
+    const g = groups[k];
+    const subj = (g[g.length - 1].subject || g[0].subject || '(no subject)').replace(/^\s*((re|fwd?|fw)\s*:\s*)+/i, '');
+    return '<div class="thread"><div class="thead" onclick="this.parentNode.classList.toggle(\'shut\')"><b>' + esc(subj) + '</b><span>' + g.length + ' · ' + fmtDate(g[0].at) + '</span></div>' +
+      g.map(m => {
+        const label = m.dir === 'in' ? 'IN' : m.dir === 'out' ? 'SENT' : 'DRAFT';
+        const q = quotedPart(m);
+        return '<div class="msg' + (m.trivial ? ' minor' : '') + '" id="m' + m.id + '">' +
+          '<div class="mline" onclick="this.parentNode.classList.toggle(\'open\')"><span class="mdir ' + m.dir + '">' + label + '</span><span class="mtext">' + esc((m.top || m.body || '').replace(/\s+/g, ' ').slice(0, 160)) + '</span><span class="muted">' + fmtDate(m.at, true) + '</span></div>' +
+          '<div class="mbody"><div class="meta"><span>From</span><span>' + esc(m.from || '') + '</span><span>To</span><span>' + esc(m.to || '') + '</span>' + (m.cc ? '<span>Cc</span><span>' + esc(m.cc) + '</span>' : '') + '<span>Subject</span><span>' + esc(m.subject || '') + '</span></div>' +
+          '<div class="atts">' + attList(m.attachments).map(a => a.url ? '<a class="att" target="_blank" rel="noopener" href="' + esc(a.url) + '">📎 ' + esc(a.name) + '</a>' : '<span class="att">📎 ' + esc(a.name) + '</span>').join('') + '</div>' +
+          '<div class="body">' + esc(m.top || m.body || '') + '</div>' +
+          (q ? '<button class="toggle" onclick="var n=this.nextElementSibling;n.style.display=n.style.display===\'none\'?\'\':\'none\'">Show or hide quoted text</button><div class="quoted" style="display:none">' + esc(q) + '</div>' : '') +
+          '<div class="crow">' + (m.dir === 'draft' ? '<button class="ghost" onclick="openDraft(' + m.id + ')">Edit draft</button>' : '<button class="ghost" onclick="openReply(' + m.id + ')">Reply to this</button>') + '</div>' +
+          '</div></div>';
+      }).join('') + '</div>';
+  }).join('');
+}
+function jumpTo(id) {
+  const el = document.getElementById('m' + id); if (!el) return;
+  el.classList.add('open'); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function renderStats() {
+  const msgs = (current.messages || []).filter(m => m.dir !== 'draft'), c = current.contact || {};
+  const ins = msgs.filter(m => m.dir === 'in'), outs = msgs.filter(m => m.dir === 'out');
+  const first = msgs.length ? msgs[msgs.length - 1].at : null;
+  const rows = [
+    ['First email', first ? fmtDate(first) + ' (' + ago(first) + ')' : '–'],
+    ['Emails', ins.length + ' from them · ' + outs.length + ' from you'],
+    ['Last from them', ins[0] ? fmtDate(ins[0].at) + ' · ' + ago(ins[0].at) : '–'],
+    ['Last from you', outs[0] ? fmtDate(outs[0].at) + ' · ' + ago(outs[0].at) : '–'],
+    ['Meetings', String((current.meetings || []).length) + (c.meeting_date ? ' · last ' + fmtDay(c.meeting_date) : '')],
+    ['Client since', c.client_won_date ? fmtDay(c.client_won_date) : 'not yet']
+  ];
+  if (c.conversion_revenue) rows.push(['Revenue', '$' + Number(c.conversion_revenue).toLocaleString()]);
+  document.getElementById('stats').innerHTML = rows.map(r => '<span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span>').join('');
+}
+function renderAnalysis() {
+  const c = current.contact;
+  const el = document.getElementById('analysis');
+  if (!c) { el.innerHTML = '<div class="muted">This person is not in your Contacts yet, so there is no saved analysis.</div>'; return; }
+  el.innerHTML =
+    '<div class="kv" style="margin-bottom:10px"><span>Close chance</span><span>' + esc(c.close_probability || 'not scored') + '</span>' +
+    (c.meetings_to_close ? '<span>Meetings to close</span><span>' + esc(c.meetings_to_close) + '</span>' : '') + '</div>' +
+    '<div class="muted" style="margin-bottom:4px">Next steps (you can edit)</div>' +
+    '<textarea class="ns" id="nsBox">' + esc(c.next_steps || '') + '</textarea>' +
+    '<div class="crow" style="margin-top:6px"><button class="ghost" onclick="saveNextSteps()">Save next steps</button><span class="muted" id="nsMsg"></span></div>' +
+    (c.analysis ? '<div class="muted" style="margin:12px 0 4px">Analysis</div><div style="font-size:13px;line-height:1.45;white-space:pre-wrap">' + esc(String(c.analysis).slice(0, 1400)) + '</div>' : '') +
+    (c.conversion_tips ? '<div class="muted" style="margin:12px 0 4px">Conversion tips</div><div style="font-size:13px;line-height:1.45;white-space:pre-wrap">' + esc(String(c.conversion_tips).slice(0, 900)) + '</div>' : '');
+}
+async function saveNextSteps() {
+  const c = current.contact; if (!c) return;
+  const v = document.getElementById('nsBox').value;
+  const { error } = await sb.from('contacts').update({ next_steps: v }).eq('id', c.id);
+  document.getElementById('nsMsg').textContent = error ? 'Not saved: ' + error.message : 'Saved';
+  if (!error) c.next_steps = v;
+}
+function renderMeetings() {
+  const m = current.meetings || [];
+  document.getElementById('mtgCard').style.display = m.length ? '' : 'none';
+  document.getElementById('mtgs').innerHTML = m.slice(0, 6).map(x => '<div class="mt"><b>' + esc(fmtDate(x.start_at)) + '</b> ' + esc(x.title || '') + (x.summary ? '<div class="muted" style="margin-top:3px">' + esc(String(x.summary).slice(0, 260)) + (String(x.summary).length > 260 ? '…' : '') + '</div>' : '') + '</div>').join('');
+}
+
+/* ---------- brief: what happened, who owes what, next action ---------- */
+async function requestBrief(force) {
+  if (briefBusy || !currentEmail) return;
+  briefBusy = true;
+  const email = currentEmail;
+  document.getElementById('briefBtn').disabled = true;
+  if (force || !current.brief) document.getElementById('brief').innerHTML = '<div class="muted"><span class="spin"></span>Reading the thread… about 20 seconds.</div>';
+  else renderBrief('<span class="spin"></span>Updating with the newest email…');
+  try {
+    const r = await fetch(EP.brief, { method: 'POST', headers: hdrs(), body: JSON.stringify({ email, force: !!force }) });
+    const j = await r.json();
+    if (currentEmail !== email) return;
+    if (j && j.ok && j.brief) {
+      current.brief = { brief: j.brief, refreshed_at: j.refreshed_at };
+      const p = people.find(x => x.email === email);
+      if (p) {
+        p.next_action = (j.brief.next_action || {}).text || p.next_action;
+        p.owe_me = (j.brief.owes || []).filter(o => o.owner === 'me' && o.status === 'open').length;
+        if (j.brief.reply_needed === false && p.status === 'you_owe' && !p.owe_me) p.status = 'none';
+        renderList();
+      }
+      renderBrief();
+    } else {
+      document.getElementById('brief').innerHTML = '<div class="muted">' + esc((j && j.error) || 'No brief yet.') + '</div>';
+    }
+  } catch (e) {
+    if (currentEmail === email) document.getElementById('brief').innerHTML = '<div class="muted">Could not reach the brief service. Try Refresh.</div>';
+  } finally { briefBusy = false; document.getElementById('briefBtn').disabled = false; }
+}
+function renderBrief(status) {
+  const wrap = current.brief, el = document.getElementById('brief');
+  if (!wrap || !wrap.brief) { el.innerHTML = '<div class="muted">No brief yet.</div>'; return; }
+  const b = wrap.brief, owes = Array.isArray(b.owes) ? b.owes : [];
+  const mine = owes.filter(o => o.owner === 'me'), theirs = owes.filter(o => o.owner !== 'me');
+  const item = o => {
+    const snoozed = o.status === 'snoozed' && o.snooze_until && new Date(o.snooze_until) > new Date();
+    if (snoozed) return '';
+    return '<div class="oitem' + (o.status === 'done' ? ' done' : '') + '">' + esc(o.item) + (o.due ? ' <b style="color:var(--red)">· due ' + esc(fmtDay(o.due)) + '</b>' : '') +
+      (o.evidence ? '<span class="ev">“' + esc(o.evidence) + '”' + (o.source_email_id ? ' <a href="javascript:jumpTo(' + Number(o.source_email_id) + ')">see email</a>' : '') + '</span>' : '') +
+      '<div class="obtn">' + (o.status === 'done'
+        ? '<button onclick="setItem(\'' + esc(o.id) + '\',\'open\')">Reopen</button>'
+        : '<button onclick="setItem(\'' + esc(o.id) + '\',\'done\')">Done</button><button onclick="setItem(\'' + esc(o.id) + '\',\'snoozed\',3)">Snooze 3 days</button>' + (o.owner === 'me' ? '<button onclick="draftFor(\'' + esc(o.id) + '\')">Write it</button>' : '')) +
+      '</div></div>';
+  };
+  const na = b.next_action || {};
+  el.innerHTML =
+    (status ? '<div class="muted" style="margin-bottom:8px">' + status + '</div>' : '') +
+    (b.last_happened && b.last_happened.text ? '<p class="lh"><b>Last:</b> ' + esc(b.last_happened.text) + (b.last_happened.email_id ? ' <a href="javascript:jumpTo(' + Number(b.last_happened.email_id) + ')">see email</a>' : '') + '</p>' : '') +
+    (na.text ? '<div class="next"><b>Next:</b> ' + esc(na.text) + '<small>' + (na.owner === 'them' ? 'Their move' : 'Your move') + (na.due ? ' · by ' + esc(fmtDay(na.due)) : '') + '</small></div>' : '') +
+    '<div class="owe"><h4>You owe (' + mine.filter(o => o.status === 'open').length + ')</h4>' + (mine.map(item).join('') || '<div class="muted">Nothing open.</div>') +
+    '<h4>They owe (' + theirs.filter(o => o.status === 'open').length + ')</h4>' + (theirs.map(item).join('') || '<div class="muted">Nothing open.</div>') + '</div>' +
+    '<div class="kv" style="margin-top:12px">' +
+    (b.stage ? '<span>Stage</span><span>' + esc(b.stage) + '</span>' : '') +
+    (b.milestone ? '<span>Next milestone</span><span>' + esc(b.milestone) + '</span>' : '') +
+    (b.blocker ? '<span>Blocker</span><span>' + esc(b.blocker) + '</span>' : '') + '</div>' +
+    '<div class="muted" style="margin-top:10px">Updated ' + esc(fmtDate(wrap.refreshed_at, true)) + '. It refreshes itself when a new substantive email arrives.</div>';
+}
+async function setItem(id, status, days) {
+  const until = days ? new Date(Date.now() + days * 86400000).toISOString() : null;
+  const { data, error } = await sb.rpc('vv_brief_item_set', { p_email: currentEmail, p_item_id: id, p_status: status, p_snooze_until: until });
+  if (error) { toast('Could not update: ' + error.message, true); return; }
+  if (data) current.brief.brief = data;
+  const p = people.find(x => x.email === currentEmail);
+  if (p && data) { p.owe_me = (data.owes || []).filter(o => o.owner === 'me' && o.status === 'open').length; renderList(); }
+  renderBrief();
+}
+function draftFor(id) {
+  const o = ((current.brief && current.brief.brief && current.brief.brief.owes) || []).find(x => x.id === id);
+  openReply();
+  if (o) { const ta = document.getElementById('cBody'); ta.value = '[' + o.item + ']\n\n' + ta.value; ta.focus(); ta.setSelectionRange(0, 0); }
+}
+
+/* ---------- read state ---------- */
+function markRead() {
+  const ids = (current.messages || []).filter(m => m.unread).slice(0, 15).map(m => m.id);
+  ids.forEach(id => fetch(EP.read, { method: 'POST', headers: hdrs(), body: JSON.stringify({ customer_id: ME, email_id: id }) }).catch(() => {}));
+  const p = people.find(x => x.email === currentEmail);
+  if (p && ids.length) { p.n_unread = 0; renderList(); }
+}
+
+/* ---------- compose ---------- */
+function withSig(text) {
+  const t = String(text || '');
+  if (!SIGNATURE || t.includes(SIGNATURE)) return t;
+  const m = t.search(/\n*--- (Original|Forwarded) Message ---/);
+  if (m >= 0) { const top = t.slice(0, m).replace(/\s+$/, ''); return (top ? top + '\n\n' : '\n\n') + SIGNATURE + '\n\n\n' + t.slice(m).replace(/^\n+/, ''); }
+  return (t.replace(/\s+$/, '') ? t.replace(/\s+$/, '') + '\n\n' : '\n\n') + SIGNATURE;
+}
+function showComposer(title) {
+  document.getElementById('cTitle').textContent = title;
+  document.getElementById('composer').classList.add('on');
+  document.getElementById('cFrom').textContent = 'From ' + FROM;
+  document.getElementById('composer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const ta = document.getElementById('cBody'); ta.focus(); try { ta.setSelectionRange(0, 0); ta.scrollTop = 0; } catch (e) {}
+}
+function openReply(id) {
+  const msgs = (current && current.messages) || [];
+  const m = id ? msgs.find(x => x.id === id) : (latest && latest.dir === 'in' ? latest : (msgs.find(x => x.dir === 'in') || latest));
+  composeDraftId = null; document.getElementById('cDelete').style.display = 'none';
+  document.getElementById('cTo').value = currentEmail;
+  document.getElementById('cCc').value = '';
+  const subj = (m && m.subject) || '';
+  document.getElementById('cSubject').value = subj ? 'Re: ' + subj.replace(/^\s*re:\s*/i, '') : '';
+  document.getElementById('cBody').value = withSig(m ? '\n\n\n--- Original Message ---\nFrom: ' + (m.from || '') + '\nDate: ' + new Date(m.at).toLocaleString() + '\nSubject: ' + (m.subject || '') + '\n\n' + (m.body || '') : '');
+  showComposer('Reply');
+}
+function openNew(to) {
+  if (!document.getElementById('person').style.display || document.getElementById('person').style.display === 'none') {
+    location.href = 'messages' + (to ? '?contact=' + encodeURIComponent(to) : '');
+    return;
+  }
+  composeDraftId = null; document.getElementById('cDelete').style.display = 'none';
+  document.getElementById('cTo').value = to || '';
+  document.getElementById('cCc').value = '';
+  document.getElementById('cSubject').value = '';
+  document.getElementById('cBody').value = withSig('');
+  showComposer('New email');
+}
+function openDraft(id) {
+  const msgs = (current && current.messages) || [];
+  const d = id ? msgs.find(x => x.id === id) : msgs.find(x => x.dir === 'draft');
+  if (!d) return;
+  composeDraftId = d.id; document.getElementById('cDelete').style.display = '';
+  document.getElementById('cTo').value = d.to || currentEmail;
+  document.getElementById('cCc').value = d.cc || '';
+  document.getElementById('cSubject').value = d.subject || '';
+  document.getElementById('cBody').value = withSig(d.body || '');
+  showComposer('Draft');
+}
+function closeComposer(silent) { document.getElementById('composer').classList.remove('on'); composeDraftId = null; }
+
+async function sendEmail() {
+  if (sending) return;
+  const to = document.getElementById('cTo').value.trim();
+  if (!to) { toast('Add a recipient', true); return; }
+  sending = true;
+  const btn = document.getElementById('cSend'); btn.disabled = true; btn.textContent = 'Sending…';
+  const payload = {
+    customer_id: ME, from: FROM, to,
+    subject: document.getElementById('cSubject').value.trim(),
+    cc: document.getElementById('cCc').value.trim() || null,
+    bcc: ME,
+    body: document.getElementById('cBody').value,
+    attachments: [], signature_in_body: true, draft: false
+  };
+  try {
+    const r = await fetch(EP.send, { method: 'POST', headers: hdrs(), body: JSON.stringify(payload) });
+    if (!r.ok) throw new Error('send failed');
+    if (composeDraftId) await fetch(EP.del, { method: 'POST', headers: hdrs(), body: JSON.stringify({ customer_id: ME, email_id: composeDraftId }) }).catch(() => {});
+    toast('Sent');
+    closeComposer();
+    setTimeout(() => { loadPeople(document.getElementById('q').value.trim()); if (currentEmail) openPerson(currentEmail); }, 2500);
+  } catch (e) { toast('Could not send. Nothing went out.', true); }
+  finally { sending = false; btn.disabled = false; btn.textContent = 'Send'; }
+}
+async function saveDraft() {
+  const payload = {
+    customer_id: ME, id: composeDraftId, from: FROM,
+    to: document.getElementById('cTo').value.trim(),
+    cc: document.getElementById('cCc').value.trim() || null, bcc: null,
+    subject: document.getElementById('cSubject').value,
+    body: document.getElementById('cBody').value, attachments: [], draft: true
+  };
+  try {
+    const r = await fetch(EP.draft, { method: 'POST', headers: hdrs(), body: JSON.stringify(payload) });
+    if (!r.ok) throw new Error();
+    const j = await r.json().catch(() => ({}));
+    composeDraftId = j.draft_id || j.id || composeDraftId;
+    document.getElementById('cDelete').style.display = composeDraftId ? '' : 'none';
+    toast('Draft saved');
+    setTimeout(() => { if (currentEmail) openPerson(currentEmail); loadPeople(document.getElementById('q').value.trim()); }, 1200);
+  } catch (e) { toast('Could not save the draft', true); }
+}
+async function deleteDraft() {
+  if (!composeDraftId || !confirm('Delete this draft?')) return;
+  await fetch(EP.del, { method: 'POST', headers: hdrs(), body: JSON.stringify({ customer_id: ME, email_id: composeDraftId }) }).catch(() => {});
+  toast('Draft deleted'); closeComposer();
+  setTimeout(() => { if (currentEmail) openPerson(currentEmail); loadPeople(document.getElementById('q').value.trim()); }, 1200);
+}
+
+boot();
+</script>
+<script src="/victory-bot.js?v=3"></script>
+</body>
+</html>
