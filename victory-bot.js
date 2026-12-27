@@ -285,7 +285,7 @@
     var min = false; try { min = w.sessionStorage.getItem('vvbot_min') === '1'; } catch (e) {}
     ensureCss();
     var tick = acts.map(function (a) { return esc(fix(a.label)) + (a.sub ? ', ' + esc(a.sub) : ''); }).join(' &nbsp;&#9670;&nbsp; ');
-    var dur = Math.max(7, Math.round(acts.map(function (a) { return a.label + ', ' + (a.sub || ''); }).join('   ').length * 0.22));
+    var dur = Math.max(5, Math.round(acts.map(function (a) { return a.label + ', ' + (a.sub || ''); }).join('   ').length * 0.08));
     var items = acts.map(function (a, i) {
       return '<a class="vvbot-go" href="' + esc(a.url) + '?vb=' + esc(a.key) + '" data-key="' + esc(a.key) + '" data-url="' + esc(a.url) + '">' +
         '<span class="vvbot-n">' + (i + 1) + '</span><span><b>' + esc(fix(a.label)) + '</b><i>' + esc(a.sub || '') + '</i>' + ((a.items && a.items.length) ? '<ul class="vvbot-ul">' + a.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</span></a>';
