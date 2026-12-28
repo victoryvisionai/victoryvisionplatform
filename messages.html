@@ -360,6 +360,7 @@ function renderList() {
   list.sort(sort === 'recent'
     ? (a, b) => new Date(b.last_at || 0) - new Date(a.last_at || 0)
     : (a, b) => (a.status_rank - b.status_rank) || (new Date(b.latest_at || b.last_at || 0) - new Date(a.latest_at || a.last_at || 0)));
+  if (filter === 'draft_ready') list.sort((a, b) => (b.draft_id || 0) - (a.draft_id || 0));
   document.getElementById('count').textContent = list.length + (list.length === 1 ? ' person' : ' people');
   if (!list.length) { document.getElementById('plist').innerHTML = '<div class="empty">Nobody here. Try another filter or search.</div>'; return; }
   document.getElementById('plist').innerHTML = list.map(p => {
