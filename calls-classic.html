@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Victory Vision - Calls</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/@telnyx/webrtc@2.27.8/lib/bundle.js"></script>
+<script src="vv-call-v2.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f6f8;color:#222}
+.vvnav{background:#0A3161;padding:0 20px}
+.vvnav ul{list-style:none;margin:0 auto;padding:0;max-width:1400px;display:flex;flex-wrap:wrap;gap:2px}
+.vvnav li{margin:0}
+.vvnav a{display:block;color:#cdd8e6;text-decoration:none;padding:12px 14px;font-size:13px;font-weight:500}
+.vvnav a:hover{background:#1a5490;color:#fff}
+.vvnav a.active{background:#fff;color:#0A3161;font-weight:700}
+.wrap{max-width:1400px;margin:0 auto;padding:20px}
+h1{color:#0A3161;font-size:26px;margin:0 0 4px}
+.sub{color:#667;font-size:14px;margin-bottom:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.05em;color:#667;text-transform:uppercase}
+.chip{background:#fff;border:1px solid #ccd5cf;color:#40514a;padding:6px 12px;border-radius:16px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:#0A3161;color:#0A3161}
+.chip.on{background:#0A3161;color:#fff;border-color:#0A3161}
+select.sel,input[type=text]{padding:7px 10px;border:1px solid #ccc;border-radius:6px;font-size:13px;background:#fff}
+input[type=text]{min-width:200px}
+.modebar{background:#eef3f8;border:1px solid #d6e0ea;border-radius:8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:14px}
+.modebar label{font-size:13px;cursor:pointer;display:flex;gap:5px;align-items:center}
+.btn{background:#0A3161;color:#fff;border:none;padding:9px 16px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.layout{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.09);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#0A3161;color:#fff;text-align:left;padding:10px 8px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0}
+td{padding:9px 8px;border-bottom:1px solid #eef1f4;vertical-align:top}
+tr:hover td{background:#f7fbff}
+tr.sel td{background:#e8f2ff}
+.nm{cursor:pointer}
+.tier{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:700;color:#fff}
+.t1{background:#c0392b}.t2{background:#e67e22}.t3{background:#2980b9}.t4{background:#7f8c8d}
+.sig{font-size:11px;color:#666}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px}
+.g{background:#27ae60}.y{background:#f1c40f}.r{background:#bdc3c7}
+.panel{position:sticky;top:16px}
+.ph{background:linear-gradient(135deg,#0A3161,#1a5490);color:#fff;padding:14px 16px}
+.ph h3{margin:0;font-size:17px}
+.ph .m{font-size:12px;opacity:.85;margin-top:2px}
+.pb{padding:16px;max-height:calc(100vh - 220px);overflow-y:auto}
+.sec{margin-bottom:14px}
+.sec h4{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#0A3161}
+.box{background:#f8f9fa;border-left:3px solid #0A3161;padding:10px;border-radius:4px;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.callbtn{width:100%;padding:12px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;background:#27ae60;color:#fff;margin-bottom:10px}
+.empty{padding:50px 20px;text-align:center;color:#889}
+.toast{position:fixed;top:16px;right:16px;background:#0A3161;color:#fff;padding:12px 18px;border-radius:6px;z-index:9999;display:none;max-width:380px;font-size:14px}
+.toast.err{background:#c0392b}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<nav class="vvnav"><ul>
+<li><a href="/ai">AI</a></li><li><a href="/meetings-analysis">Meetings</a></li>
+<li><a href="/calls" class="active">Calls</a></li><li><a href="/deals">Deals</a></li><li><a href="/pipeline">Pipeline</a></li>
+<li><a href="/messages">Messages</a></li><li><a href="/contacts">Contacts</a></li>
+<li><a href="/social">Social</a></li><li><a href="/ads">Ads</a></li>
+<li><a href="/campaigns">Campaigns</a></li><li><a href="/media">Media</a></li>
+<li><a href="/pages">Pages</a></li><li><a href="/companyprofile">Profile</a></li>
+<li><a href="/settings">Settings</a></li>
+</ul></nav>
+
+<div class="wrap">
+<h1>&#128222; Calls</h1>
+<div class="sub">Today&#39;s 20: committed first, then soft circle, pitched, soft touch and not contacted, ranked inside each stage by the same score Pipeline uses. Anyone called today drops off, anyone called 3 days in a row rests for a week, and new people fill in. Click a name to load prep, then call.
+  <button id="refreshCallListBtn" onclick="refreshCallList()" style="margin-left:12px;padding:4px 12px;font-size:12px;border-radius:6px;border:1px solid #0A3161;background:#fff;color:#0A3161;cursor:pointer;">↻ Refresh Call List</button>
+  </div>
+
+<div class="bar">
+  <span class="lbl">Segment</span>
+  <button class="chip f on" data-f="today">Today&#39;s 20</button>
+  <button class="chip f" data-f="all">All</button>
+  <button class="chip f" data-f="t1">Tier 1</button>
+  <button class="chip f" data-f="hot">Clicked</button>
+  <button class="chip f" data-f="opened">Opened</button>
+  <button class="chip f" data-f="never">Never contacted</button>
+  <button class="chip f" data-f="due">Follow-up due</button>
+  <input type="text" id="q" placeholder="Search name or company...">
+</div>
+
+<div class="bar">
+  <span class="lbl">Last called</span>
+  <button class="chip rc on" data-rc="any">Any</button>
+  <button class="chip rc" data-rc="none">Never called</button>
+  <button class="chip rc" data-rc="7">1 wk+</button>
+  <button class="chip rc" data-rc="30">1 mo+</button>
+  <button class="chip rc" data-rc="90">3 mo+</button>
+  <button class="chip rc" data-rc="180">6 mo+</button>
+  <button class="chip rc" data-rc="callback">Needs callback</button>
+  <select class="sel" id="dealSel"><option value="">All deals</option></select>
+  <select class="sel" id="tagSel"><option value="">All tags</option></select>
+  <span id="count" class="sig"></span>
+</div>
+
+<div class="modebar">
+  <span class="lbl">Call mode</span>
+  <label><input type="radio" name="cm" value="human" checked> I make the call</label>
+  <label><input type="radio" name="cm" value="handoff"> AI opens, hands to me</label>
+  <label><input type="radio" name="cm" value="ai"> AI runs the whole call</label>
+  <span style="margin-left:auto;font-size:13px" id="selCount">0 selected</span>
+  <button class="btn" id="enrollBtn" disabled>Enroll in AI calls</button>
+</div>
+
+<div class="layout">
+  <div class="card">
+    <table>
+      <thead><tr>
+        <th style="width:28px"><input type="checkbox" id="selAll"></th>
+        <th style="width:96px">Rank</th><th>Name</th><th>Company</th>
+        <th style="width:70px">Close</th><th style="width:112px">Signals</th><th style="width:100px">Phone</th>
+      </tr></thead>
+      <tbody id="rows"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card panel">
+    <div class="ph"><h3 id="pn">Select a prospect</h3><div class="m" id="pm">&nbsp;</div></div>
+    <div class="pb" id="pb"><div class="empty">Pick someone from the list.</div></div>
+  </div>
+</div>
+</div>
+
+<script>
+const SUPABASE_URL='https://nyyvsdkumxvuwimmucdb.supabase.co';
+const SUPABASE_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55eXZzZGt1bXh2dXdpbW11Y2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM3MzY5OTQsImV4cCI6MjA1OTMxMjk5NH0.7m7R_8mBhp7X8itl5cR81xbX2AjJUm2SIPR0FUv6ouU';
+const EP={
+  getContacts:'https://victoryvision.app.n8n.cloud/webhook/contacts/get',
+  enrollAI:'https://victoryvision.app.n8n.cloud/webhook/calls/enroll-ai'
+};
+let sb=null,CID=null,ALL=[],VIEW=[],CUR=null;
+let FILT='today',RC='any',DEAL='',TAG='';
+const PICKED=new Set();
+// ===== Today's 20 (v202612031630) =====
+let CALLDAYS={},DEALPRICE={},TODAY=[];
+const STAGE_RANK={'not-contacted':1,'soft-touch':2,'pitched':3,'soft-circle':4,'committed':5};
+const STAGE_LABEL={1:'Not contacted',2:'Soft touch',3:'Pitched',4:'Soft circle',5:'Committed'};
+const STAGE_QUOTA={5:99,4:99,3:6,2:6,1:4};
+const TODAY_N=20;
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dayKey(v){if(!v)return null;const s=String(v);if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const d=new Date(s);return isNaN(d)?null:ymd(d);}
+function shiftDay(n){const d=new Date();d.setDate(d.getDate()-n);return ymd(d);}
+function digits(p){return String(p||'').replace(/[^0-9]/g,'').slice(-10);}
+async function loadCallHistory(){
+  CALLDAYS={};
+  try{
+    const since=new Date(Date.now()-14*86400000).toISOString();
+    const r=await sb.from('calls').select('contact_id,number_called,created_at').eq('customer_id',CID).gte('created_at',since).limit(5000);
+    (r.data||[]).forEach(function(k){
+      const day=dayKey(k.created_at);if(!day)return;
+      if(k.contact_id){const a='id:'+k.contact_id;(CALLDAYS[a]=CALLDAYS[a]||{})[day]=1;}
+      const dg=digits(k.number_called);if(dg.length===10){const b='ph:'+dg;(CALLDAYS[b]=CALLDAYS[b]||{})[day]=1;}
+    });
+  }catch(e){console.warn('[calls] history',e);}
+}
+async function loadDealPrices(){
+  DEALPRICE={};
+  try{
+    const r=await sb.from('campaigns').select('slug,meta').eq('customer_id',CID).eq('type','deal');
+    (r.data||[]).forEach(function(d){
+      let m=d.meta;if(typeof m==='string'){try{m=JSON.parse(m);}catch(e){m={};}}
+      if(d.slug)DEALPRICE[d.slug]=num(String((m&&m.price)||'').split('/')[0]);
+    });
+  }catch(e){console.warn('[calls] prices',e);}
+}
+function callDays(c){
+  const s={};
+  [CALLDAYS['id:'+c.id],CALLDAYS['ph:'+digits(c.phone_number)]].forEach(function(m){if(m)Object.keys(m).forEach(function(k){s[k]=1;});});
+  const lc=dayKey(c.last_called);if(lc)s[lc]=1;
+  return s;
+}
+// Rotation: called today = done for today; called 3 days in a row = rests until a week after the last of those calls.
+function resting(c){
+  const s=callDays(c);
+  if(s[shiftDay(0)])return 'Called today';
+  for(let e=1;e<=7;e++){if(s[shiftDay(e)]&&s[shiftDay(e+1)]&&s[shiftDay(e+2)])return 'Called 3 days in a row';}
+  return null;
+}
+// Best open stage across this contact's deals; ties go to the higher-priced deal.
+// sc = the contact's 0-100 rank inside that deal (contacts.scores[slug], refreshed hourly),
+// the same number pipeline.html sorts each stage column by.
+function openStage(c){
+  let best=0,price=0,slug=null;
+  let sc=c.scores;if(typeof sc==='string'){try{sc=JSON.parse(sc);}catch(e){sc=null;}}
+  String(c.tags||'').split(',').forEach(function(t){
+    const m=t.trim().match(/^deal:([a-z0-9-]+):([a-z-]+)$/i);if(!m)return;
+    const r=STAGE_RANK[m[2].toLowerCase()];if(!r)return;
+    const p=DEALPRICE[m[1]]||0;
+    if(r>best||(r===best&&p>price)){best=r;price=p;slug=m[1];}
+  });
+  const ds=(sc&&slug&&sc[slug]!=null)?num(sc[slug]):-1;
+  return {rank:best,price:price,slug:slug,score:ds};
+}
+function todayBlock(c){
+  const tg=String(c.tags||'');
+  if(/do-not-call/.test(tg))return 'Do not call';
+  if(/(^|,)\s*archived:/.test(tg))return 'Archived';
+  const hold=tg.match(/hold-until:(\d{4}-\d{2}-\d{2})/);if(hold&&new Date(hold[1])>new Date())return 'On hold';
+  if(digits(c.phone_number).length<10)return 'No phone';
+  if(c.meeting_date){const d=days(c.meeting_date);if(d===null||d<0)return 'Meeting booked';if(d<14)return 'Met recently';}
+  return resting(c);
+}
+function todayScore(c){
+  let s=c._s;
+  if(excluded(c))s+=100000;
+  const la=days(c.last_called);if(la!==null&&la<3)s+=800;
+  return s;
+}
+function cmpToday(a,b){return b._st.rank-a._st.rank||b._st.price-a._st.price||b._st.score-a._st.score||b._ts-a._ts;}
+function buildToday(){
+  const pool=ALL.filter(function(c){return c._st.rank>0&&!todayBlock(c);}).sort(cmpToday);
+  const out=[],used={};
+  [5,4,3,2,1].forEach(function(r){
+    pool.filter(function(c){return c._st.rank===r;}).slice(0,STAGE_QUOTA[r]).forEach(function(c){
+      if(out.length<TODAY_N){out.push(c);used[c.id]=1;}
+    });
+  });
+  pool.forEach(function(c){if(out.length<TODAY_N&&!used[c.id]){out.push(c);used[c.id]=1;}});
+  return out.sort(cmpToday);
+}
+function tierCell(c){
+  if(FILT==='today'){
+    const r=c._st.rank,cls=r>=4?1:r===3?2:r===2?3:4;
+    return '<span class="tier t'+cls+'">#'+(TODAY.indexOf(c)+1)+'</span><br><span class="sig">'+STAGE_LABEL[r]+(c._st.score>=0?' · '+c._st.score:'')+'</span>';
+  }
+  return '<span class="tier t'+c._t+'">T'+c._t+'</span>';
+}
+// ===== end Today's 20 =====
+
+function toast(m,e){const t=document.getElementById('toast');t.textContent=m;t.className='toast'+(e?' err':'');t.style.display='block';setTimeout(function(){t.style.display='none';},4500);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function num(v){const n=parseFloat(String(v==null?'':v).replace(/[%$,]/g,''));return isFinite(n)?n:0;}
+function days(d){if(!d)return null;return Math.floor((Date.now()-new Date(d).getTime())/86400000);}
+
+function excluded(c){
+  const tg=String(c.tags||'');
+  if(/do-not-call/.test(tg))return 'Do not call';if(/:declined\b/.test(tg))return 'Declined';if(/(^|,)\s*archived:/.test(tg))return 'Archived';
+  const hold=tg.match(/hold-until:(\d{4}-\d{2}-\d{2})/);
+  if(hold&&new Date(hold[1])>new Date())return 'On hold until '+hold[1];
+  if(!c.phone_number)return 'No phone number';
+  if(c.meeting_date){
+    const d=days(c.meeting_date);
+    if(d===null||d<0)return 'Meeting booked';
+    if(d<14)return 'Met '+d+'d ago';
+  }
+  const lc=days(c.last_called);
+  if(lc!==null&&lc<3)return 'Called '+lc+'d ago';
+  return null;
+}
+
+function tier(c){
+  if(excluded(c))return 9;
+  const t=String(c.tags||'').match(/call-list-t([1-7])/);
+  if(t)return Math.min(parseInt(t[1],10),4);
+  const p=num(c.close_probability);
+  if(c.last_clicked_date&&p>=50)return 1;
+  if(p>=60)return 1;
+  if(c.last_clicked_date||p>=35||c.last_responded)return 2;
+  if(c.last_opened_date)return 3;
+  return 4;
+}
+function score(c){
+  const t=String(c.tags||'').match(/call-list-t([1-7])/);
+  let s=t?(9000-parseInt(t[1],10)*1000):0;
+  const co=String(c.tags||'').match(/call-order:(\d+)/);if(co)s+=100000-parseInt(co[1],10)*100;
+  s+=num(c.close_probability)*10;
+  if(c.last_clicked_date){const d=days(c.last_clicked_date);s+=(d!==null&&d<7)?900:400;}
+  if(c.last_responded)s+=700;
+  if(c.last_opened_date)s+=150;
+  if(excluded(c))s-=100000;            // keep excluded contacts off the top of the list
+  if(c.meeting_date)s-=250;            // a booked meeting is a reason NOT to cold call
+  s+=Math.min(num(c.client_ann_est)/1000,500);
+  if(c.next_steps)s+=120;
+  const la=days(c.last_called);
+  if(la!==null&&la<3)s-=800;
+  return s;
+}
+function sigs(c){
+  let h='';
+  if(c.last_clicked_date)h+='<span class="dot g"></span>Clicked '+days(c.last_clicked_date)+'d<br>';
+  else if(c.last_opened_date)h+='<span class="dot y"></span>Opened '+days(c.last_opened_date)+'d<br>';
+  else if(c.last_emailed_date)h+='<span class="dot r"></span>Emailed '+days(c.last_emailed_date)+'d<br>';
+  if(c.last_responded)h+='<span class="dot g"></span>Replied<br>';
+  if(c.last_called)h+='<span class="sig">Called '+days(c.last_called)+'d ago</span>';
+  else h+='<span class="sig">Never called</span>';
+  return h;
+}
+// Deal tags look like deal:forge52:candidate - the middle segment is the deal.
+function dealsOf(c){
+  const out=[];
+  String(c.tags||'').split(',').forEach(function(t){
+    const m=t.trim().match(/^deal:([a-z0-9-]+)/i);
+    if(m)out.push(m[1]);
+  });
+  return out;
+}
+function plainTags(c){
+  return String(c.tags||'').split(',').map(function(t){return t.trim();})
+    .filter(function(t){return t&&t.indexOf('deal:')!==0&&t.indexOf('call-list-t')!==0;});
+}
+
+async function refreshCallList(){
+  const btn = document.getElementById('refreshCallListBtn');
+  btn.disabled = true;
+  const orig = btn.textContent;
+  btn.textContent = '⏳ Refreshing...';
+  try {
+    const r = await fetch('https://victoryvision.app.n8n.cloud/webhook/contacts/refresh-call-list', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customer_id: CID })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    location.reload();
+  } catch (e) {
+    console.error('[refreshCallList]', e);
+    btn.disabled = false;
+    btn.textContent = orig;
+    alert('Refresh failed - try again in a moment.');
+  }
+}
+
+async function boot(){
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON);
+  const r0=await sb.auth.getSession();
+  if(!r0||!r0.data||!r0.data.session){location.href='/login.html';return;}
+  CID=r0.data.session.user.email;
+  if(window.VVCall)VVCall.init({customerId:CID,onEnd:function(){load();}});
+  load();
+}
+
+async function load(){
+  try{
+    await Promise.all([loadCallHistory(),loadDealPrices()]);
+    const r=await fetch(EP.getContacts,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer_id:CID})});
+    let c=await r.json();if(!Array.isArray(c))c=[c];
+    ALL=c.filter(function(x){return x&&x.phone_number&&String(x.phone_number).replace(/[^0-9]/g,'').length>=10;});
+    ALL.forEach(function(x){x._t=tier(x);x._s=score(x);x._st=openStage(x);x._ts=todayScore(x);});
+    ALL.sort(function(a,b){return a._t-b._t||b._s-a._s;});
+    TODAY=buildToday();
+    buildDropdowns();
+    render();
+  }catch(e){document.getElementById('rows').innerHTML='<tr><td colspan="7" class="empty">Could not load contacts.</td></tr>';}
+}
+
+function buildDropdowns(){
+  const dm={},tm={};
+  ALL.forEach(function(c){
+    dealsOf(c).forEach(function(d){dm[d]=(dm[d]||0)+1;});
+    plainTags(c).forEach(function(t){tm[t]=(tm[t]||0)+1;});
+  });
+  const ds=document.getElementById('dealSel');
+  ds.innerHTML='<option value="">All deals</option>'+Object.keys(dm).sort().map(function(d){
+    return '<option value="'+esc(d)+'">'+esc(d)+' ('+dm[d]+')</option>';}).join('');
+  const ts=document.getElementById('tagSel');
+  ts.innerHTML='<option value="">All tags</option>'+Object.keys(tm).sort()
+    .filter(function(t){return tm[t]>1;})
+    .map(function(t){return '<option value="'+esc(t)+'">'+esc(t)+' ('+tm[t]+')</option>';}).join('');
+}
+
+function passSeg(c){
+  if(FILT==='today')return true;
+  if(FILT==='t1')return c._t===1;
+  if(FILT==='hot')return !!c.last_clicked_date;
+  if(FILT==='opened')return !!c.last_opened_date&&!c.last_clicked_date;
+  if(FILT==='never')return !c.last_emailed_date&&!c.last_called;
+  if(FILT==='due')return !!c.next_steps;
+  return true;
+}
+function passRecency(c){
+  if(RC==='any')return true;
+  if(RC==='none')return !c.last_called;
+  if(RC==='callback')return /callback|call back|follow up|call him|call her|call them/i.test(String(c.next_steps||''));
+  const d=days(c.last_called);
+  if(d===null)return true;
+  return d>=parseInt(RC,10);
+}
+function render(){
+  const q=(document.getElementById('q').value||'').toLowerCase();
+  VIEW=(FILT==='today'?TODAY:ALL).filter(function(c){
+    if(!passSeg(c)||!passRecency(c))return false;
+    if(DEAL&&dealsOf(c).indexOf(DEAL)<0)return false;
+    if(TAG&&plainTags(c).indexOf(TAG)<0)return false;
+    if(q&&String(c.name||'').toLowerCase().indexOf(q)<0&&String(c.company||'').toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+  document.getElementById('count').textContent=FILT==='today'?(VIEW.length+' to call today'):(VIEW.length+' of '+ALL.length+' callable');
+  const tb=document.getElementById('rows');
+  if(!VIEW.length){tb.innerHTML='<tr><td colspan="7" class="empty">No matches.</td></tr>';updateSel();return;}
+  tb.innerHTML=VIEW.slice(0,250).map(function(c){
+    return '<tr id="r_'+c.id+'">'+
+    '<td><input type="checkbox" class="cb" data-id="'+c.id+'"'+(PICKED.has(String(c.id))?' checked':'')+'></td>'+
+    '<td class="nm">'+tierCell(c)+'</td>'+
+    '<td class="nm"><b>'+esc(c.name||'(no name)')+'</b><br><span class="sig">'+esc(c.title||'')+'</span></td>'+
+    '<td class="nm">'+esc(c.company||'')+'</td>'+
+    '<td class="nm"><b>'+(num(c.close_probability)||0)+'%</b>'+(c.client_ann_est?'<br><span class="sig">$'+Math.round(num(c.client_ann_est)/1000)+'K</span>':'')+'</td>'+
+    '<td class="nm">'+sigs(c)+'</td>'+
+    '<td class="sig nm">'+esc(c.phone_number||'')+'</td></tr>';
+  }).join('');
+  Array.prototype.forEach.call(tb.querySelectorAll('.nm'),function(td){
+    td.addEventListener('click',function(){pick(td.parentNode.id.slice(2));});
+  });
+  Array.prototype.forEach.call(tb.querySelectorAll('.cb'),function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(b.checked)PICKED.add(b.dataset.id);else PICKED.delete(b.dataset.id);
+      updateSel();
+    });
+  });
+  updateSel();
+}
+function updateSel(){
+  document.getElementById('selCount').textContent=PICKED.size+' selected';
+  const mode=document.querySelector('input[name=cm]:checked').value;
+  document.getElementById('enrollBtn').disabled=(PICKED.size===0||mode==='human');
+}
+
+function pick(id){
+  CUR=ALL.filter(function(c){return String(c.id)===String(id);})[0];if(!CUR)return;
+  Array.prototype.forEach.call(document.querySelectorAll('tr.sel'),function(r){r.classList.remove('sel');});
+  const r=document.getElementById('r_'+id);if(r)r.classList.add('sel');
+  document.getElementById('pn').textContent=CUR.name||'(no name)';
+  document.getElementById('pm').textContent=[CUR.title,CUR.company].filter(Boolean).join(' - ')||' ';
+  document.getElementById('pb').innerHTML=
+    '<button class="callbtn" id="cbn">&#9742; Call '+esc(CUR.phone_number||'')+'</button>'+
+    (CUR.next_steps?'<div class="sec"><h4>Outstanding Next Step</h4><div class="box">'+esc(CUR.next_steps)+'</div></div>':'')+
+    (CUR.conversion_tips?'<div class="sec"><h4>What Works With Them</h4><div class="box">'+esc(CUR.conversion_tips)+'</div></div>':'')+
+    (CUR.analysis?'<div class="sec"><h4>Prior Intelligence</h4><div class="box" style="max-height:300px;overflow-y:auto">'+esc(String(CUR.analysis))+'</div></div>':'')+
+    (CUR.personal_summary?'<div class="sec"><h4>About Them</h4><div class="box">'+esc(CUR.personal_summary)+'</div></div>':'')+
+    (CUR.company_summary?'<div class="sec"><h4>About '+esc(CUR.company||'the company')+'</h4><div class="box">'+esc(CUR.company_summary)+'</div></div>':'');
+  document.getElementById('cbn').addEventListener('click',function(){
+    if(window.VVCall)VVCall.dial(CUR);else toast('Calling module not loaded',true);
+  });
+}
+
+async function enroll(){
+  const mode=document.querySelector('input[name=cm]:checked').value;
+  if(mode==='human'){toast('Switch to an AI mode to enroll contacts',true);return;}
+  const ids=Array.from(PICKED);
+  if(!ids.length)return;
+  const picked=ALL.filter(function(c){return ids.indexOf(String(c.id))>=0;});
+  if(!confirm('Enroll '+picked.length+' contact(s) in '+(mode==='ai'?'full AI calls':'AI calls with handoff to you')+'?'))return;
+  const b=document.getElementById('enrollBtn');
+  b.disabled=true;b.textContent='Enrolling...';
+  try{
+    const r=await fetch(EP.enrollAI,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({customer_id:CID,mode:mode,
+        contacts:picked.map(function(c){return {id:c.id,name:c.name,company:c.company,title:c.title,
+          phone_number:c.phone_number,next_steps:c.next_steps,conversion_tips:c.conversion_tips,
+          close_probability:c.close_probability,tags:c.tags};})})});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json().catch(function(){return {};});
+    toast('Enrolled '+picked.length+' contact(s)'+(d.queued?' - '+d.queued+' queued':''));
+    PICKED.clear();render();
+  }catch(e){toast('Enrollment failed: '+e.message,true);}
+  finally{b.textContent='Enroll in AI calls';updateSel();}
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  document.getElementById('q').addEventListener('input',render);
+  Array.prototype.forEach.call(document.querySelectorAll('.chip.f'),function(b){
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.chip.f'),function(x){x.classList.remove('on');});
+      b.classList.add('on');FILT=b.dataset.f;render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip.rc'),function(b){
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.chip.rc'),function(x){x.classList.remove('on');});
+      b.classList.add('on');RC=b.dataset.rc;render();
+    });
+  });
+  document.getElementById('dealSel').addEventListener('change',function(){DEAL=this.value;render();});
+  document.getElementById('tagSel').addEventListener('change',function(){TAG=this.value;render();});
+  document.getElementById('selAll').addEventListener('change',function(){
+    const on=this.checked;
+    VIEW.slice(0,250).forEach(function(c){if(on)PICKED.add(String(c.id));else PICKED.delete(String(c.id));});
+    render();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=cm]'),function(r){
+    r.addEventListener('change',updateSel);
+  });
+  document.getElementById('enrollBtn').addEventListener('click',enroll);
+  boot();
+});
+</script>
+<script src="/victory-bot.js?v=1" defer></script>
+</body>
+</html>
