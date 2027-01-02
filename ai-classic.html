@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Victory Vision AI SDR — Performance & Plans</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAHrUlEQVR42rWXeZBU1RXGf+e++3p5vfdsDJBgghYuMcalKpUYIYsKVWCiMWgilAZBglHLrUJMWQGJVdFA4lalRmTKJW4RNQYhkAop0RAoFRShDGBAhYwyQ0/39HRPT093v/tu/phBcQEmVeGruv/de8/3nXfeud8RWKhgUeCdPqNdiN2AtT/AmnGA8P+FRZw9iDxjqdwxsPnxfbBQCUDs9KtOBn+5iEywxgcCjg4U4mistTtBT69svnebxL46uw1f/1NExlu/5iPiHAX1H2XBWiM6rK21u9H+mY7bdsavlFJTbaPmo0QfxeAAgojC+L44utkalBZrp9ugYUXhjEzCgZtGKnl4vxx0wsGxQcOKlekagrFYpC5qBPTBtRYLNGRkFMRatAjGGHxjh8kgrnYAO1YDYoFRfgMZZhyIgAVRghIwgQULgUBBaRwsTcbHIB8q/CQcLGLBV0LRt3iREK0JD4AgCCgUKyCIdrCUlMOkUpm5vT2UHIeU8UGEwZpPrWFIeCGUEgYRbmobyyYvzuzeHDP7CpSVg/oMGmWliRJwc6aNd0a18saTC2jKpkDgt8tWsuCu5STTcRy3/bRbNJa3wxEmVcp4geGBpjbWO2HiE09izJTTeairyjod4ZT6ICfUqqxJpNjrhig6mi3RKFvDHm9GPd4Me2yJeGyJepxWHWCfG+a+RJbxo7JUBut8cWwr2VSMuQs6KFfraK3QFtB2KAtLs83c0dVJXjus9VJsD6L8cc538dKtPPLYeiotIe54fw9TykVWJDN0ZJo/UY4WlMOEaoWr8znuSaSRaJjtb3ey5/0cN86aykPPrmPXrk5STWl8Y1AABiERGF6KJXnZS/Dz/fsYpS07tr7HytVbWXTpOXzp81nWqggvJlJcld9PU8MnHgSkAp/k8EobgzaGuYUeurXmpVicOBa/0eDXN1xMKuFx1yNr0F6UwNrh1nRwn7Jwf7aFrDFc1JuHhMf9y9cThCIsuPp7BPUG92VbyRqfS4s99CsHOywgQKgoh2Mag5w1UOa5ZJaydmlU64we08JlF0zkqVUb2P52J140TBAEHycQIHjWsCMc5YlUlpmFPBPE0Nndy5Jla5g+bRJTzjyR7fWAJ5tamdFX4IRalYoMFaHC0hDh/FIfg0qxOpEkBlQrVX5y8beJexGWdKxCuy7W2oOa80EIECKB4dF0EyVHMSfXjU7GWfb0Onbv7WLx/BlEHMXDiQw5rbmqsH/4J4aaKFpMncnlXlbFk+xzQ1Cr09ya5uqZ57Jq3Ru8vu0dvHjkQ/WfImCBEJacdnkg08zkch9frw/QV61z8++e4uTjxzH7wokUKjV+3zqKb1bKfKe/RL9y8EXxrb481tR5PpkhooRK/wA//v5Esqk4tz+4AuU4n/E8fQIGIRYYVibTbAtHuTLXRTzh8dxfX+Mfm7az8NrptGbirA7F2BBLcE0+R8oYBBjXn+fFSJhdEQ+n1iCVinPDrKm8/Np2NmzaSSwexZjg8AQOdLGaKO5tauGkwSrn9RdpOJqbFj9BSzbJ/CumUS8PcF/LKMb4dX5UzOMrh5XZMTyfbiOkFJXyAD+c9jXaW9LctnQFdqgFHzkDH2UhYKOXYHU8xZye/bRHNRte/zd/+NPLXDtrKicdO5otgeLpTDOX9eUZP9jPjniGvbEUqlEnGo/wsyvOY/Nb77B2/TZiCe9T6g9J4AC0haXZZuLGMLOQg5jHonueod7wufX6i5DqIA9nmulXDvMKOcRaQkqolAc4/+wzGP+5Nm5fumKo4RzisXNC7afecqhnNERAlw4TsYaZxTwbMll25kqEXMW8S85l/aYdbN2box6NMKuQY0vU491QmJAxPLLkSoqlAa6/7TEiXgQbBIfwSIdBgBANDE+km8lpl7m5LtxUjLsfXkNnV4Hb519CGMsL8SRvhaNc05fHL1U4Z9JX+PKEcfzmwReoVeto59BhDpmBDz8DlqKj6XcUs3t72BGL8a9BQ6HQx09nTua9zv28smUXhVSCywo9/McK1955HREsVy56CCf88cbzP2XgQEHGA8PqeIpN0Rjzcl0kElGeXLmRV9/cxa3XX0xTKspGL8HfcFl04mjOPuVYFnespL80QEjrI9jUERk5iy/CvdkWjqsNcmG5SF0c5i9+nPbWDNfNmspg537udD2+cOOlfNBb4vE/ryeS8DCB4fAZHgEChLgxbIrGWZFIMyfXzYvHHMdLr+7gmb9s5Bfzzmfn7vdJphJkpnyDO+9+mp6eEqnmJL5/eIsvsVMvtyNz9FATob3RYNkH77E2kWZJPMvxY7P8/dFf0tacQhDe7ezmrBm30tNXwdUKe4TbJXbq5cFITa4APpC0AeHAUtAa3xiaUnEiIReAaq1OsTSA48gRgwNWg+pE7Njh3XIki62BknII1JBDdh2HfLFMMOx4laNwtXPYyh8a0wSsdCorslyUKwTWjNTna2sJDQew1uJqTTjsEg67IwkOgTWiXLEiy5W4wWJr7W5xwxpr/YNmicOSOHiTtfZj6wijmS/u0GgmbrBYVV7p6AZ9gbV2p+iwBnUURzMlw3PhTtAXVF7p6HZgoWrsW9Ltjj7+WXAtMBps6uiM52oPsMxSmTewuWM3LFT/BUb7WMvxl0nJAAAAAElFTkSuQmCC">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',Tahoma,sans-serif; background:#f8fafc; color:#333; min-height:100vh; }
+  
+  .navbar { background:#0A3161; color:white; padding:15px 30px; display:flex;
+            justify-content:space-between; align-items:center; box-shadow:0 2px 10px rgba(0,0,0,0.1); }
+  .navbar .logo img { height:50px; }
+  .navbar nav ul { display:flex; list-style:none; gap:25px; }
+  .navbar nav ul li a { color:white; text-decoration:none; padding:8px 15px; border-radius:5px;
+                        transition:background 0.3s; }
+  .navbar nav ul li a.active, .navbar nav ul li a:hover { background:rgba(255,255,255,0.2); }
+  .user-info { display:flex; align-items:center; gap:15px; }
+  .medallion { background:linear-gradient(45deg,#0B3162, #1D4F91); color:white; padding:8px 15px;
+               border-radius:20px; font-weight:bold; font-size:12px; text-transform:uppercase; }
+  
+  .container { max-width:1400px; margin:0 auto; padding:30px; }
+  .page-header { background:white; padding:25px 30px; border-radius:10px;
+                 box-shadow:0 2px 10px rgba(0,0,0,0.08); margin-bottom:20px; }
+  .page-header h1 { font-size:30px; color:#0A3161; margin-bottom:6px; }
+  .page-header p { color:#666; font-size:14px; }
+  
+  /* === FOCUS SELECTOR (NEW) === */
+  .focus-bar { background:linear-gradient(135deg,#0A3161 0%,#1a4c80 100%); border-radius:10px;
+               padding:18px 24px; margin-bottom:20px; color:white;
+               box-shadow:0 4px 12px rgba(10,49,97,0.25); }
+  .focus-bar-row { display:grid; grid-template-columns: 1.5fr 2fr auto; gap:16px; align-items:end; }
+  .focus-field label { display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.8px;
+                       margin-bottom:6px; opacity:0.85; font-weight:600; }
+  .focus-field select, .focus-field input { width:100%; padding:9px 12px; border:none; border-radius:6px;
+                                              font-size:14px; background:white; color:#0A3161; font-family:inherit; }
+  .analytics-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px; }
+  .analytics-box { border:1.5px solid #e5e7eb; border-radius:8px; padding:14px; background:white; display:flex; flex-direction:column; }
+  .analytics-box h4 { margin:0 0 8px; font-size:14px; color:#0A3161; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .analytics-box select { font-size:12px; padding:3px 6px; border:1px solid #d1d5db; border-radius:5px; background:#f9fafb; color:#374151; cursor:pointer; }
+  .analytics-canvas-wrap { position:relative; height:210px; }
+  .analytics-empty { color:#9ca3af; font-size:13px; text-align:center; padding:70px 10px; }
+  .time-pills { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .time-pill { padding:6px 14px; background:rgba(255,255,255,0.15); border:1.5px solid transparent;
+               border-radius:18px; color:white; cursor:pointer; font-size:13px; font-weight:500;
+               transition:all 0.2s; user-select:none; }
+  .time-pill:hover { background:rgba(255,255,255,0.25); }
+  .time-pill.active { background:white; color:#0A3161; font-weight:700; }
+  .custom-range { display:none; gap:8px; align-items:end; margin-top:10px; }
+  .custom-range.active { display:flex; }
+  .custom-range input[type="date"] { padding:6px 10px; border-radius:6px; border:none;
+                                      color:#0A3161; font-size:13px; }
+  .focus-summary { font-size:13px; opacity:0.9; margin-top:8px; padding-top:8px;
+                   border-top:1px solid rgba(255,255,255,0.2); }
+  .focus-summary b { color:#FFD700; }
+  
+  /* SDR toggle */
+  .sdr-toggle { display:flex; justify-content:space-between; align-items:center;
+                background:linear-gradient(135deg,#667eea,#764ba2); padding:20px 24px;
+                border-radius:10px; color:white; margin-bottom:20px; }
+  .sdr-toggle h2 { font-size:20px; margin-bottom:4px; }
+  .sdr-toggle p { font-size:13px; opacity:0.9; }
+  .toggle-switch { position:relative; width:64px; height:32px; }
+  .toggle-switch input { opacity:0; width:0; height:0; }
+  .slider { position:absolute; cursor:pointer; inset:0; background:rgba(255,255,255,0.3);
+            border-radius:32px; transition:0.3s; }
+  .slider:before { content:""; position:absolute; height:24px; width:24px; left:4px; bottom:4px;
+                   background:white; border-radius:50%; transition:0.3s; }
+  input:checked + .slider { background:#10b981; }
+  input:checked + .slider:before { transform:translateX(32px); }
+  
+  /* Cards */
+  .card { background:white; padding:24px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.08);
+          margin-bottom:20px; }
+  .card h2 { font-size:20px; color:#0A3161; margin-bottom:16px; display:flex;
+             justify-content:space-between; align-items:center; }
+  .card h3 { font-size:16px; color:#0A3161; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  
+  /* Funnel — 5 tiers */
+  .funnel { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+  .funnel-row { display:grid; grid-template-columns:180px 1fr 60px; gap:16px; align-items:center;
+                padding:12px 16px; border-radius:8px; cursor:pointer; transition:all 0.2s; }
+  .funnel-row:hover { transform:translateX(4px); }
+  .fr-leads     { background:linear-gradient(90deg,#0A3161,#1a4a8a); color:white; }
+  .fr-outreach  { background:linear-gradient(90deg,#1a4a8a,#5e1f6e); color:white; }
+  .fr-engagement{ background:linear-gradient(90deg,#5e1f6e,#8b1a3a); color:white; }
+  .fr-meetings  { background:linear-gradient(90deg,#8b1a3a,#bb133e); color:white; }
+  .fr-victory   { background:linear-gradient(90deg,#bb133e,#d4365a); color:white; }
+  .funnel-label { font-weight:700; font-size:15px; }
+  .funnel-label small { display:block; font-size:11px; font-weight:400; opacity:0.85; margin-top:2px; }
+  .funnel-count { font-size:30px; font-weight:800; text-align:right; }
+  .funnel-bars { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; }
+  .funnel-bar-chip { background:rgba(255,255,255,0.2); padding:3px 9px; border-radius:10px; }
+  
+  /* Stats grid */
+  .focus-now-card { border:2px solid #0A3161; background:linear-gradient(180deg,#f8fafc,#eef2ff); }
+  .focus-now-item { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; background:white;
+    border-radius:8px; margin-bottom:8px; border-left:4px solid #0A3161; }
+  .focus-now-rank { font-weight:800; color:#0A3161; font-size:18px; min-width:24px; }
+  .focus-now-body { flex:1; min-width:0; }
+  .focus-now-body .fn-title { font-weight:700; color:#1f2937; font-size:14px; }
+  .focus-now-body .fn-why { font-size:12px; color:#64748b; margin-top:2px; }
+  .focus-now-badge { font-size:10px; font-weight:700; padding:2px 8px; border-radius:8px; color:white; white-space:nowrap; }
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px;
+                margin-bottom:20px; }
+  .stat-box { background:white; padding:16px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.08);
+              text-align:center; }
+  .stat-box .v { font-size:28px; font-weight:800; color:#0A3161; display:block; }
+  .stat-box .l { font-size:12px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;
+                 margin-top:4px; }
+  .stat-box .sub { font-size:11px; color:#94a3b8; margin-top:4px; }
+  
+  /* Attribution */
+  .attr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .attr-card { background:#f8fafc; padding:16px; border-radius:8px; border-left:4px solid #667eea; }
+  .attr-card h4 { color:#0A3161; margin-bottom:10px; font-size:14px; }
+  .attr-row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #e2e8f0;
+              font-size:13px; }
+  .attr-row:last-child { border-bottom:none; }
+  .attr-label { color:#64748b; }
+  .attr-val { font-weight:700; color:#0A3161; }
+  
+  /* PLANS */
+  .plans-list { display:flex; flex-direction:column; gap:12px; }
+  .plan-card { border:1.5px solid #e5e7eb; border-radius:8px; overflow:hidden; transition:border-color 0.2s; }
+  .plan-card:hover, .plan-card.expanded { border-color:#0A3161; }
+  .plan-head { padding:14px 18px; background:#f9fafb; cursor:pointer; display:flex;
+               justify-content:space-between; align-items:center; }
+  .plan-head:hover { background:#f3f4f6; }
+  .plan-head-left { flex:1; min-width:0; }
+  .plan-date { font-size:12px; color:#6b7280; margin-bottom:3px; }
+  .plan-desc { font-weight:600; color:#1f2937; margin-bottom:6px; }
+  .plan-desc.editing { background:white; padding:6px; border-radius:4px; }
+  .plan-meta { display:flex; gap:14px; font-size:13px; color:#4b5563; flex-wrap:wrap; }
+  .plan-meta span { display:flex; align-items:center; gap:4px; }
+  .plan-meta .status-active { color:#059669; font-weight:600; }
+  .plan-meta .status-deprecated { color:#9ca3af; }
+  .plan-meta .status-completed { color:#0369a1; font-weight:600; }
+  .plan-head-right { display:flex; gap:8px; align-items:center; }
+  .plan-body { display:none; padding:18px; border-top:1px solid #e5e7eb; background:white; }
+  .plan-card.expanded .plan-body { display:block; }
+  
+  .plan-edit-bar { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .btn { padding:8px 14px; border:none; border-radius:6px; cursor:pointer; font-size:13px;
+         font-weight:600; transition:all 0.15s; font-family:inherit; }
+  .btn-sm { padding:5px 10px; font-size:12px; }
+  .btn-primary { background:#0A3161; color:white; }
+  .btn-primary:hover { background:#0d3d77; }
+  .btn-success { background:#10b981; color:white; }
+  .btn-success:hover { background:#059669; }
+  .btn-secondary { background:#e5e7eb; color:#374151; }
+  .btn-secondary:hover { background:#d1d5db; }
+  .btn-warn { background:#f59e0b; color:white; }
+  .btn-danger { background:#ef4444; color:white; }
+  .btn:disabled { opacity:0.5; cursor:not-allowed; }
+  
+  .actions-list { display:flex; flex-direction:column; gap:10px; }
+  .action { background:#f9fafb; border:1px solid #e5e7eb; border-radius:6px; padding:12px;
+            display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:start; }
+  .action.action-completed { opacity:0.55; background:#f0fdf4; }
+  .action.action-completed .action-text { text-decoration:line-through; }
+  .action-priority { width:50px; text-align:center; flex-shrink:0; }
+  .action-score { font-weight:700; font-size:18px; color:#1f2937; }
+  .action-impact { display:inline-block; padding:2px 6px; border-radius:4px; font-size:10px;
+                   font-weight:700; text-transform:uppercase; }
+  .impact-critical, .impact-high { background:#fecaca; color:#991b1b; }
+  .impact-medium { background:#fed7aa; color:#9a3412; }
+  .impact-low { background:#d1fae5; color:#065f46; }
+  .action-body { min-width:0; }
+  .action-name { font-weight:600; color:#1f2937; font-size:14px; margin-bottom:3px; }
+  .action-contact { font-size:12px; color:#6b7280; margin-bottom:4px; }
+  .action-meta { display:flex; gap:10px; font-size:11px; color:#94a3b8; margin-bottom:6px; flex-wrap:wrap; }
+  .action-meta span { background:#e5e7eb; padding:2px 6px; border-radius:8px; color:#374151; }
+  .action-text { font-size:13px; color:#374151; line-height:1.4; }
+  .action-text textarea, .action-name input { width:100%; padding:6px; border:1px solid #d1d5db;
+                                                border-radius:4px; font-family:inherit; font-size:13px; }
+  .action-controls { display:flex; flex-direction:column; gap:4px; }
+  .action-controls button, .action-controls a.btn { padding:4px 8px; font-size:11px; text-align:center; text-decoration:none; white-space:nowrap; }
+  .action-why { background:#eff6ff; border-left:3px solid #3b82f6; padding:6px 10px; margin-top:6px;
+                font-size:12px; color:#1e3a8a; border-radius:0 4px 4px 0; line-height:1.4; }
+  .action-helpful { background:#f8fafc; border:1px solid #e2e8f0; padding:6px 10px; margin-top:6px;
+                    font-size:12px; color:#334155; border-radius:4px; line-height:1.5; }
+  .action-completion-note { background:#ecfdf5; border-left:3px solid #10b981; padding:6px 10px;
+                            margin-top:6px; font-size:12px; color:#065f46; font-style:italic; border-radius:0 4px 4px 0; }
+  
+  /* Activity timeline */
+  .timeline { max-height:500px; overflow-y:auto; }
+  .timeline-item { display:flex; gap:14px; padding:10px 12px; border-left:3px solid #e5e7eb;
+                   margin-bottom:8px; transition:all 0.2s; }
+  .timeline-item:hover { background:#f9fafb; border-left-color:#0A3161; }
+  .timeline-time { font-size:11px; color:#94a3b8; min-width:80px; flex-shrink:0; }
+  .timeline-title { font-weight:600; color:#0A3161; font-size:13px; margin-bottom:2px; }
+  .timeline-desc { font-size:12px; color:#64748b; margin-bottom:3px; }
+  .timeline-tags { display:flex; gap:4px; flex-wrap:wrap; }
+  .timeline-tag { font-size:10px; padding:1px 6px; border-radius:8px; }
+  .tag-email { background:#dbeafe; color:#1e40af; }
+  .tag-sms { background:#fae8ff; color:#86198f; }
+  .tag-call { background:#fef3c7; color:#92400e; }
+  .tag-meeting { background:#d1fae5; color:#065f46; }
+  .tag-ai { background:linear-gradient(90deg,#667eea,#764ba2); color:white; }
+  
+  /* ── INSIGHTS GRID ── */
+  .insights-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+  .insight { background:#f8fafc; border-radius:8px; padding:14px 16px; border-left:4px solid #667eea; }
+  .insight.success { border-left-color:#10b981; }
+  .insight.warning { border-left-color:#f59e0b; background:#fffbeb; }
+  .insight.danger { border-left-color:#ef4444; background:#fef2f2; }
+  .insight.info { border-left-color:#0A3161; }
+  .insight h4 { font-size:13px; color:#0A3161; margin-bottom:8px; display:flex; align-items:center; gap:6px;
+                text-transform:uppercase; letter-spacing:0.4px; }
+  .insight .insight-meta { font-size:11px; color:#94a3b8; margin-top:6px; font-style:italic; }
+  .insight ul { list-style:none; padding:0; }
+  .insight ul li { padding:5px 0; font-size:13px; color:#374151; display:flex; gap:6px; align-items:start;
+                   border-bottom:1px solid rgba(0,0,0,0.04); }
+  .insight ul li:last-child { border-bottom:none; }
+  .insight ul li::before { content:"•"; color:#667eea; font-weight:bold; flex-shrink:0; }
+  .insight p { font-size:13px; color:#374151; line-height:1.5; }
+  .insight .insight-action { background:#eff6ff; border-left:3px solid #3b82f6; padding:8px 10px;
+                              border-radius:0 4px 4px 0; margin-top:8px; font-size:12px; }
+  .insight .insight-action b { color:#1e40af; }
+  
+  .goal-progress-banner { padding:14px 18px; border-radius:8px; margin-bottom:16px; }
+  .gp-on_track { background:#f0fdf4; border-left:4px solid #22c55e; color:#166534; }
+  .gp-behind   { background:#fffbeb; border-left:4px solid #f59e0b; color:#92400e; }
+  .gp-at_risk  { background:#fef2f2; border-left:4px solid #ef4444; color:#991b1b; }
+  .gp-unknown  { background:#f8fafc; border-left:4px solid #94a3b8; color:#64748b; }
+  .goal-progress-banner h4 { margin-bottom:4px; font-size:14px; text-transform:uppercase; letter-spacing:0.4px; }
+  .goal-progress-banner p { font-size:14px; line-height:1.5; }
+  
+  /* ── CHAT WIDGET ── */
+  .chat-log { max-height:380px; overflow-y:auto; background:#f8fafc; border-radius:8px;
+              padding:14px; margin-bottom:12px; min-height:60px; }
+  .chat-log:empty::before { content:"Start a conversation below.";
+                             display:block; text-align:center; color:#94a3b8; padding:14px; font-style:italic; }
+  .chat-msg { padding:10px 14px; border-radius:10px; margin-bottom:10px; max-width:90%; line-height:1.45;
+              font-size:13.5px; }
+  .chat-msg.user { background:#0A3161; color:white; margin-left:auto; border-bottom-right-radius:2px; }
+  .chat-msg.ai { background:white; border:1px solid #e2e8f0; color:#1f2937; border-bottom-left-radius:2px;
+                 box-shadow:0 1px 2px rgba(0,0,0,0.04); }
+  .chat-msg.ai b, .chat-msg.ai strong { color:#0A3161; }
+  .chat-msg.ai ul, .chat-msg.ai ol { margin:6px 0 6px 18px; }
+  .chat-msg.ai li { margin-bottom:3px; }
+  .chat-msg.thinking { color:#94a3b8; font-style:italic; }
+  .chat-msg.thinking::after { content:"..."; animation:dots 1.5s steps(4,end) infinite; }
+  @keyframes dots { 0%,20% { content:""; } 40% { content:"."; } 60% { content:".."; } 80%,100% { content:"..."; } }
+  
+  .chat-input-row { display:grid; grid-template-columns:auto 1fr auto; gap:8px; align-items:end; }
+  .chat-input-row textarea { padding:10px 12px; border:1.5px solid #e2e8f0; border-radius:8px;
+                              font-family:inherit; font-size:14px; resize:vertical; min-height:48px; }
+  .chat-input-row textarea:focus { outline:none; border-color:#0A3161; }
+  
+  .chat-suggestions { margin-top:10px; display:flex; gap:6px; flex-wrap:wrap; }
+  .chat-suggest { background:#f0f9ff; border:1px solid #bfdbfe; color:#1e40af; padding:5px 11px;
+                  border-radius:14px; font-size:12px; cursor:pointer; transition:all 0.15s; }
+  .chat-suggest:hover { background:#dbeafe; transform:translateY(-1px); }
+  
+  /* Weekly email card */
+  .weekly-card { background:linear-gradient(135deg,#0A3161,#1a5fa8); color:white;
+                 padding:18px 22px; border-radius:10px; margin-bottom:20px; }
+  .weekly-card-row { display:flex; align-items:center; gap:16px; }
+  .weekly-card h3 { color:white; }
+  .weekly-card p { font-size:13px; opacity:0.9; margin-top:4px; }
+  
+  /* Insights & Learnings */
+  .insights-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px; }
+  .insight { padding:14px 16px; border-radius:8px; border-left:4px solid; background:#fafbfc; }
+  .insight h4 { font-size:13px; margin-bottom:8px; color:#0A3161; text-transform:uppercase; letter-spacing:0.5px;
+                display:flex; justify-content:space-between; align-items:center; }
+  .insight.success { border-left-color:#10b981; background:#f0fdf4; }
+  .insight.warning { border-left-color:#f59e0b; background:#fffbeb; }
+  .insight.danger { border-left-color:#ef4444; background:#fef2f2; }
+  .insight.info { border-left-color:#3b82f6; background:#eff6ff; }
+  .insight ul { list-style:none; padding:0; }
+  .insight li { padding:5px 0; font-size:13px; color:#374151; line-height:1.5; border-bottom:1px dashed #e5e7eb; }
+  .insight li:last-child { border-bottom:none; }
+  .insight li b { color:#0A3161; }
+  .insight-stale { font-size:11px; color:#94a3b8; background:#f3f4f6; padding:2px 8px; border-radius:10px; }
+  .insight-meta { font-size:11px; color:#94a3b8; margin-top:8px; padding-top:6px; border-top:1px dashed #e5e7eb; }
+  .insight-action { font-size:12px; color:#374151; margin-top:8px; padding:8px 10px; background:rgba(0,0,0,0.04);
+                    border-radius:6px; line-height:1.5; }
+  .insight-action b { color:#0A3161; }
+  
+  .goal-progress-banner { padding:16px 20px; border-radius:8px; margin-bottom:14px;
+                          font-size:14px; line-height:1.5; }
+  .gp-on_track { background:#f0fdf4; border-left:4px solid #10b981; color:#065f46; }
+  .gp-behind { background:#fffbeb; border-left:4px solid #f59e0b; color:#78350f; }
+  .gp-at_risk { background:#fef2f2; border-left:4px solid #ef4444; color:#991b1b; }
+  .gp-unknown { background:#f3f4f6; border-left:4px solid #9ca3af; color:#374151; }
+  .gp-status { font-weight:700; text-transform:uppercase; font-size:12px; letter-spacing:0.8px; }
+  
+  /* Ask AI Chat */
+  .chat-log { max-height:380px; overflow-y:auto; padding:12px; background:#f8fafc;
+              border-radius:8px; margin-bottom:12px; }
+  .chat-msg { padding:10px 14px; margin-bottom:8px; border-radius:10px; max-width:85%;
+              font-size:13px; line-height:1.5; word-wrap:break-word; }
+  .chat-msg.user { background:#0A3161; color:white; margin-left:auto; border-bottom-right-radius:2px; }
+  .chat-msg.ai { background:white; color:#1f2937; border:1px solid #e5e7eb; border-bottom-left-radius:2px; }
+  .chat-msg.thinking { background:#fef3c7; color:#92400e; font-style:italic;
+                       border-bottom-left-radius:2px; max-width:120px; }
+  .chat-msg b { color:inherit; }
+  .chat-msg code { background:rgba(0,0,0,0.08); padding:1px 5px; border-radius:3px; font-size:12px; }
+  .chat-msg.user code { background:rgba(255,255,255,0.2); }
+  .chat-input-row { display:flex; gap:8px; align-items:flex-end; }
+  .chat-input-row textarea { flex:1; padding:10px 12px; border:1.5px solid #e5e7eb; border-radius:8px;
+                              font-size:13px; font-family:inherit; resize:none; max-height:120px; }
+  .chat-input-row textarea:focus { outline:none; border-color:#0A3161; }
+  .chat-suggestions { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .chat-suggest { padding:4px 10px; background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe;
+                  border-radius:14px; cursor:pointer; font-size:12px; font-weight:500; transition:all 0.15s; }
+  .chat-suggest:hover { background:#dbeafe; transform:translateY(-1px); }
+  
+  .spinner { border:3px solid #f3f3f3; border-top:3px solid #0A3161; border-radius:50%;
+             width:30px; height:30px; animation:spin 1s linear infinite; margin:0 auto; }
+  @keyframes spin { 0% {transform:rotate(0);} 100% {transform:rotate(360deg);} }
+  .empty { text-align:center; padding:30px; color:#94a3b8; font-size:14px; }
+  .auth-loading { position:fixed; inset:0; background:rgba(255,255,255,0.95); z-index:9999;
+                   display:flex; align-items:center; justify-content:center; }
+  .toast { position:fixed; bottom:30px; right:30px; padding:14px 20px; border-radius:8px;
+           color:white; font-weight:600; z-index:10000; box-shadow:0 4px 12px rgba(0,0,0,0.2);
+           animation:slideUp 0.3s ease-out; }
+  @keyframes slideUp { from {transform:translateY(20px);opacity:0;} to {transform:translateY(0);opacity:1;} }
+  .toast.success { background:#10b981; }
+  .toast.error { background:#ef4444; }
+  .toast.info { background:#0A3161; }
+  
+  @media (max-width:768px) {
+    .container { padding:14px; }
+    .focus-bar-row { grid-template-columns:1fr; }
+    .funnel-row { grid-template-columns:120px 1fr 50px; }
+    .stats-grid { grid-template-columns:repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div id="authLoading" class="auth-loading" style="display:none;">
+  <div style="text-align:center;">
+    <div class="spinner" style="width:60px;height:60px;border-width:5px;"></div>
+    <p style="color:#0A3161;font-size:18px;font-weight:600;margin-top:20px;">Authenticating...</p>
+  </div>
+</div>
+
+<header class="navbar">
+  <div class="logo">
+    <img src="logo.jpg" alt="Victory Vision"
+         onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22><rect width=%2240%22 height=%2240%22 fill=%22%230A3161%22 /><text x=%225%22 y=%2225%22 font-size=%2220%22 fill=%22white%22>VV</text></svg>'"/>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="/ai">AI</a></li><li><a href="/meetings-analysis">Meetings</a></li><li><a href="/calls">Calls</a></li><li><a href="/deals">Deals</a></li><li><a href="/pipeline">Pipeline</a></li><li><a href="/messages">Messages</a></li><li><a href="/contacts">Contacts</a></li><li><a href="/social">Social</a></li><li><a href="/ads">Ads</a></li><li><a href="/campaigns">Campaigns</a></li><li><a href="/media">Media</a></li><li><a href="/pages">Pages</a></li><li><a href="/companyprofile">Profile</a></li><li><a href="/settings">Settings</a></li>
+    </ul>
+  </nav>
+  <div class="user-info">
+    <div id="medallion" class="medallion">STARTER</div>
+    <span id="userEmail">…</span>
+  </div>
+</header>
+
+<div class="container">
+  <div class="page-header">
+    <h1>AI SDR — Performance & Plans</h1>
+    <p>Focus the AI on a deal or category and time window. Track the funnel, edit your plan, push status to your inbox.</p>
+  </div>
+
+  <!-- FOCUS BAR (master tag + window) -->
+  <div class="focus-bar">
+    <div class="focus-bar-row">
+      <div class="focus-field">
+        <label>Master Focus</label>
+        <select id="masterTag" onchange="onMasterTagChange()">
+          <option value="all">Everything (no filter)</option>
+        </select>
+      </div>
+      <div class="focus-field">
+        <label>Time Window</label>
+        <div class="time-pills" id="timePills">
+          <span class="time-pill" data-w="1">24h</span>
+          <span class="time-pill" data-w="7">7d</span>
+          <span class="time-pill active" data-w="30">30d</span>
+          <span class="time-pill" data-w="90">90d</span>
+          <span class="time-pill" data-w="365">1y</span>
+          <span class="time-pill" data-w="custom">Custom…</span>
+        </div>
+        <div class="custom-range" id="customRange">
+          <div>
+            <label style="font-size:10px;opacity:0.8;">From</label>
+            <input type="date" id="customFrom"/>
+          </div>
+          <div>
+            <label style="font-size:10px;opacity:0.8;">To</label>
+            <input type="date" id="customTo"/>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="applyCustomRange()">Apply</button>
+        </div>
+      </div>
+      <button class="btn btn-success" onclick="refreshAll()">⟳ Refresh</button>
+    </div>
+    <div class="focus-summary" id="focusSummary">
+      Analyzing <b>everything</b> for the last <b>30 days</b>.
+    </div>
+  </div>
+
+  <!-- SDR Auto Toggle -->
+  <div class="sdr-toggle">
+    <div>
+      <h2>Autonomous AI SDR</h2>
+      <p>When enabled, AI continuously prospects, enriches, scores, and engages contacts in the master focus.</p>
+    </div>
+    <label class="toggle-switch">
+      <input type="checkbox" id="sdrToggle"><span class="slider"></span>
+    </label>
+  </div>
+
+  <!-- Weekly email -->
+  <div class="weekly-card">
+    <div class="weekly-card-row">
+      <div style="font-size:32px;">📬</div>
+      <div style="flex:1;">
+        <h3 style="color:white;">Weekly Status Email</h3>
+        <p>Email yourself a summary of plan progress, what closed, what stalled, and next 7 days priority.</p>
+      </div>
+      <button class="btn btn-success" onclick="sendWeeklyEmail()">Send Now</button>
+    </div>
+  </div>
+
+  <!-- FOCUS NOW — recommendations surfaced at top -->
+  <div class="card focus-now-card" id="focusNowCard" style="display:none;">
+    <h2 style="margin-bottom:10px;">🎯 Focus Now — Your Top Priorities</h2>
+    <div id="focusNow"></div>
+  </div>
+
+  <div class="card focus-now-card" id="topProspectsCard" style="display:none;">
+    <h2 style="margin-bottom:10px;">📈 Top Prospects by Likelihood</h2>
+    <div id="topProspects"></div>
+  </div>
+
+  <div class="card" id="aisdrChannelsCard" style="margin-top:24px;">
+    <div id="aisdrChannelsHeader" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;" onclick="toggleAisdrChannelsPanel()">
+      <h2 style="margin:0;">🤖 AI SDR Channels</h2>
+      <span id="aisdrChannelsToggleIcon" style="font-size:20px;">▸</span>
+    </div>
+    <div id="aisdrChannelsBody" style="display:none;margin-top:16px;">
+      <p style="color:#64748b;font-size:13px;margin-bottom:16px;">Control which channels the AI SDR is allowed to use on your behalf.</p>
+      <div id="aisdrChannelsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <button onclick="saveAisdrChannels()" class="btn btn-primary" style="margin-top:16px;">Save Channel Settings</button>
+    </div>
+  </div>
+
+  <div class="card" id="experimentsCard" style="margin-top:24px;">
+    <div id="experimentsHeader" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;" onclick="toggleExperimentsPanel()">
+      <h2 style="margin:0;">🧪 AI SDR Experiments</h2>
+      <span id="experimentsToggleIcon" style="font-size:20px;">▸</span>
+    </div>
+    <div id="experimentsBody" style="display:none;margin-top:16px;">
+      <div id="experimentsGroups"></div>
+      <button id="runExperimentBtn" onclick="runExperimentCycle()" class="btn btn-primary" style="margin-bottom:16px;">▶ Run Experiment Cycle Now</button>
+      <div id="experimentsWindows" style="display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap;"></div>
+      <div id="experimentsCombos"></div>
+      <div id="experimentsExplained"></div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid #e2e8f0;">
+        <div style="font-weight:600;margin-bottom:8px;">Add a new experiment idea</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="newExperimentIdea" type="text" placeholder="e.g. West Point - Advisory/Search" style="flex:1;min-width:220px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;">
+          <input id="newExperimentNotes" type="text" placeholder="Optional notes" style="flex:1;min-width:220px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;">
+          <button onclick="addExperimentIdea()" class="success" style="white-space:nowrap;">+ Add Experiment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats grid -->
+  <div class="stats-grid" id="statsGrid">
+    <div class="stat-box"><span class="v" id="stContacts">0</span><div class="l">Contacts</div></div>
+    <div class="stat-box"><span class="v" id="stEmails">0</span><div class="l">Emails Sent</div><div class="sub" id="stEmailOpenRate">0% opens</div></div>
+    <div class="stat-box"><span class="v" id="stSms">0</span><div class="l">SMS</div></div>
+    <div class="stat-box"><span class="v" id="stCalls">0</span><div class="l">Calls</div></div>
+    <div class="stat-box"><span class="v" id="stMeetings">0</span><div class="l">Meetings</div><div class="sub" id="stMeetingsAttended">0 attended</div></div>
+    <div class="stat-box"><span class="v" id="stPipeline">$0</span><div class="l">Pipeline Value</div><div class="sub" id="stPipelineCount">0 deals</div></div>
+  </div>
+
+  <!-- Funnel -->
+  <div class="card">
+    <h2>Funnel — <span id="funnelLabel">Everything · 30d</span></h2>
+    <div class="funnel" id="funnel">
+      <div class="loading"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <!-- FUNNEL ANALYTICS (charts, respects master tag + time window) -->
+  <div class="card">
+    <h2><span>📊 Funnel Analytics — <span id="analyticsLabel">Everything · 30d</span></span></h2>
+    <p style="color:#64748b;font-size:13px;margin-bottom:14px;">
+      Every chart respects the master tag and time window above. Pick a chart type per section.
+    </p>
+    <div class="analytics-grid" id="analyticsGrid"></div>
+  </div>
+
+  <!-- INSIGHTS & LEARNINGS (surfaces existing analysis fields) -->
+  <div class="card">
+    <h2>
+      <span>🧠 Insights & Learnings</span>
+      <button class="btn btn-secondary btn-sm" onclick="requestNewFeedback()">🔄 Refresh Analysis</button>
+    </h2>
+    <div id="insightsGrid"></div>
+  </div>
+
+  <!-- ASK AI CHAT -->
+  <div class="card">
+    <h2>💬 Ask AI — anything about your pipeline</h2>
+    <p style="color:#64748b; font-size:13px; margin-bottom:14px;">
+      Has access to your contacts, deals, plans, emails, meetings, SMS, calls, pages.
+      Try: <i>"Which warm contacts haven't been touched in 14+ days?"</i> ·
+      <i>"What's blocking Mepco closing?"</i> ·
+      <i>"Draft a follow-up to Aria Vossoughi."</i>
+    </p>
+    <div id="chatLog" class="chat-log"></div>
+    <div id="chatAttachmentPreview" style="display:none;align-items:center;gap:8px;padding:6px 10px;margin-bottom:6px;background:#f1f5f9;border-radius:8px;font-size:13px;">
+      <span id="chatAttachmentName" style="flex:1;color:#475569;"></span>
+      <span onclick="removeChatAttachment()" style="cursor:pointer;color:#94a3b8;font-weight:700;">&times;</span>
+    </div>
+    <div class="chat-input-row">
+      <input type="file" id="chatFileInput" accept="image/*,.txt,.csv,.md" style="display:none;" onchange="handleChatFileSelect(event)">
+      <button type="button" onclick="document.getElementById('chatFileInput').click()" title="Attach a file (screenshot, text)" style="background:none;border:none;font-size:20px;cursor:pointer;padding:0 8px;color:#64748b;">📎</button>
+      <textarea id="chatInput" rows="2" placeholder="Ask anything about your pipeline, contacts, deals…"
+                onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendChat();}"></textarea>
+      <button class="btn btn-primary" onclick="sendChat()" id="chatSendBtn">Send</button>
+    </div>
+    <div class="chat-suggestions">
+      <span class="chat-suggest" onclick="suggestChat(this)">What are my top 3 priorities this week?</span>
+      <span class="chat-suggest" onclick="suggestChat(this)">Which deals are at risk of slipping?</span>
+      <span class="chat-suggest" onclick="suggestChat(this)">Who replied but I haven't followed up?</span>
+      <span class="chat-suggest" onclick="suggestChat(this)">Summarize my last 5 meetings.</span>
+      <span class="chat-suggest" onclick="suggestChat(this)">What's working vs not working in my outreach?</span>
+    </div>
+  </div>
+
+  <!-- Refresh Priorities -->
+  <div class="card">
+    <h2><span>🎯 Refresh Priorities</span></h2>
+    <p style="color:#666;font-size:0.9rem;margin:4px 0 12px;">Re-analyzes your pipeline, updates call-list tiers on contacts, and logs top actions into your active plan. Runs weekly automatically, or on demand here.</p>
+    <button class="btn btn-primary" id="refreshPriorityBtn" onclick="refreshTopPriorities()">Refresh Top Priorities</button>
+    <div id="refreshPriorityStatus" style="margin-top:8px;font-size:0.85rem;color:#666;"></div>
+  </div>
+
+  <!-- Plans -->
+  <div class="card">
+    <h2>
+      <span>📋 AI Generated Plans</span>
+      <span>
+        <button class="btn btn-secondary btn-sm" onclick="loadPlans()">⟳ Refresh</button>
+        <button class="btn btn-primary btn-sm" onclick="requestNewPlan()">🤖 Request New</button>
+      </span>
+    </h2>
+    <div id="plansList" class="plans-list">
+      <div class="empty"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <!-- Attribution -->
+  <div class="card">
+    <h2>Attribution — AI vs Manual</h2>
+    <div class="attr-grid" id="attrGrid"></div>
+  </div>
+
+  <!-- Activity Timeline -->
+  <div class="card">
+    <h2>Activity Timeline</h2>
+    <div class="timeline" id="timeline">
+      <div class="empty"><div class="spinner"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── Supabase init ───────────────────────────────────────
+const supabaseUrl = 'https://nyyvsdkumxvuwimmucdb.supabase.co';
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55eXZzZGt1bXh2dXdpbW11Y2RiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM3MzY5OTQsImV4cCI6MjA1OTMxMjk5NH0.7m7R_8mBhp7X8itl5cR81xbX2AjJUm2SIPR0FUv6ouU';
+const sb = supabase.createClient(supabaseUrl, supabaseKey);
+
+let CUSTOMER_ID = null, authToken = null;
+let masterTag = 'all';           // current master tag filter
+let timeWindow = 30;             // days
+let customFromDate = null, customToDate = null;
+let allContacts = [], allEmails = [], allSMS = [], allCalls = [], allDealsDashboard = [];
+let allMeetings = [], allInvites = [], allDeals = [], allPages = [], allPlans = [], allAds = [], allVictories = [];
+let userAifeedback = null;       // from users.aifeedback jsonb
+let chatHistory = [];            // local conversation for context
+
+const N8N = 'https://victoryvision.app.n8n.cloud/webhook';
+
+// ─── Auth ───────────────────────────────────────────────
+async function checkAuth() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session?.user) return false;
+  CUSTOMER_ID = session.user.email;
+  authToken = session.access_token;
+  document.getElementById('userEmail').textContent = CUSTOMER_ID;
+  return true;
+}
+
+async function loadUser() {
+  const { data } = await sb.from('users').select('subscription_plan, aisdr, aifeedback')
+    .eq('email', CUSTOMER_ID).single();
+  if (data) {
+    const m = document.getElementById('medallion');
+    m.textContent = (data.subscription_plan || 'STARTER').toUpperCase();
+    m.className = 'medallion ' + (data.subscription_plan || 'starter').toLowerCase();
+    document.getElementById('sdrToggle').checked = data.aisdr === true || data.aisdr === 'true';
+    userAifeedback = data.aifeedback || null;
+  }
+}
+
+// ─── Tag helpers ────────────────────────────────────────
+function tagMatches(tagsStr, focus) {
+  if (focus === 'all') return true;
+  if (!tagsStr) return false;
+  return (',' + tagsStr.toLowerCase() + ',').includes(',' + focus.toLowerCase() + ',') ||
+         tagsStr.toLowerCase().includes(focus.toLowerCase());
+}
+
+function getWindow() {
+  if (timeWindow === 'custom' && customFromDate && customToDate) {
+    return { start: new Date(customFromDate), end: new Date(customToDate + 'T23:59:59') };
+  }
+  const start = new Date();
+  start.setDate(start.getDate() - parseInt(timeWindow || 30));
+  return { start, end: new Date() };
+}
+
+function windowLabel() {
+  if (timeWindow === 'custom' && customFromDate && customToDate)
+    return `${customFromDate} → ${customToDate}`;
+  const m = { 1:'24h', 7:'7d', 30:'30d', 90:'90d', 365:'1y' };
+  return m[timeWindow] || '30d';
+}
+
+function tagLabel() {
+  if (masterTag === 'all') return 'Everything';
+  return masterTag.replace(/^deal:/, 'Deal: ').replace(/-/g, ' ');
+}
+
+function safeJSON(v) {
+  if (!v) return [];
+  if (Array.isArray(v)) return v;
+  if (typeof v === 'string') { try { return JSON.parse(v); } catch(e) { return []; } }
+  return [];
+}
+
+function fmtMoney(n) {
+  n = Number(n) || 0;
+  if (n >= 1e6) return '$' + (n/1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return '$' + (n/1e3).toFixed(0) + 'K';
+  return '$' + Math.round(n);
+}
+
+function esc(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+}
+
+function timeAgo(d) {
+  if (!d) return '';
+  const s = Math.floor((Date.now() - new Date(d).getTime()) / 1000);
+  if (s < 60) return 'just now';
+  if (s < 3600) return Math.floor(s/60) + 'm ago';
+  if (s < 86400) return Math.floor(s/3600) + 'h ago';
+  if (s < 604800) return Math.floor(s/86400) + 'd ago';
+  return new Date(d).toLocaleDateString();
+}
+
+function toast(msg, type='info') {
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+// ─── Build master tag dropdown from contacts ────────────
+function populateMasterTagDropdown() {
+  const sel = document.getElementById('masterTag');
+  const counts = {};
+  allContacts.forEach(c => {
+    if (!c.tags) return;
+    c.tags.split(',').forEach(t => {
+      t = t.trim().toLowerCase();
+      if (!t || t.length > 60) return;
+      counts[t] = (counts[t] || 0) + 1;
+    });
+  });
+  // Group: deals first, then categories
+  const deals = Object.entries(counts).filter(([k]) => k.startsWith('deal:') && !k.includes(':no-fit')).sort((a,b) => b[1]-a[1]);
+  const cats  = Object.entries(counts).filter(([k]) => !k.startsWith('deal:') && k.length > 2).sort((a,b) => b[1]-a[1]).slice(0, 25);
+  
+  let html = '<option value="all">Everything (no filter)</option>';
+  if (deals.length) {
+    html += '<optgroup label="— DEALS —">';
+    deals.forEach(([k, c]) => {
+      // Skip stage-suffixed tags (deal:foo:committed)
+      if (k.split(':').length > 2) return;
+      html += `<option value="${esc(k)}">${esc(k.replace('deal:',''))} (${c})</option>`;
+    });
+    html += '</optgroup>';
+  }
+  if (cats.length) {
+    html += '<optgroup label="— CATEGORIES —">';
+    cats.forEach(([k, c]) => {
+      html += `<option value="${esc(k)}">${esc(k)} (${c})</option>`;
+    });
+    html += '</optgroup>';
+  }
+  sel.innerHTML = html;
+  sel.value = masterTag;
+}
+
+// ─── Direct Supabase loaders (replaces n8n webhooks) ────
+async function loadAllData() {
+  const tasks = await Promise.allSettled([
+    sb.from('contacts').select('id, name, email, company, tags, created, client_won_date, client_ann_est, last_emailed_date, last_opened_date, last_responded, last_called, last_clicked_date, num_emails_opened, num_links_clicked, number_emails_sent, number_call_attempts, meeting_date, next_steps, customer_journey, campaigns')
+      .eq('cus_id', CUSTOMER_ID).order('created', { ascending: false }).limit(5000),
+    sb.from('email').select('id, "from", "to", subject, sent_at, opened_at, replied_at, clicked_at, opens, clicks, inbound, campaign, customer_id, created_at')
+      .eq('customer_id', CUSTOMER_ID).gte('sent_at', new Date(Date.now() - 365*86400000).toISOString()).limit(5000),
+    sb.from('SMS').select('id, message, "to", "from", created_at, customer_id, responded, respondedat, campaign')
+      .eq('customer_id', CUSTOMER_ID).order('created_at', { ascending: false }).limit(500),
+    sb.from('calls').select('id, person_called, number_called, customer_id, created_at, outcome, contact_id, call_score')
+      .eq('customer_id', CUSTOMER_ID).order('created_at', { ascending: false }).limit(500),
+    sb.from('meetings').select('id, title, type, start_at, customer_id, attendees_emails, status, summary, score, gcal_event_id')
+      .eq('customer_id', CUSTOMER_ID).order('start_at', { ascending: false }).limit(500),
+    sb.from('meeting_invites').select('id, email, name, company, attend, rsvp, customer_id, meeting_id, start_at, created_at')
+      .eq('customer_id', CUSTOMER_ID).order('created_at', { ascending: false }).limit(500),
+    sb.from('campaigns').select('id, name, type, status, customer_id, created_at, goal_description, meta, last_updated')
+      .eq('customer_id', CUSTOMER_ID).neq('status', 'archived').limit(200),
+    sb.from('pages').select('id, name, page_type, "URL", customer_id, created_at, views, conversions, subscribers')
+      .eq('customer_id', CUSTOMER_ID).order('created_at', { ascending: false }).limit(50),
+    sb.from('plans').select('id, plan, customer_id, description, status, start, "end", credits, estimate_conversions, actual_conversions, lessons_learned, created_at, plan_id')
+      .eq('customer_id', CUSTOMER_ID).order('created_at', { ascending: false }).limit(15),
+    sb.from('ads').select('id, platform, status, impressions, clicks, conversions, spend, meetings_booked, new_customers, conversion_revenue, campaign_name, created_at')
+      .eq('customer_id', CUSTOMER_ID).order('created_at', { ascending: false }).limit(500),
+    sb.from('victories').select('id, customer_id, created_at, estimated_annual_revenue, company_won, contact_converted, contact_id')
+      .eq('customer_id', CUSTOMER_ID).order('created_at', { ascending: false }).limit(500),
+    sb.from('deals_dashboard').select('deal_id, deal_name, status, economics_model, unit_price_usd, total_prospects, effective_pipeline_value_usd, effective_stage_weighted_pwv_usd, effective_closed_value_usd, not_contacted_count, soft_touch_count, pitched_count, soft_circle_count, committed_count, closed_count')
+      .eq('cus_id', CUSTOMER_ID).neq('status', 'archived'),
+  ]);
+
+  allContacts = tasks[0].status==='fulfilled' ? (tasks[0].value.data || []) : [];
+  allEmails   = tasks[1].status==='fulfilled' ? (tasks[1].value.data || []) : [];
+  allSMS      = tasks[2].status==='fulfilled' ? (tasks[2].value.data || []) : [];
+  allCalls    = tasks[3].status==='fulfilled' ? (tasks[3].value.data || []) : [];
+  allMeetings = tasks[4].status==='fulfilled' ? (tasks[4].value.data || []) : [];
+  allInvites  = tasks[5].status==='fulfilled' ? (tasks[5].value.data || []) : [];
+  allDeals    = tasks[6].status==='fulfilled' ? (tasks[6].value.data || []) : [];
+  allPages    = tasks[7].status==='fulfilled' ? (tasks[7].value.data || []) : [];
+  allPlans    = tasks[8].status==='fulfilled' ? (tasks[8].value.data || []) : [];
+  allAds      = tasks[9].status==='fulfilled' ? (tasks[9].value.data || []) : [];
+  allVictories = tasks[10].status==='fulfilled' ? (tasks[10].value.data || []) : [];
+  allDealsDashboard = tasks[11].status==='fulfilled' ? (tasks[11].value.data || []) : [];
+
+  console.log('Loaded:', { contacts: allContacts.length, emails: allEmails.length, sms: allSMS.length,
+    calls: allCalls.length, meetings: allMeetings.length, deals: allDeals.length, plans: allPlans.length });
+}
+
+// ─── Apply filters: master tag + time window ────────────
+function filterContacts() {
+  return allContacts.filter(c => tagMatches(c.tags, masterTag));
+}
+
+function emailContactIds() {
+  // Returns Set of contact emails matching focus
+  const set = new Set();
+  filterContacts().forEach(c => { if (c.email) set.add(String(c.email).toLowerCase()); });
+  return set;
+}
+
+function inWindow(date) {
+  if (!date) return false;
+  const { start, end } = getWindow();
+  const d = new Date(date);
+  return d >= start && d <= end;
+}
+
+function emailsInScope() {
+  const ids = emailContactIds();
+  return allEmails.filter(e => {
+    if (e.inbound) return false;
+    if (!inWindow(e.sent_at)) return false;
+    if (masterTag === 'all') return true;
+    return ids.has(String(e.to || '').toLowerCase());
+  });
+}
+
+function smsInScope() {
+  const ids = emailContactIds();
+  return allSMS.filter(s => {
+    if (!inWindow(s.created_at)) return false;
+    if (masterTag === 'all') return true;
+    // SMS doesn't have direct contact link; try to match by phone or skip
+    return true; // be permissive — most SMS in window count
+  });
+}
+
+function callsInScope() {
+  const ids = new Set();
+  filterContacts().forEach(c => { if (c.id) ids.add(c.id); });
+  return allCalls.filter(c => {
+    if (!inWindow(c.created_at)) return false;
+    if (masterTag === 'all') return true;
+    return c.contact_id ? ids.has(c.contact_id) : true;
+  });
+}
+
+function meetingsInScope() {
+  const ids = emailContactIds();
+  const { start } = getWindow();
+  return allMeetings.filter(m => {
+    // meetings can be scheduled in the future — count anything from window start onward
+    const d = m.start_at ? new Date(m.start_at) : null;
+    if (!d || d < start) return false;
+    if (masterTag === 'all') return true;
+    if (!m.attendees_emails) return false;
+    const emails = String(m.attendees_emails).toLowerCase().split(/[,\s]+/);
+    return emails.some(e => ids.has(e));
+  });
+}
+
+function contactsInScope() {
+  return filterContacts().filter(c => inWindow(c.created));
+}
+
+// ─── Render funnel ──────────────────────────────────────
+function renderFunnel() {
+  const scoped = filterContacts();
+  const newContacts = contactsInScope();
+  const emails = emailsInScope();
+  const sms = smsInScope();
+  const calls = callsInScope();
+  const meets = meetingsInScope();
+
+  // Engagement
+  const opens = emails.filter(e => e.opened_at || e.opens > 0).length;
+  const clicks = emails.filter(e => e.clicked_at || e.clicks > 0).length;
+  const replies = emails.filter(e => e.replied_at).length;
+  const meetingsAttended = meets.filter(m => m.status === 'completed' || m.summary).length;
+  
+  // Conversion: deal stage tags
+  const committed = scoped.filter(c => (c.tags || '').toLowerCase().includes(':committed')).length;
+  const softCircle = scoped.filter(c => (c.tags || '').toLowerCase().includes(':soft-circle')).length;
+  const contactWins = scoped.filter(c => c.client_won_date && inWindow(c.client_won_date)).length;
+  const victoryWins = allVictories.filter(v => inWindow(v.created_at)).length;
+  const wins = contactWins + victoryWins;
+
+  document.getElementById('funnelLabel').textContent = `${tagLabel()} · ${windowLabel()}`;
+  document.getElementById('funnel').innerHTML = `
+    <div class="funnel-row fr-leads">
+      <div class="funnel-label">Leads<small>contacts in focus (new in window: ${newContacts.length})</small></div>
+      <div class="funnel-bars"><span class="funnel-bar-chip">Total ${scoped.length}</span></div>
+      <div class="funnel-count">${scoped.length}</div>
+    </div>
+    <div class="funnel-row fr-outreach">
+      <div class="funnel-label">Outreach<small>sent in window</small></div>
+      <div class="funnel-bars">
+        <span class="funnel-bar-chip">📧 ${emails.length} emails</span>
+        <span class="funnel-bar-chip">💬 ${sms.length} SMS</span>
+        <span class="funnel-bar-chip">📞 ${calls.length} calls</span>
+      </div>
+      <div class="funnel-count">${emails.length + sms.length + calls.length}</div>
+    </div>
+    <div class="funnel-row fr-engagement">
+      <div class="funnel-label">Engagement<small>email actions on outreach</small></div>
+      <div class="funnel-bars">
+        <span class="funnel-bar-chip">👁 ${opens} opens${emails.length ? ' ('+Math.round(opens*100/emails.length)+'%)':''}</span>
+        <span class="funnel-bar-chip">🖱 ${clicks} clicks</span>
+        <span class="funnel-bar-chip">↩️ ${replies} replies</span>
+      </div>
+      <div class="funnel-count">${opens + clicks + replies}</div>
+    </div>
+    <div class="funnel-row fr-meetings">
+      <div class="funnel-label">Meetings<small>scheduled / attended</small></div>
+      <div class="funnel-bars">
+        <span class="funnel-bar-chip">📅 ${meets.length} scheduled</span>
+        <span class="funnel-bar-chip">✅ ${meetingsAttended} attended</span>
+        <span class="funnel-bar-chip">🤝 ${softCircle} soft-circle</span>
+        <span class="funnel-bar-chip">📝 ${committed} committed</span>
+      </div>
+      <div class="funnel-count">${meets.length}</div>
+    </div>
+    <div class="funnel-row fr-victory">
+      <div class="funnel-label">Victory<small>closed in window</small></div>
+      <div class="funnel-bars"><span class="funnel-bar-chip">🏆 ${wins} won</span></div>
+      <div class="funnel-count">${wins}</div>
+    </div>
+  `;
+}
+
+// ─── Render stats ──────────────────────────────────────
+function renderStats() {
+  const scoped = filterContacts();
+  const emails = emailsInScope();
+  const sms = smsInScope();
+  const calls = callsInScope();
+  const meets = meetingsInScope();
+  
+  const opens = emails.filter(e => e.opened_at || e.opens > 0).length;
+  const openRate = emails.length ? Math.round(opens*100/emails.length) : 0;
+  
+  // Pipeline value from deals matching master tag
+  let pipelineValue = 0, pipelineDeals = 0;
+  if (masterTag === 'all' || masterTag.startsWith('deal:')) {
+    const matchingDeals = allDeals.filter(d => {
+      if (d.type !== 'deal') return false;
+      if (masterTag === 'all') return true;
+      const slug = (d.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      return masterTag === 'deal:' + slug || masterTag.startsWith('deal:' + slug);
+    });
+    pipelineDeals = matchingDeals.length;
+    matchingDeals.forEach(d => {
+      const m = d.meta || {};
+      const pwv = parseFloat(m.pwv_usd) || 
+                  (parseFloat(m.deal_size_usd) || 0) * (parseFloat(m.take_rate_pct) || 0) / 100
+                  * (parseFloat(m.base_close_prob_pct) || 0) / 100;
+      pipelineValue += pwv;
+    });
+  }
+  
+  document.getElementById('stContacts').textContent = scoped.length;
+  document.getElementById('stEmails').textContent = emails.length;
+  document.getElementById('stEmailOpenRate').textContent = openRate + '% opens';
+  document.getElementById('stSms').textContent = sms.length;
+  document.getElementById('stCalls').textContent = calls.length;
+  document.getElementById('stMeetings').textContent = meets.length;
+  document.getElementById('stMeetingsAttended').textContent = 
+    meets.filter(m => m.status === 'completed' || m.summary).length + ' attended';
+  document.getElementById('stPipeline').textContent = fmtMoney(pipelineValue);
+  document.getElementById('stPipelineCount').textContent = pipelineDeals + ' deals';
+}
+
+// ─── Render attribution ────────────────────────────────
+function renderAttribution() {
+  const emails = emailsInScope();
+  const sms = smsInScope();
+  const calls = callsInScope();
+  
+  const aiEmails = emails.filter(e => e.campaign && e.campaign !== 'Direct Message').length;
+  const manualEmails = emails.length - aiEmails;
+  const aiSms = sms.filter(s => s.campaign).length;
+  const manualSms = sms.length - aiSms;
+  
+  const opens = emails.filter(e => e.opened_at || e.opens > 0).length;
+  const clicks = emails.filter(e => e.clicked_at || e.clicks > 0).length;
+  const replies = emails.filter(e => e.replied_at).length;
+  
+  document.getElementById('attrGrid').innerHTML = `
+    <div class="attr-card" style="border-left-color:#667eea;">
+      <h4>🤖 AI Automated</h4>
+      <div class="attr-row"><span class="attr-label">Emails</span><span class="attr-val">${aiEmails}</span></div>
+      <div class="attr-row"><span class="attr-label">SMS</span><span class="attr-val">${aiSms}</span></div>
+      <div class="attr-row"><span class="attr-label">Total</span><span class="attr-val">${aiEmails + aiSms}</span></div>
+    </div>
+    <div class="attr-card" style="border-left-color:#f093fb;">
+      <h4>👤 Manual</h4>
+      <div class="attr-row"><span class="attr-label">Emails</span><span class="attr-val">${manualEmails}</span></div>
+      <div class="attr-row"><span class="attr-label">SMS</span><span class="attr-val">${manualSms}</span></div>
+      <div class="attr-row"><span class="attr-label">Calls</span><span class="attr-val">${calls.length}</span></div>
+    </div>
+    <div class="attr-card" style="border-left-color:#4facfe;">
+      <h4>📊 Engagement</h4>
+      <div class="attr-row"><span class="attr-label">Opens</span><span class="attr-val">${opens} (${emails.length?Math.round(opens*100/emails.length):0}%)</span></div>
+      <div class="attr-row"><span class="attr-label">Clicks</span><span class="attr-val">${clicks}</span></div>
+      <div class="attr-row"><span class="attr-label">Replies</span><span class="attr-val">${replies} (${emails.length?Math.round(replies*100/emails.length):0}%)</span></div>
+    </div>
+    <div class="attr-card" style="border-left-color:#43e97b;">
+      <h4>🎯 Conversion</h4>
+      <div class="attr-row"><span class="attr-label">Meetings</span><span class="attr-val">${meetingsInScope().length}</span></div>
+      <div class="attr-row"><span class="attr-label">Reply rate</span><span class="attr-val">${emails.length?Math.round(replies*100/emails.length):0}%</span></div>
+      <div class="attr-row"><span class="attr-label">Meet/email</span><span class="attr-val">${emails.length?(meetingsInScope().length*100/emails.length).toFixed(1):0}%</span></div>
+    </div>
+  `;
+}
+
+// ─── Render activity timeline ──────────────────────────
+function renderTimeline() {
+  const ids = emailContactIds();
+  const emails = emailsInScope().slice(0, 30).map(e => ({
+    ts: new Date(e.sent_at), type: 'email', title: `Email to ${e.to}`,
+    desc: e.subject || '(no subject)', isAi: e.campaign && e.campaign !== 'Direct Message',
+    tag: 'tag-email'
+  }));
+  const sms = smsInScope().slice(0, 20).map(s => ({
+    ts: new Date(s.created_at), type: 'sms', title: `SMS to ${s.to}`,
+    desc: (s.message || '').slice(0, 100), isAi: !!s.campaign, tag: 'tag-sms'
+  }));
+  const calls = callsInScope().slice(0, 20).map(c => ({
+    ts: new Date(c.created_at), type: 'call', title: `Call ${c.person_called || c.number_called || ''}`,
+    desc: c.outcome || '(no outcome)', isAi: false, tag: 'tag-call'
+  }));
+  const meets = meetingsInScope().slice(0, 20).map(m => ({
+    ts: new Date(m.start_at), type: 'meeting', title: m.title || 'Meeting',
+    desc: (m.summary || '').slice(0, 120), isAi: false, tag: 'tag-meeting'
+  }));
+  
+  const all = [...emails, ...sms, ...calls, ...meets]
+    .filter(x => !isNaN(x.ts.getTime()))
+    .sort((a, b) => b.ts - a.ts).slice(0, 40);
+  
+  const el = document.getElementById('timeline');
+  if (!all.length) { el.innerHTML = '<div class="empty">No activity in this scope.</div>'; return; }
+  el.innerHTML = all.map(a => `
+    <div class="timeline-item">
+      <div class="timeline-time">${timeAgo(a.ts)}</div>
+      <div style="flex:1;min-width:0;">
+        <div class="timeline-title">${esc(a.title)}</div>
+        <div class="timeline-desc">${esc(a.desc)}</div>
+        <div class="timeline-tags">
+          <span class="timeline-tag ${a.tag}">${a.type}</span>
+          ${a.isAi ? '<span class="timeline-tag tag-ai">AI</span>' : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── INSIGHTS: surface existing fields from aifeedback / plans / meetings / contacts ──
+function renderInsights() {
+  const el = document.getElementById('insightsGrid');
+  const cards = [];
+  
+  // 1. Goal progress banner (from aifeedback.goal_progress)
+  let bannerHtml = '';
+  if (userAifeedback && userAifeedback.goal_progress) {
+    const gp = userAifeedback.goal_progress;
+    const icon = { on_track:'🟢', behind:'🟡', at_risk:'🔴', unknown:'⚪' }[gp.status] || '⚪';
+    bannerHtml = `
+      <div class="goal-progress-banner gp-${gp.status || 'unknown'}">
+        <h4>${icon} Goal Progress: ${(gp.status || 'unknown').replace('_',' ').toUpperCase()}</h4>
+        <p>${esc(gp.message || '—')}</p>
+      </div>`;
+  }
+  
+  // 2. AI Summary
+  if (userAifeedback && userAifeedback.summary) {
+    cards.push(`
+      <div class="insight info">
+        <h4>📋 Last AI Analysis</h4>
+        <p>${esc(userAifeedback.summary)}</p>
+        <div class="insight-meta">Generated ${userAifeedback.generated_at ? new Date(userAifeedback.generated_at).toLocaleDateString() : '—'}</div>
+      </div>
+    `);
+  }
+  
+  // 3. What's Working
+  if (userAifeedback && Array.isArray(userAifeedback.whats_working) && userAifeedback.whats_working.length) {
+    cards.push(`
+      <div class="insight success">
+        <h4>✅ What's Working</h4>
+        <ul>${userAifeedback.whats_working.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+    `);
+  }
+  
+  // 4. What's Not Working
+  if (userAifeedback && Array.isArray(userAifeedback.whats_not_working) && userAifeedback.whats_not_working.length) {
+    cards.push(`
+      <div class="insight danger">
+        <h4>⚠️ What Needs Attention</h4>
+        <ul>${userAifeedback.whats_not_working.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+    `);
+  }
+  
+  // 5. Top 5 Actions (from aifeedback)
+  if (userAifeedback && Array.isArray(userAifeedback.top_5_actions) && userAifeedback.top_5_actions.length) {
+    const impactBadge = i => {
+      const c = { high:'#ef4444', medium:'#f59e0b', low:'#22c55e' }[i] || '#94a3b8';
+      return `<span style="background:${c};color:white;padding:1px 7px;border-radius:8px;font-size:10px;font-weight:700;margin-left:6px;">${(i||'med').toUpperCase()}</span>`;
+    };
+    cards.push(`
+      <div class="insight warning">
+        <h4>🎯 Top 5 Actions This Week</h4>
+        <ul>${userAifeedback.top_5_actions.map(a => 
+          `<li><div><b>${esc(a.action || '—')}</b>${impactBadge(a.impact)}${a.why ? `<div style="font-size:12px;color:#64748b;margin-top:3px;">${esc(a.why)}</div>` : ''}</div></li>`
+        ).join('')}</ul>
+      </div>
+    `);
+  }
+  
+  // 6. Latest plan lessons learned
+  const lessonsPlans = allPlans.filter(p => p.lessons_learned && p.lessons_learned.length > 20);
+  if (lessonsPlans.length) {
+    const latest = lessonsPlans[0];
+    cards.push(`
+      <div class="insight info">
+        <h4>💡 Lessons from Plan #${latest.id}</h4>
+        <p>${esc(latest.lessons_learned).slice(0, 350)}${latest.lessons_learned.length > 350 ? '...' : ''}</p>
+        <div class="insight-meta">${latest.start} → ${latest.end}</div>
+      </div>
+    `);
+  }
+  
+  // 7. Latest meeting summaries (top 3)
+  const recentMeetings = allMeetings
+    .filter(m => m.summary && m.summary.length > 50)
+    .sort((a,b) => new Date(b.start_at) - new Date(a.start_at))
+    .slice(0, 3);
+  if (recentMeetings.length) {
+    cards.push(`
+      <div class="insight info">
+        <h4>📞 Recent Meeting Takeaways</h4>
+        <ul>${recentMeetings.map(m => 
+          `<li><div><b>${esc(m.title || 'Meeting')}</b> · ${new Date(m.start_at).toLocaleDateString()}<div style="font-size:12px;color:#374151;margin-top:3px;">${esc(m.summary).slice(0, 220)}${m.summary.length > 220 ? '...' : ''}</div></div></li>`
+        ).join('')}</ul>
+      </div>
+    `);
+  }
+  
+  // 8. Open next steps from contacts (with due dates)
+  const today = new Date(); today.setHours(0,0,0,0);
+  const openSteps = allContacts
+    .filter(c => c.next_steps && c.next_steps.trim() && tagMatches(c.tags, masterTag))
+    .sort((a, b) => {
+      const da = a.next_step_due ? new Date(a.next_step_due) : new Date(9999, 0);
+      const db = b.next_step_due ? new Date(b.next_step_due) : new Date(9999, 0);
+      return da - db;
+    })
+    .slice(0, 8);
+  if (openSteps.length) {
+    cards.push(`
+      <div class="insight warning">
+        <h4>📝 Open Next Steps (${openSteps.length})</h4>
+        <ul>${openSteps.map(c => {
+          const due = c.next_step_due ? new Date(c.next_step_due) : null;
+          let dueLabel = '';
+          if (due) {
+            const d = new Date(due); d.setHours(0,0,0,0);
+            if (d < today) dueLabel = ' <span style="color:#dc2626;font-weight:700;">OVERDUE</span>';
+            else if (d.getTime() === today.getTime()) dueLabel = ' <span style="color:#d97706;font-weight:700;">TODAY</span>';
+            else dueLabel = ` <span style="color:#64748b;font-size:11px;">${due.toLocaleDateString()}</span>`;
+          }
+          return `<li><div><b>${esc(c.name || c.email)}</b>${dueLabel}<div style="font-size:12px;color:#374151;">${esc(c.next_steps)}</div></div></li>`;
+        }).join('')}</ul>
+      </div>
+    `);
+  }
+  
+  // 9. Stale committed contacts (high-value attention)
+  const staleCommitted = allContacts
+    .filter(c => {
+      if (!tagMatches(c.tags, masterTag)) return false;
+      const t = (c.tags || '').toLowerCase();
+      if (!t.includes(':committed') && !t.includes(':soft-circle')) return false;
+      const last = [c.last_emailed_date, c.last_responded, c.last_called]
+        .filter(Boolean).map(d => new Date(d).getTime());
+      if (!last.length) return true;
+      const days = (Date.now() - Math.max(...last)) / 86400000;
+      return days >= 14;
+    })
+    .slice(0, 8);
+  if (staleCommitted.length) {
+    cards.push(`
+      <div class="insight danger">
+        <h4>🚨 Stale High-Value Contacts (${staleCommitted.length})</h4>
+        <ul>${staleCommitted.map(c => 
+          `<li><div><b>${esc(c.name || c.email)}</b> · ${esc(c.company || '')}<div style="font-size:11px;color:#94a3b8;">Last touch: ${c.last_emailed_date ? new Date(c.last_emailed_date).toLocaleDateString() : 'never'}</div></div></li>`
+        ).join('')}</ul>
+        <div class="insight-action"><b>Action:</b> These are committed/soft-circle contacts who haven't been touched in 14+ days. Re-engage with a personal note.</div>
+      </div>
+    `);
+  }
+  
+  // 10. Outreach quality: best-performing campaigns/tags
+  const emails = emailsInScope();
+  const campaignStats = {};
+  emails.forEach(e => {
+    const c = e.campaign || 'Direct Message';
+    if (!campaignStats[c]) campaignStats[c] = { sent:0, opens:0, replies:0 };
+    campaignStats[c].sent++;
+    if (e.opened_at || e.opens > 0) campaignStats[c].opens++;
+    if (e.replied_at) campaignStats[c].replies++;
+  });
+  const ranked = Object.entries(campaignStats)
+    .filter(([k,v]) => v.sent >= 3)
+    .map(([k,v]) => ({ name: k, sent: v.sent, openRate: v.opens*100/v.sent, replyRate: v.replies*100/v.sent }))
+    .sort((a,b) => b.replyRate - a.replyRate)
+    .slice(0, 5);
+  if (ranked.length) {
+    cards.push(`
+      <div class="insight success">
+        <h4>📈 Best-Performing Campaigns (window)</h4>
+        <ul>${ranked.map(r => 
+          `<li><div><b>${esc(r.name)}</b> · ${r.sent} sent<div style="font-size:11px;color:#64748b;">${r.openRate.toFixed(0)}% opens · <b style="color:${r.replyRate>=10?'#059669':'#94a3b8'};">${r.replyRate.toFixed(0)}% replies</b></div></div></li>`
+        ).join('')}</ul>
+      </div>
+    `);
+  }
+  
+  // Render
+  if (!bannerHtml && !cards.length) {
+    el.innerHTML = '<div class="empty">No insights yet. Click "Refresh Analysis" to have the AI summarize your last 14 days.</div>';
+  } else {
+    el.innerHTML = bannerHtml + (cards.length ? `<div class="insights-grid">${cards.join('')}</div>` : '');
+  }
+}
+
+async function requestNewFeedback() {
+  // Was fire-and-forget at /ai/feedback, which no workflow served - the button
+  // showed a toast and nothing ever regenerated. aifeedback sat unchanged from
+  // 2026-03-31 while claiming zero activity against 165 sent emails.
+  const btns = Array.from(document.querySelectorAll('button'))
+    .filter(b => b.textContent.indexOf('Refresh Analysis') > -1);
+  btns.forEach(b => { b.disabled = true; b.dataset.prev = b.innerHTML; b.innerHTML = '⏳ Analyzing…'; });
+  toast('Rebuilding analysis from live data…', 'info');
+  try {
+    const r = await fetch(N8N + '/ai/refresh-analysis', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customer_id: CUSTOMER_ID, days: windowDays() })
+    });
+    const data = await r.json();
+    if (data && data.success && data.aifeedback) {
+      userAifeedback = data.aifeedback;
+      renderInsights();
+      renderFocusNow();
+  loadSdrReview();
+      toast('Analysis updated', 'success');
+    } else {
+      toast((data && data.error) || 'Analysis failed. Try again.', 'error');
+    }
+  } catch (e) {
+    console.error('[requestNewFeedback]', e);
+    toast('Analysis failed: ' + e.message, 'error');
+  } finally {
+    btns.forEach(b => { b.disabled = false; if (b.dataset.prev) b.innerHTML = b.dataset.prev; });
+  }
+}
+
+// Days implied by the selected time-window pill, so the analysis matches what
+// the rest of the page is showing.
+/* ══════════════════════════════════════════════
+   SDR REVIEW — actions the SDR wanted to run but could not, because the
+   contact has no aiemail/aicall permission or the action spends money.
+   Nothing in this queue has been executed.
+══════════════════════════════════════════════ */
+let sdrReviewOpen = false;
+let sdrReviewRows = [];
+
+async function loadSdrReview() {
+  try {
+    const { data: sum } = await sb.from('sdr_review_summary_v')
+      .select('*').eq('customer_id', CUSTOMER_ID).maybeSingle();
+    const pending = (sum && sum.pending) || 0;
+    const card = document.getElementById('sdrReviewCard');
+    if (!card) return;
+    if (!pending) { card.style.display = 'none'; return; }
+
+    card.style.display = '';
+    const badge = document.getElementById('sdrReviewBadge');
+    const sub = document.getElementById('sdrReviewSub');
+    const isNew = (sum && sum.new_24h) || 0;
+    if (isNew > 0) { badge.style.display = ''; badge.textContent = isNew + ' new'; }
+    else { badge.style.display = 'none'; }
+    const parts = [];
+    if (sum.pending_email) parts.push(sum.pending_email + ' email');
+    if (sum.pending_call)  parts.push(sum.pending_call + ' call');
+    if (sum.pending_spend) parts.push(sum.pending_spend + ' spend');
+    sub.textContent = pending + ' awaiting approval' + (parts.length ? ' (' + parts.join(', ') + ')' : '');
+
+    if (sdrReviewOpen) await renderSdrReview();
+  } catch (e) { console.error('[loadSdrReview]', e); }
+}
+
+async function toggleSdrReview() {
+  sdrReviewOpen = !sdrReviewOpen;
+  document.getElementById('sdrReviewCaret').textContent = sdrReviewOpen ? '▾' : '▸';
+  document.getElementById('sdrReviewBody').style.display = sdrReviewOpen ? '' : 'none';
+  if (sdrReviewOpen) await renderSdrReview();
+}
+
+async function renderSdrReview() {
+  const body = document.getElementById('sdrReviewBody');
+  body.innerHTML = '<div style="color:#6c757d;font-size:13px;">Loading…</div>';
+  const { data, error } = await sb.from('sdr_review')
+    .select('*').eq('customer_id', CUSTOMER_ID).eq('status', 'pending')
+    .order('created_at', { ascending: false }).limit(50);
+  if (error) { body.innerHTML = '<div style="color:#dc3545;">' + error.message + '</div>'; return; }
+  sdrReviewRows = data || [];
+  if (!sdrReviewRows.length) { body.innerHTML = '<div style="color:#6c757d;font-size:13px;">Nothing awaiting approval.</div>'; return; }
+
+  const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const COLOR = { email:'#0A3161', call:'#bb133e', sms:'#b5820a', spend:'#6f42c1' };
+
+  body.innerHTML = sdrReviewRows.map(r => `
+    <div style="border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="background:${COLOR[r.channel]||'#555'};color:#fff;border-radius:9px;padding:1px 8px;font-size:10px;text-transform:uppercase;font-weight:700;">${esc(r.channel)}</span>
+        <strong style="color:#0A3161;">${esc(r.contact_name || r.contact_email || '(no contact)')}</strong>
+        <span style="color:#8a94a6;font-size:12px;">${esc(r.webhook)}</span>
+        <span style="color:#9aa4b5;font-size:11px;margin-left:auto;">${new Date(r.created_at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</span>
+      </div>
+      <div style="color:#666;font-size:12px;margin-top:6px;">${esc(r.reason)}</div>
+      ${r.preview ? `<div style="background:#fafbfc;border-left:3px solid #dde3ec;padding:8px 10px;margin-top:8px;font-size:12.5px;white-space:pre-wrap;max-height:160px;overflow:auto;">${esc(r.preview)}</div>` : ''}
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+        <button onclick="decideSdrReview(${r.id},'approve',false)" class="success" style="font-size:12px;padding:5px 10px;">Approve once</button>
+        <button onclick="decideSdrReview(${r.id},'approve',true)" class="success" style="font-size:12px;padding:5px 10px;background:#1e7a4a;">Approve + always allow</button>
+        <button onclick="decideSdrReview(${r.id},'reject',false)" class="danger" style="font-size:12px;padding:5px 10px;">Reject</button>
+      </div>
+    </div>`).join('');
+}
+
+async function decideSdrReview(id, decision, grantPermanent) {
+  try {
+    const fn = decision === 'approve' ? 'approve_sdr_review' : 'reject_sdr_review';
+    const args = decision === 'approve'
+      ? { p_id: id, p_by: CUSTOMER_ID, p_grant_permanent: !!grantPermanent }
+      : { p_id: id, p_by: CUSTOMER_ID };
+    const { error } = await sb.rpc(fn, args);
+    if (error) throw new Error(error.message);
+    toast(decision === 'approve'
+      ? (grantPermanent ? 'Approved. This contact is now AI-enabled for that channel.' : 'Approved for this action only.')
+      : 'Rejected', 'success');
+    await loadSdrReview();
+    await renderSdrReview();
+  } catch (e) {
+    toast('Failed: ' + e.message, 'error');
+  }
+}
+
+function windowDays() {
+  const w = String(typeof timeWindow !== 'undefined' ? timeWindow : '30d');
+  if (w === '24h') return 1;
+  if (w === '7d') return 7;
+  if (w === '90d') return 90;
+  if (w === '1y') return 365;
+  return 30;
+}
+
+// ─── CHAT: ask anything about pipeline ────────────────────
+async function refreshTopPriorities() {
+  const btn = document.getElementById('refreshPriorityBtn');
+  const status = document.getElementById('refreshPriorityStatus');
+  btn.disabled = true; btn.textContent = 'Refreshing...';
+  status.textContent = 'Analyzing pipeline, this can take 15-30 seconds...';
+  try {
+    const r = await fetch('https://victoryvision.app.n8n.cloud/webhook/ai/refresh-analysis', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customer_id: CUSTOMER_ID, days: 30 })
+    });
+    const result = await r.json();
+    if (result.success) {
+      status.textContent = '✅ Priorities refreshed. Reloading insights...';
+      if (typeof loadInsights === 'function') loadInsights();
+      if (typeof loadPlans === 'function') loadPlans();
+    } else {
+      status.textContent = '❌ ' + (result.error || 'Refresh failed');
+    }
+  } catch (e) {
+    status.textContent = '❌ Error: ' + e.message;
+  } finally {
+    btn.disabled = false; btn.textContent = 'Refresh Top Priorities';
+  }
+}
+
+function suggestChat(el) {
+  document.getElementById('chatInput').value = el.textContent;
+  sendChat();
+}
+
+let chatAttachment = null; // { name, mime_type, data_base64, is_image }
+
+function handleChatFileSelect(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { toast('File too large - 5MB max', 'error'); event.target.value = ''; return; }
+  const isImage = file.type.startsWith('image/');
+  const reader = new FileReader();
+  reader.onload = function() {
+    const result = reader.result;
+    const base64 = String(result).split(',')[1] || '';
+    chatAttachment = { name: file.name, mime_type: file.type || 'text/plain', data_base64: base64, is_image: isImage };
+    document.getElementById('chatAttachmentName').textContent = '📎 ' + file.name;
+    document.getElementById('chatAttachmentPreview').style.display = 'flex';
+  };
+  reader.onerror = function() { toast('Could not read file', 'error'); };
+  reader.readAsDataURL(file);
+}
+function removeChatAttachment() {
+  chatAttachment = null;
+  document.getElementById('chatFileInput').value = '';
+  document.getElementById('chatAttachmentPreview').style.display = 'none';
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg && !chatAttachment) return;
+  input.value = '';
+  const log = document.getElementById('chatLog');
+  const btn = document.getElementById('chatSendBtn');
+  const attachmentForSend = chatAttachment;
+  const attachmentLabel = attachmentForSend ? ' 📎 ' + attachmentForSend.name : '';
+  removeChatAttachment();
+  
+  // Render user msg
+  const userMsg = document.createElement('div');
+  userMsg.className = 'chat-msg user';
+  userMsg.textContent = (msg || '(attachment only)') + attachmentLabel;
+  log.appendChild(userMsg);
+  log.scrollTop = log.scrollHeight;
+  
+  // Thinking placeholder
+  const thinkMsg = document.createElement('div');
+  thinkMsg.className = 'chat-msg ai thinking';
+  thinkMsg.textContent = 'Thinking';
+  log.appendChild(thinkMsg);
+  log.scrollTop = log.scrollHeight;
+  
+  btn.disabled = true;
+  
+  chatHistory.push({ role: 'user', content: msg + attachmentLabel });
+  
+  try {
+    const res = await fetch(N8N + '/ai/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customer_id: CUSTOMER_ID,
+        message: msg,
+        master_tag: masterTag === 'all' ? null : masterTag,
+        window_days: timeWindow === 'custom' ? 30 : timeWindow,
+        history: chatHistory.slice(-8),  // last 8 turns for context
+        attachment: attachmentForSend
+      })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const reply = data.reply || data.response || data.answer || '(no response)';
+    thinkMsg.classList.remove('thinking');
+    thinkMsg.innerHTML = simpleMarkdown(reply);
+    chatHistory.push({ role: 'assistant', content: reply });
+  } catch (e) {
+    thinkMsg.classList.remove('thinking');
+    thinkMsg.style.background = '#fef2f2';
+    thinkMsg.style.borderColor = '#fecaca';
+    thinkMsg.innerHTML = `<b style="color:#991b1b;">Error:</b> ${esc(e.message)}<br><small style="color:#64748b;">The /ai/chat workflow may not be deployed yet. See setup instructions in the next message.</small>`;
+  } finally {
+    btn.disabled = false;
+    log.scrollTop = log.scrollHeight;
+  }
+}
+
+// Minimal markdown for the chat replies (bold, italic, lists, line breaks)
+function simpleMarkdown(s) {
+  let h = esc(s);
+  h = h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  h = h.replace(/\*(.+?)\*/g, '<i>$1</i>');
+  h = h.replace(/`(.+?)`/g, '<code style="background:#f1f5f9;padding:1px 5px;border-radius:3px;">$1</code>');
+  // Convert "- " bullets to ul
+  h = h.replace(/(?:^|\n)- (.+?)(?=\n[^\-]|\n\n|$)/gs, (m, item) => `<ul style="margin:6px 0 6px 18px;"><li>${item}</li></ul>`);
+  h = h.replace(/<\/ul>\s*<ul[^>]*>/g, '');
+  h = h.replace(/\n/g, '<br>');
+  return h;
+}
+
+
+let removedActionIds = {};   // { planId: Set(actionIndex) }
+let expandedPlans = new Set();
+
+function renderPlans() {
+  const el = document.getElementById('plansList');
+  if (!allPlans.length) {
+    el.innerHTML = '<div class="empty">No plans yet. Click "Request New" to have AI generate one.</div>';
+    return;
+  }
+  // Filter plans by master tag if a specific deal is selected
+  const filteredPlans = allPlans.filter(p => {
+    if (masterTag === 'all') return true;
+    const actions = safeJSON(p.plan);
+    return actions.some(a => {
+      const dealMatch = masterTag.startsWith('deal:') ? a.deal === masterTag.replace('deal:','') : false;
+      return dealMatch || tagMatches(a.tags || '', masterTag);
+    });
+  });
+  const plans = filteredPlans.length ? filteredPlans : allPlans.slice(0, 3);
+  el.innerHTML = plans.slice(0, 5).map(p => renderPlanCard(p)).join('');
+}
+
+function renderPlanCard(p) {
+  const actions = safeJSON(p.plan);
+  const completed = actions.filter(a => a.status === 'completed').length;
+  const startD = p.start ? new Date(p.start).toLocaleDateString() : '—';
+  const endD = p.end ? new Date(p.end).toLocaleDateString() : startD;
+  const exp = expandedPlans.has(p.id);
+  const statusCls = p.status === 'active' ? 'status-active' : 
+                    p.status === 'completed' ? 'status-completed' : 'status-deprecated';
+  
+  return `
+    <div class="plan-card ${exp ? 'expanded' : ''}" id="plan-${p.id}">
+      <div class="plan-head" onclick="togglePlan(${p.id})">
+        <div class="plan-head-left">
+          <div class="plan-date">📅 ${startD}${startD !== endD ? ' → ' + endD : ''}</div>
+          <div class="plan-desc" id="planDesc-${p.id}">${esc(p.description || 'AI Generated Plan')}</div>
+          <div class="plan-meta">
+            <span>🎯 ${actions.length} actions (${completed} done)</span>
+            <span>💰 ${p.credits || 0} credits</span>
+            <span>📈 ~${p.estimate_conversions || 0} est.</span>
+            <span class="${statusCls}">● ${p.status || 'unknown'}</span>
+          </div>
+        </div>
+        <div class="plan-head-right" onclick="event.stopPropagation();">
+          <button class="btn btn-secondary btn-sm" onclick="editPlanDescription(${p.id})">✏️ Edit</button>
+          <button class="btn btn-success btn-sm" onclick="executePlan(${p.id})" ${p.actual_conversions ? 'disabled':''}>
+            ${p.actual_conversions ? '✓ Done' : '▶️ Execute'}
+          </button>
+        </div>
+      </div>
+      <div class="plan-body">
+        ${p.lessons_learned ? `
+        <div style="background:#fef3c7;border-left:3px solid #f59e0b;padding:10px 14px;border-radius:4px;margin-bottom:14px;">
+          <div style="font-weight:700;font-size:12px;color:#92400e;margin-bottom:4px;">💡 LESSONS LEARNED</div>
+          <div style="font-size:13px;color:#78350f;">${esc(p.lessons_learned)}</div>
+        </div>` : ''}
+        <div class="plan-edit-bar">
+          <button class="btn btn-primary btn-sm" onclick="addAction(${p.id})">➕ Add Action</button>
+          <button class="btn btn-secondary btn-sm" onclick="savePlanActions(${p.id})">💾 Save Changes</button>
+        </div>
+        <div class="actions-list" id="actionsList-${p.id}">
+          ${actions.map((a, i) => renderAction(p.id, a, i)).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Resolve a counterparty display name across both plan formats.
+function actionCounterparty(a) {
+  if (a.contact) return a.contact;                       // v3: contact name
+  // AI format: contact_ids array or payload_hint.to
+  const ph = a.payload_hint || {};
+  if (ph.to) return ph.to;
+  if (Array.isArray(a.contact_ids) && a.contact_ids.length) {
+    // try to resolve UUID → name from loaded contacts
+    const c = allContacts.find(x => x.id === a.contact_ids[0]);
+    return c ? (c.name || c.email) : a.contact_ids[0];
+  }
+  // v3 stores a UUID in contact_id — resolve to a name if we can
+  if (a.contact_id) {
+    const c = allContacts.find(x => x.id === a.contact_id);
+    if (c) return c.name || c.email;
+  }
+  return null;
+}
+
+// Human-readable "what this step will do" from an AI payload_hint.
+function payloadSummary(a) {
+  const ph = a.payload_hint || {};
+  const bits = [];
+  if (ph.subject) bits.push('✉️ <b>Subject:</b> ' + esc(ph.subject));
+  if (ph.campaign_name) bits.push('📣 <b>Campaign:</b> ' + esc(ph.campaign_name));
+  if (ph.num_leads) bits.push('🔍 <b>Leads:</b> ' + esc(ph.num_leads) + (ph.geography ? ' · ' + esc(ph.geography) : ''));
+  if (ph.title && !ph.subject) bits.push('📄 <b>Title:</b> ' + esc(ph.title));
+  if (ph.daily_budget) bits.push('💰 <b>Budget:</b> $' + esc(ph.daily_budget) + '/day');
+  if (ph.body) bits.push('<div style="color:#475569;margin-top:3px;">' + esc(String(ph.body).slice(0, 160)) + (String(ph.body).length > 160 ? '…' : '') + '</div>');
+  if (ph.message && !ph.body) bits.push('<div style="color:#475569;margin-top:3px;">' + esc(String(ph.message).slice(0, 160)) + '…</div>');
+  return bits.length ? bits.join('<br>') : '';
+}
+
+// Direct-execute affordance: Gmail draft link if present, else a Run button
+// that fires the action's own webhook with its payload.
+function actionExecuteControl(planId, a, i) {
+  if (a.gmail_draft_id) {
+    const url = 'https://mail.google.com/mail/u/0/#drafts/' + encodeURIComponent(a.gmail_draft_id);
+    return `<a class="btn btn-primary btn-sm" href="${url}" target="_blank" rel="noopener" title="Open Gmail draft">✉️ Open Draft</a>`;
+  }
+  if (a.webhook) {
+    return `<button class="btn btn-primary btn-sm" onclick="runAction(${planId}, ${i})" title="Run this action now">▶️ Run</button>`;
+  }
+  return '';
+}
+
+function renderAction(planId, a, i) {
+  const completed = a.status === 'completed';
+  const impactCls = 'impact-' + (a.impact || 'medium');
+  const name = a.action_id || (a.deal ? a.deal : 'Action');
+  const counterparty = actionCounterparty(a);
+  const rationale = a.why || a.blocker || '';         // AI uses why, v3 uses blocker
+  const value = a.client_ann_est || a.est_value;
+  const stageFlow = a.stage ? esc(a.stage) + (a.next_stage ? ' → ' + esc(a.next_stage) : '') : '';
+  const helpful = payloadSummary(a);
+  const execCtl = actionExecuteControl(planId, a, i);
+  return `
+    <div class="action ${completed ? 'action-completed' : ''}" data-plan="${planId}" data-i="${i}">
+      <div class="action-priority">
+        <div class="action-score">${a.score || 0}</div>
+        <div class="action-impact ${impactCls}">${a.impact || 'med'}</div>
+      </div>
+      <div class="action-body">
+        <div class="action-name" id="aname-${planId}-${i}">${esc(name)}</div>
+        <div class="action-contact">
+          👤 <b>${counterparty ? esc(counterparty) : 'No counterparty set'}</b>${a.deal ? ' · 🏷️ ' + esc(a.deal) : ''}
+        </div>
+        <div class="action-meta">
+          ${a.due ? `<span>⏰ ${esc(a.due)}</span>` : ''}
+          ${stageFlow ? `<span>📊 ${stageFlow}</span>` : ''}
+          ${value ? `<span>💵 ${fmtMoney(parseFloat(value) || 0)}/yr</span>` : ''}
+          ${a.credits ? `<span>🪙 ${esc(a.credits)} cr</span>` : ''}
+          ${a.priority ? `<span>P${a.priority}</span>` : ''}
+        </div>
+        <div class="action-text" id="atext-${planId}-${i}">${esc(a.action || '')}</div>
+        ${rationale ? `<div class="action-why">💡 <b>Why:</b> ${esc(rationale)}</div>` : ''}
+        ${helpful ? `<div class="action-helpful">${helpful}</div>` : ''}
+        ${a.completion_note ? `<div class="action-completion-note">✓ ${esc(a.completion_note)}</div>` : ''}
+      </div>
+      <div class="action-controls">
+        ${execCtl}
+        ${!completed ? `<button class="btn btn-success btn-sm" onclick="markActionComplete(${planId}, ${i})">✓ Done</button>` : ''}
+        <button class="btn btn-secondary btn-sm" onclick="editAction(${planId}, ${i})">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="removeActionLocal(${planId}, ${i})">✕</button>
+      </div>
+    </div>
+  `;
+}
+
+// Fire a single action's webhook with its payload (per-action execute).
+async function runAction(planId, i) {
+  const plan = allPlans.find(p => p.id === planId);
+  if (!plan) return;
+  const a = safeJSON(plan.plan)[i];
+  if (!a || !a.webhook) { toast('No webhook on this action', 'error'); return; }
+  if (!confirm(`Run this action now?\n\n${a.action || a.action_id}`)) return;
+  const ph = a.payload_hint || {};
+  const body = Object.assign({ customer_id: CUSTOMER_ID, plan_id: planId, action_id: a.action_id || null, contact_ids: a.contact_ids || [] }, ph);
+  try {
+    const path = a.webhook.startsWith('/webhook') ? a.webhook.replace('/webhook', '') : a.webhook;
+    const res = await fetch(N8N + path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    toast('Action fired', 'success');
+  } catch (e) {
+    toast('Run failed: ' + e.message, 'error');
+  }
+}
+
+function togglePlan(id) {
+  if (expandedPlans.has(id)) expandedPlans.delete(id);
+  else expandedPlans.add(id);
+  document.getElementById('plan-' + id).classList.toggle('expanded');
+}
+
+function editPlanDescription(id) {
+  const plan = allPlans.find(p => p.id === id);
+  if (!plan) return;
+  const newDesc = prompt('Edit plan description:', plan.description || '');
+  if (newDesc === null) return;
+  plan.description = newDesc;
+  document.getElementById('planDesc-' + id).textContent = newDesc;
+  savePlanDescription(id, newDesc);
+}
+
+async function savePlanDescription(id, desc) {
+  const { error } = await sb.from('plans').update({ description: desc }).eq('id', id);
+  if (error) { toast('Save failed: ' + error.message, 'error'); return; }
+  toast('Description saved', 'success');
+}
+
+// Race-safe single-action persist via patch_plan_action RPC (merges patch into
+// the action whose action_id matches). Falls back to whole-array save if the
+// action has no action_id. Returns true on success.
+async function patchAction(planId, action, patch) {
+  const plan = allPlans.find(p => p.id === planId);
+  if (!plan) return false;
+  const aid = action && action.action_id;
+  if (aid) {
+    const { data, error } = await sb.rpc('patch_plan_action',
+      { p_plan_id: planId, p_action_id: aid, p_patch: patch });
+    if (error) { toast('Save failed: ' + error.message, 'error'); return false; }
+    if (Array.isArray(data)) plan.plan = data;   // keep local copy in sync with DB
+    return true;
+  }
+  // No action_id — apply patch locally then whole-array save
+  Object.assign(action, patch);
+  return savePlanActions(planId);
+}
+
+async function markActionComplete(planId, idx) {
+  const plan = allPlans.find(p => p.id === planId);
+  if (!plan) return;
+  const actions = safeJSON(plan.plan);
+  if (!actions[idx]) return;
+  const note = prompt('Completion note (optional):', '');
+  const patch = { status: 'completed', completed_at: new Date().toISOString() };
+  if (note) patch.completion_note = note;
+  Object.assign(actions[idx], patch);
+  plan.plan = actions;
+  document.getElementById('actionsList-' + planId).innerHTML = actions.map((a, i) => renderAction(planId, a, i)).join('');
+  if (await patchAction(planId, actions[idx], patch)) toast('Action marked done', 'success');
+}
+
+async function editAction(planId, idx) {
+  const plan = allPlans.find(p => p.id === planId);
+  if (!plan) return;
+  const actions = safeJSON(plan.plan);
+  if (!actions[idx]) return;
+  const newText = prompt('Edit action text:', actions[idx].action || '');
+  if (newText === null) return;
+  actions[idx].action = newText;
+  plan.plan = actions;
+  const el = document.getElementById('atext-' + planId + '-' + idx);
+  if (el) el.textContent = newText;
+  if (await patchAction(planId, actions[idx], { action: newText })) toast('Action saved', 'success');
+}
+
+async function removeActionLocal(planId, idx) {
+  if (!confirm('Remove this action?')) return;
+  const plan = allPlans.find(p => p.id === planId);
+  if (!plan) return;
+  const actions = safeJSON(plan.plan);
+  actions.splice(idx, 1);
+  plan.plan = actions;
+  document.getElementById('actionsList-' + planId).innerHTML = actions.map((a, i) => renderAction(planId, a, i)).join('');
+  await savePlanActions(planId);   // structural change → whole-array save
+}
+
+async function addAction(planId) {
+  const plan = allPlans.find(p => p.id === planId);
+  if (!plan) return;
+  const txt = prompt('New action description:');
+  if (!txt) return;
+  const due = prompt('Due date (YYYY-MM-DD):', new Date().toISOString().slice(0,10));
+  const contact = prompt('Contact email (optional):');
+  const actions = safeJSON(plan.plan);
+  actions.push({
+    action: txt, due, contact_id: contact, status: 'active', score: 50,
+    impact: 'medium', priority: 2, action_id: 'manual_' + Date.now()
+  });
+  plan.plan = actions;
+  document.getElementById('actionsList-' + planId).innerHTML = actions.map((a, i) => renderAction(planId, a, i)).join('');
+  await savePlanActions(planId);   // structural change → whole-array save
+}
+
+async function savePlanActions(planId) {
+  const plan = allPlans.find(p => p.id === planId);
+  if (!plan) return false;
+  const { error } = await sb.from('plans').update({ plan: plan.plan }).eq('id', planId);
+  if (error) { toast('Save failed: ' + error.message, 'error'); return false; }
+  toast('Plan saved', 'success');
+  return true;
+}
+
+async function executePlan(id) {
+  const plan = allPlans.find(p => p.id === id);
+  if (!plan) return;
+  if (!confirm(`Execute "${plan.description || 'this plan'}"? Triggers all non-completed actions.`)) return;
+  try {
+    const res = await fetch(N8N + '/plan/execute', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customer_id: CUSTOMER_ID, id: String(id) })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    toast('Plan execution started', 'success');
+  } catch (e) {
+    toast('Execution failed: ' + e.message, 'error');
+  }
+}
+
+async function requestNewPlan() {
+  const focus = masterTag === 'all' ? null : masterTag;
+  const focusLabel = focus ? ` focused on ${focus}` : '';
+  if (!confirm(`Request new AI plan${focusLabel} for the next 14 days?`)) return;
+  try {
+    const res = await fetch(N8N + '/plans/generate', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customer_id: CUSTOMER_ID, master_tag: focus, window_days: timeWindow })
+    });
+    if (!res.ok && res.status !== 404) throw new Error('HTTP ' + res.status);
+    toast('Plan generation requested — refresh in ~3 min', 'info');
+  } catch (e) {
+    toast('Request failed: ' + e.message, 'error');
+  }
+}
+
+// ─── Weekly status email ───────────────────────────────
+async function sendWeeklyEmail() {
+  const scoped = filterContacts();
+  const emails = emailsInScope();
+  const meets = meetingsInScope();
+  const calls = callsInScope();
+  const sms = smsInScope();
+  const opens = emails.filter(e => e.opened_at || e.opens > 0).length;
+  const replies = emails.filter(e => e.replied_at).length;
+  
+  // Active plans
+  const active = allPlans.filter(p => p.status === 'active');
+  const totalActions = active.reduce((s,p) => s + safeJSON(p.plan).length, 0);
+  const doneActions = active.reduce((s,p) => s + safeJSON(p.plan).filter(a => a.status==='completed').length, 0);
+  
+  const body = `
+    <h2>Victory Vision Weekly Status — ${tagLabel()}</h2>
+    <p>Window: <b>${windowLabel()}</b></p>
+    <h3>Plan Progress</h3>
+    <ul>
+      <li><b>${active.length}</b> active plan${active.length !== 1 ? 's' : ''}</li>
+      <li><b>${doneActions}/${totalActions}</b> actions completed (${totalActions ? Math.round(doneActions*100/totalActions) : 0}%)</li>
+    </ul>
+    <h3>Funnel This Window</h3>
+    <ul>
+      <li>📧 ${emails.length} emails sent · ${opens} opens · ${replies} replies</li>
+      <li>💬 ${sms.length} SMS · 📞 ${calls.length} calls</li>
+      <li>📅 ${meets.length} meetings scheduled</li>
+    </ul>
+    <h3>Top 3 Open Plan Actions</h3>
+    <ol>
+      ${active.flatMap(p => safeJSON(p.plan))
+        .filter(a => a.status !== 'completed')
+        .sort((a,b) => (b.score||0) - (a.score||0))
+        .slice(0, 3)
+        .map(a => `<li><b>${esc(a.action_id || 'action')}</b> — ${esc(a.action || '')} (${esc(a.contact_id || '')})</li>`)
+        .join('')}
+    </ol>
+    <p><a href="https://victoryvision.app/ai">View full dashboard →</a></p>
+  `;
+  try {
+    const res = await fetch(N8N + '/emails/send', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customer_id: CUSTOMER_ID, to_email: CUSTOMER_ID,
+        subject: `VV Weekly: ${tagLabel()} (${windowLabel()})`,
+        body
+      })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    toast('Weekly status email sent', 'success');
+  } catch (e) {
+    toast('Send failed: ' + e.message, 'error');
+  }
+}
+
+// ─── Auto SDR toggle ───────────────────────────────────
+async function toggleSdr(enabled) {
+  const { error } = await sb.from('users').update({ aisdr: enabled }).eq('email', CUSTOMER_ID);
+  if (error) { toast('Failed: ' + error.message, 'error'); return; }
+  toast('Auto SDR ' + (enabled ? 'enabled' : 'disabled'), 'success');
+  // Optional: fire n8n webhook to actually start/stop the agent
+  fetch(N8N + '/aisdr/toggle', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ customer_id: CUSTOMER_ID, enabled })
+  }).catch(() => {});
+}
+
+// ─── Filter changes ─────────────────────────────────────
+function onMasterTagChange() {
+  masterTag = document.getElementById('masterTag').value;
+  updateSummary();
+  renderAll();
+}
+
+function setTimeWindow(w) {
+  timeWindow = w === 'custom' ? 'custom' : parseInt(w);
+  document.querySelectorAll('.time-pill').forEach(p => p.classList.toggle('active', p.dataset.w === w));
+  document.getElementById('customRange').classList.toggle('active', w === 'custom');
+  if (w !== 'custom') { updateSummary(); renderAll(); }
+}
+
+function applyCustomRange() {
+  customFromDate = document.getElementById('customFrom').value;
+  customToDate = document.getElementById('customTo').value;
+  if (!customFromDate || !customToDate) { toast('Pick both dates', 'error'); return; }
+  timeWindow = 'custom';
+  updateSummary();
+  renderAll();
+}
+
+function updateSummary() {
+  document.getElementById('focusSummary').innerHTML = 
+    `Analyzing <b>${tagLabel()}</b> for the last <b>${windowLabel()}</b>. Contacts in scope: <b>${filterContacts().length}</b>.`;
+}
+
+// ─── Plans loader ──────────────────────────────────────
+async function loadPlans() {
+  const { data } = await sb.from('plans').select('*').eq('customer_id', CUSTOMER_ID)
+    .order('created_at', { ascending: false }).limit(15);
+  allPlans = data || [];
+  renderPlans();
+}
+
+// ─── FUNNEL ANALYTICS (Chart.js) ───────────────────────
+// Every section reuses the existing *InScope helpers + getWindow(), so all
+// charts honor the master tag and the time window automatically.
+const chartInstances = {};            // canvasId -> Chart
+const chartChoice = {};               // sectionKey -> selected chart type
+const VV_COLORS = ['#0A3161','#1a4a8a','#4facfe','#43e97b','#f59e0b','#ef4444','#a855f7','#14b8a6','#f093fb','#94a3b8'];
+
+// Bucket an array of {date} into N daily/weekly labels across the window.
+function bucketByDay(items, dateFn) {
+  const { start, end } = getWindow();
+  const days = Math.max(1, Math.round((end - start) / 86400000));
+  const weekly = days > 92;           // switch to weekly buckets on long windows
+  const step = weekly ? 7 : 1;
+  const buckets = [];
+  for (let t = new Date(start); t <= end; t.setDate(t.getDate() + step)) {
+    buckets.push({ label: new Date(t), count: 0, sum: 0 });
+  }
+  items.forEach(it => {
+    const d = dateFn(it); if (!d) return;
+    const dt = new Date(d); if (isNaN(dt)) return;
+    const idx = Math.min(buckets.length - 1, Math.floor((dt - start) / (step * 86400000)));
+    if (idx >= 0) buckets[idx].count++;
+  });
+  const fmt = weekly
+    ? d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+    : d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  return { labels: buckets.map(b => fmt(b.label)), counts: buckets.map(b => b.count) };
+}
+
+function drawChart(canvasId, cfg) {
+  const el = document.getElementById(canvasId);
+  if (!el) return;
+  if (chartInstances[canvasId]) { chartInstances[canvasId].destroy(); delete chartInstances[canvasId]; }
+  chartInstances[canvasId] = new Chart(el.getContext('2d'), cfg);
+}
+
+// Section definitions: key, title, chart-type options, and a builder per type.
+function analyticsSections() {
+  const scoped = filterContacts();
+  const emails = emailsInScope();
+  const sms = smsInScope();
+  const calls = callsInScope();
+  const meets = meetingsInScope();
+  const newContacts = contactsInScope();
+
+  return [
+    // 1. CONTACTS — how leads enter over time / by stage
+    { key:'contacts', title:'Contacts', types:['New over time','By stage','By tag'],
+      build(type){
+        if (type==='By stage'){
+          const stages={Lead:0,'Soft-circle':0,Committed:0,Won:0};
+          scoped.forEach(c=>{const t=(c.tags||'').toLowerCase();
+            if(c.client_won_date)stages.Won++;
+            else if(t.includes(':committed'))stages.Committed++;
+            else if(t.includes(':soft-circle'))stages['Soft-circle']++;
+            else stages.Lead++;});
+          return barCfg(Object.keys(stages),Object.values(stages),'Contacts');
+        }
+        if (type==='By tag'){
+          const counts={};
+          scoped.forEach(c=>(c.tags||'').split(',').forEach(t=>{t=t.trim().toLowerCase();
+            if(t&&!t.startsWith('deal:')&&!t.startsWith('archived')&&t.length>2)counts[t]=(counts[t]||0)+1;}));
+          const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);
+          return doughnutCfg(top.map(x=>x[0]),top.map(x=>x[1]));
+        }
+        const b=bucketByDay(newContacts,c=>c.created);
+        return lineCfg(b.labels,b.counts,'New contacts');
+      }},
+    // 2. PIPELINE — deal value by stage / count by stage
+    { key:'pipeline', title:'Pipeline', types:['Value by deal','Count by stage','Stage distribution'],
+      build(type){
+        // Was reading meta.deal_size_usd/take_rate_pct directly, which none of
+        // the subscription-model deals ever had set - always $0. Now reads the
+        // deals_dashboard view, which picks the right economics model
+        // (transaction vs subscription) per deal and was fixed for real on 2026-09-19.
+        if (type==='Count by stage'){
+          const st={};
+          allDealsDashboard.forEach(d=>{st[d.status||'open']=(st[d.status||'open']||0)+1;});
+          return barCfg(Object.keys(st),Object.values(st),'Deals');
+        }
+        if (type==='Stage distribution'){
+          // Snapshot of where prospects currently sit per deal - not velocity
+          // (that would need per-transition timestamps, which nothing today
+          // records; a tag change overwrites the prior stage with no history).
+          const active=allDealsDashboard.filter(d=>d.total_prospects>0).slice(0,8);
+          return multiBarCfg(active.map(d=>d.deal_name),[
+            {label:'Not contacted',data:active.map(d=>d.not_contacted_count||0)},
+            {label:'Soft touch',data:active.map(d=>d.soft_touch_count||0)},
+            {label:'Pitched',data:active.map(d=>d.pitched_count||0)},
+            {label:'Soft circle',data:active.map(d=>d.soft_circle_count||0)},
+            {label:'Committed',data:active.map(d=>d.committed_count||0)},
+            {label:'Closed',data:active.map(d=>d.closed_count||0)}
+          ]);
+        }
+        const named=allDealsDashboard
+          .map(d=>({name:d.deal_name||'Deal',v:parseFloat(d.effective_stage_weighted_pwv_usd)||0}))
+          .filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,8);
+        return barCfg(named.map(x=>x.name),named.map(x=>Math.round(x.v)),'Weighted value ($)');
+      }},
+    // 3. CALLS — volume over time / by outcome
+    { key:'calls', title:'Calls', types:['Over time','By outcome'],
+      build(type){
+        if (type==='By outcome'){
+          const o={};calls.forEach(c=>{const k=c.outcome||'unknown';o[k]=(o[k]||0)+1;});
+          return barCfg(Object.keys(o),Object.values(o),'Calls');
+        }
+        const b=bucketByDay(calls,c=>c.created_at);
+        return lineCfg(b.labels,b.counts,'Calls');
+      }},
+    // 4. EMAILS — sent over time / engagement funnel
+    { key:'emails', title:'Emails', types:['Sent over time','Engagement funnel'],
+      build(type){
+        if (type==='Engagement funnel'){
+          const opens=emails.filter(e=>e.opened_at||e.opens>0).length;
+          const clicks=emails.filter(e=>e.clicked_at||e.clicks>0).length;
+          const replies=emails.filter(e=>e.replied_at).length;
+          return barCfg(['Sent','Opened','Clicked','Replied'],[emails.length,opens,clicks,replies],'Emails');
+        }
+        const b=bucketByDay(emails,e=>e.sent_at);
+        return lineCfg(b.labels,b.counts,'Emails sent');
+      }},
+    // 5. CAMPAIGNS — reply rate / volume by campaign
+    { key:'campaigns', title:'Campaigns', types:['Reply rate','Volume','By workflow'],
+      build(type){
+        if (type==='By workflow'){
+          const wf={User:{s:0,o:0,c:0,r:0},Nurture:{s:0,o:0,c:0,r:0},Template:{s:0,o:0,c:0,r:0},'VV Campaign':{s:0,o:0,c:0,r:0},'Lead Magnet':{s:0,o:0,c:0,r:0},Newsletter:{s:0,o:0,c:0,r:0},Other:{s:0,o:0,c:0,r:0}};
+          emails.forEach(e=>{
+            const camp=e.campaign||'';
+            const k = camp==='user-generated' ? 'User'
+              : camp==='nurture' ? 'Nurture'
+              : /^wf:template:/.test(camp) ? 'Template'
+              : camp==='vvcampaign' ? 'VV Campaign'
+              : (camp==='Lead Magnet Drip' || /^leadmagnet/i.test(camp)) ? 'Lead Magnet'
+              : camp==='Newsletter Campaign' ? 'Newsletter'
+              : 'Other';
+            wf[k].s++; if(e.opened_at||e.opens>0) wf[k].o++; if(e.clicked_at||e.clicks>0) wf[k].c++; if(e.replied_at) wf[k].r++;
+          });
+          const labels=Object.keys(wf);
+          return multiBarCfg(labels,[
+            {label:'Sent',data:labels.map(k=>wf[k].s)},
+            {label:'Opened',data:labels.map(k=>wf[k].o)},
+            {label:'Clicked',data:labels.map(k=>wf[k].c)},
+            {label:'Replied',data:labels.map(k=>wf[k].r)}
+          ]);
+        }
+        const stats={};
+        emails.forEach(e=>{const c=e.campaign||'Direct';if(!stats[c])stats[c]={sent:0,rep:0};
+          stats[c].sent++;if(e.replied_at)stats[c].rep++;});
+        const rows=Object.entries(stats).filter(([k,v])=>v.sent>=3).slice(0,8);
+        if (type==='Reply rate'){
+          const r=rows.map(([k,v])=>({k,pct:v.rep*100/v.sent})).sort((a,b)=>b.pct-a.pct);
+          return barCfg(r.map(x=>x.k),r.map(x=>+x.pct.toFixed(1)),'Reply rate %');
+        }
+        const r=rows.map(([k,v])=>({k,s:v.sent})).sort((a,b)=>b.s-a.s);
+        return barCfg(r.map(x=>x.k),r.map(x=>x.s),'Sent');
+      }},
+    // 6. TAGS — contacts per tag / deals per tag
+    { key:'tags', title:'Tags', types:['Contacts per tag','Deal tags','Engagement by tag','Top tag x workflow'],
+      build(type){
+        if (type==='Engagement by tag'){
+          const tagCounts={};
+          scoped.forEach(c=>(c.tags||'').split(',').forEach(t=>{t=t.trim().toLowerCase();
+            if(t&&t.length>2&&!t.startsWith('deal:')&&!t.startsWith('archived'))tagCounts[t]=(tagCounts[t]||0)+1;}));
+          const topTags=Object.entries(tagCounts).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+          const byEmail={};
+          emails.forEach(e=>{const k=(e.to||'').toLowerCase(); if(!k)return; (byEmail[k]=byEmail[k]||[]).push(e);});
+          const stats=topTags.map(tag=>{
+            let s=0,o=0,c=0,r=0;
+            scoped.forEach(ct=>{
+              const ctags=(ct.tags||'').toLowerCase().split(',').map(x=>x.trim());
+              if(!ctags.includes(tag))return;
+              const es=byEmail[(ct.email||'').toLowerCase()]||[];
+              es.forEach(e=>{s++;if(e.opened_at||e.opens>0)o++;if(e.clicked_at||e.clicks>0)c++;if(e.replied_at)r++;});
+            });
+            return {tag,s,o,c,r};
+          });
+          return multiBarCfg(stats.map(x=>x.tag),[
+            {label:'Sent',data:stats.map(x=>x.s)},
+            {label:'Opened',data:stats.map(x=>x.o)},
+            {label:'Clicked',data:stats.map(x=>x.c)},
+            {label:'Replied',data:stats.map(x=>x.r)}
+          ]);
+        }
+        if (type==='Top tag x workflow'){
+          // Quick ranked read: which (tag, workflow) pairing is actually
+          // engaged, by reply rate. Same barCfg('h') pattern as Top Leads -
+          // one metric, one ranked list, no matrix/heatmap UI.
+          const tagCounts2={};
+          scoped.forEach(c=>(c.tags||'').split(',').forEach(t=>{t=t.trim().toLowerCase();
+            if(t&&t.length>2&&!t.startsWith('deal:')&&!t.startsWith('archived'))tagCounts2[t]=(tagCounts2[t]||0)+1;}));
+          const topTags2=Object.entries(tagCounts2).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+          const byEmail2={};
+          emails.forEach(e=>{const k=(e.to||'').toLowerCase(); if(!k)return; (byEmail2[k]=byEmail2[k]||[]).push(e);});
+          function classify(camp){
+            camp=camp||'';
+            if(camp==='user-generated')return 'User';
+            if(camp==='nurture')return 'Nurture';
+            if(/^wf:template:/.test(camp))return 'Template';
+            if(camp==='vvcampaign')return 'VV Campaign';
+            if(camp==='Lead Magnet Drip'||/^leadmagnet/i.test(camp))return 'Lead Magnet';
+            if(camp==='Newsletter Campaign')return 'Newsletter';
+            return 'Other';
+          }
+          const combos={};
+          topTags2.forEach(tag=>{
+            scoped.forEach(ct=>{
+              const ctags=(ct.tags||'').toLowerCase().split(',').map(x=>x.trim());
+              if(!ctags.includes(tag))return;
+              const es=byEmail2[(ct.email||'').toLowerCase()]||[];
+              es.forEach(e=>{
+                const wfk=classify(e.campaign);
+                const key=tag+' — '+wfk;
+                if(!combos[key])combos[key]={s:0,r:0};
+                combos[key].s++; if(e.replied_at)combos[key].r++;
+              });
+            });
+          });
+          const ranked=Object.entries(combos).filter(([k,v])=>v.s>=3)
+            .map(([k,v])=>({k,pct:v.r*100/v.s}))
+            .sort((a,b)=>b.pct-a.pct).slice(0,8);
+          return barCfg(ranked.map(x=>x.k),ranked.map(x=>+x.pct.toFixed(1)),'Reply rate %','h');
+        }
+        const counts={};
+        scoped.forEach(c=>(c.tags||'').split(',').forEach(t=>{t=t.trim().toLowerCase();if(!t||t.length<2)return;
+          const isDeal=t.startsWith('deal:');
+          if(t.startsWith('archived'))return;
+          if(type==='Deal tags'?isDeal:!isDeal)counts[t]=(counts[t]||0)+1;}));
+        const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10);
+        return barCfg(top.map(x=>x[0]),top.map(x=>x[1]),'Contacts');
+      }},
+    // 7. MEETINGS — over time / by status
+    { key:'meetings', title:'Meetings', types:['Over time','By status'],
+      build(type){
+        if (type==='By status'){
+          const s={};meets.forEach(m=>{const k=m.status||'scheduled';s[k]=(s[k]||0)+1;});
+          return doughnutCfg(Object.keys(s),Object.values(s));
+        }
+        const b=bucketByDay(meets,m=>m.start_at);
+        return lineCfg(b.labels,b.counts,'Meetings');
+      }},
+    // 8. TOP LEADS — most engaged contacts (opens+clicks+replies)
+    { key:'topleads', title:'Top Leads', types:['By engagement','By emails opened'],
+      build(type){
+        const ranked=scoped.map(c=>({
+          name:c.name||c.email||'—',
+          eng:(c.num_emails_opened||0)+(c.num_links_clicked||0)*2+(c.last_responded?5:0),
+          opened:c.num_emails_opened||0
+        }));
+        const key=type==='By emails opened'?'opened':'eng';
+        const top=ranked.sort((a,b)=>b[key]-a[key]).slice(0,8).filter(x=>x[key]>0);
+        return barCfg(top.map(x=>x.name),top.map(x=>x[key]),type==='By emails opened'?'Opens':'Engagement score','h');
+      }},
+    // 9. PAGES — views vs conversions / subscribers
+    { key:'pages', title:'Landing Pages', types:['Views vs conversions','Subscribers'],
+      build(type){
+        const pages=allPages.slice(0,8);
+        if (type==='Subscribers'){
+          return barCfg(pages.map(p=>p.name||'page'),pages.map(p=>p.subscribers||0),'Subscribers');
+        }
+        return multiBarCfg(pages.map(p=>p.name||'page'),
+          [{label:'Views',data:pages.map(p=>p.views||0)},
+           {label:'Conversions',data:pages.map(p=>p.conversions||0)}]);
+      }},
+    // 10. ADS — spend/impressions/conversions by platform, funnel
+    { key:'ads', title:'Ads', types:['Funnel','By platform','Conversions over time'],
+      build(type){
+        const ads=allAds.filter(a=>inWindow(a.created_at));
+        if (type==='By platform'){
+          const p={};ads.forEach(a=>{const k=a.platform||'other';p[k]=(p[k]||0)+(a.spend||0);});
+          return barCfg(Object.keys(p),Object.values(p),'Spend ($)');
+        }
+        if (type==='Conversions over time'){
+          const b=bucketByDay(ads,a=>a.created_at);
+          // sum conversions per bucket instead of count
+          const { start,end }=getWindow();const step=(end-start)/86400000>92?7:1;
+          const sums=new Array(b.labels.length).fill(0);
+          ads.forEach(a=>{const dt=new Date(a.created_at);if(isNaN(dt))return;
+            const idx=Math.min(sums.length-1,Math.floor((dt-start)/(step*86400000)));
+            if(idx>=0)sums[idx]+=(a.conversions||0);});
+          return lineCfg(b.labels,sums,'Conversions');
+        }
+        const imp=ads.reduce((s,a)=>s+(a.impressions||0),0);
+        const clk=ads.reduce((s,a)=>s+(a.clicks||0),0);
+        const cnv=ads.reduce((s,a)=>s+(a.conversions||0),0);
+        const mtg=ads.reduce((s,a)=>s+(a.meetings_booked||0),0);
+        return barCfg(['Impressions','Clicks','Conversions','Meetings'],[imp,clk,cnv,mtg],'Ads');
+      }}
+  ];
+}
+
+// Chart.js config builders
+const baseOpts = (extra={}) => ({
+  responsive:true, maintainAspectRatio:false,
+  plugins:{ legend:{ display:false } },
+  scales:{ y:{ beginAtZero:true, ticks:{ font:{size:10} } }, x:{ ticks:{ font:{size:10}, maxRotation:45, minRotation:0 } } },
+  ...extra
+});
+function lineCfg(labels,data,label){
+  return { type:'line', data:{ labels, datasets:[{ label, data, borderColor:'#0A3161', backgroundColor:'rgba(10,49,97,0.1)', fill:true, tension:0.3, pointRadius:2 }] }, options:baseOpts() };
+}
+function barCfg(labels,data,label,dir){
+  return { type:'bar', data:{ labels, datasets:[{ label, data, backgroundColor:labels.map((_,i)=>VV_COLORS[i%VV_COLORS.length]) }] },
+    options:baseOpts(dir==='h'?{ indexAxis:'y' }:{}) };
+}
+function multiBarCfg(labels,datasets){
+  return { type:'bar', data:{ labels, datasets:datasets.map((d,i)=>({ ...d, backgroundColor:VV_COLORS[i%VV_COLORS.length] })) },
+    options:baseOpts({ plugins:{ legend:{ display:true, labels:{ font:{size:10} } } } }) };
+}
+function doughnutCfg(labels,data){
+  return { type:'doughnut', data:{ labels, datasets:[{ data, backgroundColor:labels.map((_,i)=>VV_COLORS[i%VV_COLORS.length]) }] },
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{ font:{size:10}, boxWidth:12 } } } } };
+}
+
+function renderAnalytics() {
+  const grid = document.getElementById('analyticsGrid');
+  if (!grid) return;
+  document.getElementById('analyticsLabel').textContent = `${tagLabel()} · ${windowLabel()}`;
+  const sections = analyticsSections();
+
+  // Build the boxes once (structure), then paint each canvas.
+  if (grid.dataset.built !== '1') {
+    grid.innerHTML = sections.map(s => {
+      const opts = s.types.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+      return `<div class="analytics-box">
+        <h4>${esc(s.title)}<select onchange="onChartTypeChange('${s.key}', this.value)">${opts}</select></h4>
+        <div class="analytics-canvas-wrap"><canvas id="chart-${s.key}"></canvas></div>
+      </div>`;
+    }).join('');
+    grid.dataset.built = '1';
+  }
+  sections.forEach(s => {
+    const type = chartChoice[s.key] || s.types[0];
+    try {
+      const cfg = s.build(type);
+      const hasData = cfg && cfg.data && cfg.data.datasets.some(d => (d.data||[]).some(v => v>0));
+      if (!hasData) {
+        if (chartInstances['chart-'+s.key]) { chartInstances['chart-'+s.key].destroy(); delete chartInstances['chart-'+s.key]; }
+        const wrap = document.querySelector(`#chart-${s.key}`)?.parentElement;
+        if (wrap) wrap.innerHTML = `<div class="analytics-empty">No ${s.title.toLowerCase()} data in this scope.</div>`;
+        return;
+      }
+      // ensure canvas exists (may have been replaced by empty message)
+      const wrap = document.getElementById('chart-'+s.key)?.parentElement
+                 || document.querySelector(`.analytics-box h4 select[onchange*="'${s.key}'"]`)?.closest('.analytics-box')?.querySelector('.analytics-canvas-wrap');
+      if (wrap && !document.getElementById('chart-'+s.key)) wrap.innerHTML = `<canvas id="chart-${s.key}"></canvas>`;
+      drawChart('chart-'+s.key, cfg);
+    } catch(e) { console.warn('chart '+s.key+' failed', e); }
+  });
+}
+
+function onChartTypeChange(key, type) {
+  chartChoice[key] = type;
+  renderAnalytics();
+}
+
+// ─── FOCUS NOW: surface top recommendations at the top of the page ──
+function renderFocusNow() {
+  const card = document.getElementById('focusNowCard');
+  const el = document.getElementById('focusNow');
+  if (!card || !el) return;
+  const impactColor = i => ({ critical:'#dc2626', high:'#ef4444', medium:'#f59e0b', low:'#22c55e' }[i] || '#64748b');
+  let items = [];
+
+  // Prefer AI feedback's top_5_actions (freshest strategic guidance)
+  if (userAifeedback && Array.isArray(userAifeedback.top_5_actions) && userAifeedback.top_5_actions.length) {
+    items = userAifeedback.top_5_actions.slice(0, 5).map(a => ({
+      title: a.action || '—', why: a.why || '', impact: a.impact || 'medium'
+    }));
+  } else {
+    // Fallback: highest-score open actions across active plans
+    const active = allPlans.filter(p => p.status === 'active');
+    const open = active.flatMap(p => safeJSON(p.plan)
+      .filter(a => a.status !== 'completed')
+      .map(a => ({ title: a.action || a.action_id || '—', why: a.why || a.blocker || '', impact: a.impact || 'medium', score: a.score || 0 })));
+    items = open.sort((a, b) => b.score - a.score).slice(0, 5);
+  }
+
+  if (!items.length) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  el.innerHTML = items.map((a, i) => `
+    <div class="focus-now-item">
+      <div class="focus-now-rank">${i + 1}</div>
+      <div class="focus-now-body">
+        <div class="fn-title">${esc(a.title)}</div>
+        ${a.why ? `<div class="fn-why">${esc(a.why)}</div>` : ''}
+      </div>
+      <span class="focus-now-badge" style="background:${impactColor(a.impact)};">${esc((a.impact || 'med').toUpperCase())}</span>
+    </div>
+  `).join('');
+}
+
+// Reuses the identical scoring logic Plans-Generate uses server-side, so the
+// ranking here always matches what the weekly strategic plan considers "hot".
+function contactScore(c) {
+  const s = c.scores;
+  if (s && typeof s === 'object') {
+    if (typeof s.score === 'number') return s.score;
+    const vals = Object.values(s).filter(v => typeof v === 'number');
+    if (vals.length) return Math.max(...vals) * 10;
+  }
+  if (c.close_probability != null) { const n = Number(c.close_probability); if (!isNaN(n)) return n; }
+  return 0;
+}
+function renderTopProspects() {
+  const card = document.getElementById('topProspectsCard');
+  const el = document.getElementById('topProspects');
+  if (!card || !el) return;
+  const ranked = allContacts
+    .map(c => ({ c, score: contactScore(c) }))
+    .filter(x => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 10);
+  if (!ranked.length) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  el.innerHTML = ranked.map((x, i) => {
+    const c = x.c;
+    const why = c.conversion_tips ? `<div class="fn-why" style="cursor:pointer;" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none';">▸ Why</div><div style="display:none;font-size:13px;color:#64748b;margin-top:4px;">${esc(c.conversion_tips)}</div>` : '';
+    return `
+    <div class="focus-now-item">
+      <div class="focus-now-rank">${i + 1}</div>
+      <div class="focus-now-body">
+        <div class="fn-title">${esc(c.name || 'Unknown')}${c.company ? ' · ' + esc(c.company) : ''}</div>
+        ${c.next_steps ? `<div class="fn-why">${esc(c.next_steps)}</div>` : ''}
+        ${why}
+      </div>
+      <span class="focus-now-badge" style="background:${x.score >= 70 ? '#22c55e' : x.score >= 40 ? '#f59e0b' : '#64748b'};">${Math.round(x.score)}%</span>
+    </div>
+  `; }).join('');
+}
+
+// ─── AI SDR Channels panel ──────────────────────────────
+const AISDR_SIMPLE_CHANNELS = [
+  { key: 'email', label: 'Email' },
+  { key: 'calls', label: 'AI Calls' },
+  { key: 'sms', label: 'SMS' },
+  { key: 'campaigns', label: 'Campaigns' },
+  { key: 'websites', label: 'Websites / Pages' },
+  { key: 'social', label: 'Social Posts' },
+  { key: 'images', label: 'Images' },
+  { key: 'videos', label: 'Videos' },
+  { key: 'presentations', label: 'Presentations' }
+];
+let aisdrChannelsLoaded = false;
+let currentAisdrChannels = null;
+let currentSendMode = 'draft';
+
+function toggleAisdrChannelsPanel() {
+  const body = document.getElementById('aisdrChannelsBody');
+  const icon = document.getElementById('aisdrChannelsToggleIcon');
+  const opening = body.style.display === 'none';
+  body.style.display = opening ? 'block' : 'none';
+  icon.textContent = opening ? '▾' : '▸';
+  if (opening && !aisdrChannelsLoaded) { loadAisdrChannels(); aisdrChannelsLoaded = true; }
+}
+
+function renderAisdrChannelsList() {
+  const c = currentAisdrChannels || {};
+  const listEl = document.getElementById('aisdrChannelsList');
+  const rowStyle = 'display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid #e2e8f0;border-radius:8px;';
+  let html = '';
+  AISDR_SIMPLE_CHANNELS.forEach(ch => {
+    const on = c[ch.key] !== false;
+    html += `<div style="${rowStyle}">
+      <span>${esc(ch.label)}</span>
+      <label style="position:relative;display:inline-block;width:44px;height:24px;">
+        <input type="checkbox" data-channel="${ch.key}" class="aisdr-toggle" ${on ? 'checked' : ''} style="opacity:0;width:0;height:0;">
+        <span class="aisdr-slider" style="position:absolute;cursor:pointer;inset:0;background:${on ? '#16a34a' : '#cbd5e1'};border-radius:24px;transition:0.2s;"></span>
+      </label>
+    </div>`;
+  });
+  const ads = c.ads || { enabled: true, min_daily_spend: 10, max_daily_spend: 50 };
+  html += `<div style="${rowStyle}flex-direction:column;align-items:stretch;gap:8px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <span>Ads</span>
+      <label style="position:relative;display:inline-block;width:44px;height:24px;">
+        <input type="checkbox" id="aisdrAdsEnabled" ${ads.enabled !== false ? 'checked' : ''} style="opacity:0;width:0;height:0;">
+        <span class="aisdr-slider" style="position:absolute;cursor:pointer;inset:0;background:${ads.enabled !== false ? '#16a34a' : '#cbd5e1'};border-radius:24px;transition:0.2s;"></span>
+      </label>
+    </div>
+    <div style="display:flex;gap:12px;font-size:13px;color:#64748b;">
+      <label>Min daily spend $<input type="number" id="aisdrAdsMin" value="${ads.min_daily_spend||0}" min="0" style="width:70px;margin-left:4px;padding:4px;border:1px solid #cbd5e1;border-radius:6px;"></label>
+      <label>Max daily spend $<input type="number" id="aisdrAdsMax" value="${ads.max_daily_spend||0}" min="0" style="width:70px;margin-left:4px;padding:4px;border:1px solid #cbd5e1;border-radius:6px;"></label>
+    </div>
+  </div>`;
+  html += `<div style="${rowStyle}border-color:#f59e0b;">
+    <span>AI emails/SMS go live <span style="font-size:11px;color:#94a3b8;">(off = draft only, review before sending)</span></span>
+    <label style="position:relative;display:inline-block;width:44px;height:24px;">
+      <input type="checkbox" id="aisdrSendMode" ${currentSendMode === 'live' ? 'checked' : ''} style="opacity:0;width:0;height:0;">
+      <span class="aisdr-slider" style="position:absolute;cursor:pointer;inset:0;background:${currentSendMode === 'live' ? '#16a34a' : '#cbd5e1'};border-radius:24px;transition:0.2s;"></span>
+    </label>
+  </div>`;
+  listEl.innerHTML = html;
+  document.querySelectorAll('.aisdr-toggle').forEach(input => {
+    input.addEventListener('change', function() {
+      this.nextElementSibling.style.background = this.checked ? '#16a34a' : '#cbd5e1';
+    });
+  });
+  const adsToggle = document.getElementById('aisdrAdsEnabled');
+  if (adsToggle) adsToggle.addEventListener('change', function() {
+    this.nextElementSibling.style.background = this.checked ? '#16a34a' : '#cbd5e1';
+  });
+  const sendModeToggle = document.getElementById('aisdrSendMode');
+  if (sendModeToggle) sendModeToggle.addEventListener('change', function() {
+    this.nextElementSibling.style.background = this.checked ? '#16a34a' : '#cbd5e1';
+  });
+}
+
+async function loadAisdrChannels() {
+  try {
+    const { data, error } = await sb.from('users').select('aisdr_channels, aiemail_send_mode').eq('email', CUSTOMER_ID).single();
+    if (error) throw error;
+    currentAisdrChannels = (data && data.aisdr_channels) || {};
+    currentSendMode = (data && data.aiemail_send_mode) || 'draft';
+    renderAisdrChannelsList();
+  } catch (e) {
+    console.error('[loadAisdrChannels]', e);
+    toast('Could not load channel settings', 'error');
+  }
+}
+
+async function saveAisdrChannels() {
+  const updated = {};
+  AISDR_SIMPLE_CHANNELS.forEach(ch => {
+    const input = document.querySelector('.aisdr-toggle[data-channel="' + ch.key + '"]');
+    updated[ch.key] = input ? input.checked : true;
+  });
+  updated.ads = {
+    enabled: document.getElementById('aisdrAdsEnabled').checked,
+    min_daily_spend: Number(document.getElementById('aisdrAdsMin').value) || 0,
+    max_daily_spend: Number(document.getElementById('aisdrAdsMax').value) || 0
+  };
+  const sendModeInput = document.getElementById('aisdrSendMode');
+  const newSendMode = sendModeInput && sendModeInput.checked ? 'live' : 'draft';
+  try {
+    const { error } = await sb.from('users').update({ aisdr_channels: updated, aiemail_send_mode: newSendMode }).eq('email', CUSTOMER_ID);
+    if (error) throw error;
+    currentAisdrChannels = updated;
+    currentSendMode = newSendMode;
+    toast('Channel settings saved', 'success');
+  } catch (e) {
+    console.error('[saveAisdrChannels]', e);
+    toast('Could not save channel settings', 'error');
+  }
+}
+
+// ─── Experiments panel ─────────────────────────────────
+let experimentsLoaded = false;
+
+async function runExperimentCycle() {
+  const btn = document.getElementById('runExperimentBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Running... (takes a few minutes)';
+  try {
+    const resp = await fetch('https://victoryvision.app.n8n.cloud/webhook/experiments/design-now', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    if (!resp.ok) throw new Error('Request failed: ' + resp.status);
+    toast('Experiment cycle finished — refreshing results', 'success');
+    experimentsLoaded = false;
+    loadExperiments();
+  } catch (e) {
+    console.error('[runExperimentCycle]', e);
+    toast('Could not complete experiment cycle', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '▶ Run Experiment Cycle Now';
+  }
+}
+
+function toggleExperimentsPanel() {
+  const body = document.getElementById('experimentsBody');
+  const icon = document.getElementById('experimentsToggleIcon');
+  const opening = body.style.display === 'none';
+  body.style.display = opening ? 'block' : 'none';
+  icon.textContent = opening ? '▾' : '▸';
+  if (opening && !experimentsLoaded) { loadExperiments(); experimentsLoaded = true; }
+}
+// Group outreach experiments: contacts split by tag group (Stuy / West Point / Marines x finance /
+// professional services), each assigned an email type (arm). Counts are contacts, not emails;
+// clicks are human clicks only (security-scanner clicks are excluded).
+function renderGroupExperiments(list) {
+  const el = document.getElementById('experimentsGroups');
+  if (!el) return;
+  if (!list.length) { el.innerHTML = ''; return; }
+  const ARM = { ug: 'User generated', vv: 'VV campaign', tpl: 'Template' };
+  const pct = (n, d) => d > 0 ? Math.round((n / d) * 100) + '%' : '–';
+  el.innerHTML = list.map(x => {
+    const rows = x.rows || [];
+    const byGroup = (x.weights && x.weights.by_group) || {};
+    const def = (x.weights && x.weights.default) || {};
+    const labels = x.groups || {};
+    const armCards = (x.by_arm || []).map(a => `<div style="flex:1;min-width:150px;padding:12px;border:1px solid #e2e8f0;border-radius:10px;">
+        <div style="font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:0.05em;">${esc(ARM[a.arm] || a.arm)}</div>
+        <div style="font-size:22px;font-weight:700;color:#0A3161;">${a.enrolled}</div>
+        <div style="font-size:12px;color:#64748b;">${a.replied} replied (${pct(a.replied, a.emailed)}) · ${a.meetings} meetings · ${a.joined} joined</div>
+      </div>`).join('');
+    const th = 'style="text-align:left;padding:6px 8px;font-size:12px;color:#64748b;font-weight:600;border-bottom:1px solid #e2e8f0;white-space:nowrap;"';
+    const td = 'style="padding:6px 8px;font-size:13px;border-bottom:1px solid #f1f5f9;white-space:nowrap;"';
+    let lastGrp = '';
+    const body = rows.map(r => {
+      const w = (byGroup[r.grp] || def)[r.arm];
+      const first = r.grp !== lastGrp; lastGrp = r.grp;
+      return `<tr>
+        <td ${td}>${first ? esc(labels[r.grp] || r.grp) : ''}</td>
+        <td ${td}>${esc(ARM[r.arm] || r.arm)}</td>
+        <td ${td}>${w != null ? Math.round(w * 100) + '%' : '–'}</td>
+        <td ${td}>${r.enrolled}${r.waiting ? ` <span style="color:#94a3b8;">(+${r.waiting} queued)</span>` : ''}</td>
+        <td ${td}>${r.emailed}</td>
+        <td ${td}>${r.replied} <span style="color:#94a3b8;">${pct(r.replied, r.emailed)}</span></td>
+        <td ${td}>${r.meetings}</td>
+        <td ${td}>${r.clicked}</td>
+        <td ${td}>${r.visited}</td>
+        <td ${td}>${r.joined}</td>
+      </tr>`;
+    }).join('');
+    return `<div style="margin-bottom:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+        <div style="font-weight:700;font-size:16px;">${esc(x.name || 'Group experiment')}</div>
+        <div style="font-size:12px;color:#94a3b8;">${esc(x.outcome || '')} · updated ${esc(String(x.generated_at || '').slice(0, 16).replace('T', ' '))} UTC</div>
+      </div>
+      <div style="font-size:12px;color:#64748b;margin:4px 0 12px;">Each new contact in a group gets one email type. Split = share of new contacts each type gets; the AI reviews results every Monday and shifts the split toward what works (never below 20%). Clicks count real people only.</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;">${armCards}</div>
+      <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;">
+        <thead><tr><th ${th}>Group</th><th ${th}>Email type</th><th ${th}>Split</th><th ${th}>Enrolled</th><th ${th}>Emailed</th><th ${th}>Replied</th><th ${th}>Meetings</th><th ${th}>Clicked</th><th ${th}>Visited page</th><th ${th}>Joined</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table></div>
+      ${x.lessons ? `<div style="font-size:12px;margin-top:10px;background:#fffbeb;padding:8px 10px;border-radius:6px;white-space:pre-wrap;"><b>AI review notes:</b> ${esc(String(x.lessons).slice(-1200))}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+async function loadExperiments() {
+  // 2026-10-14: show a loading line right away; the panel used to stay blank until the endpoint answered.
+  const gEl = document.getElementById('experimentsGroups');
+  if (gEl && !gEl.innerHTML.trim()) gEl.innerHTML = '<p style="color:#64748b;font-size:13px;">Loading experiment results…</p>';
+  try {
+    const res = await fetch(N8N + '/experiments/summary', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customer_id: CUSTOMER_ID })
+    });
+    const data = await res.json();
+    if (!data || !data.success) { if (gEl) gEl.innerHTML = '<p style="color:#b91c1c;font-size:13px;">Could not load experiment results. Close and reopen this panel to retry.</p>'; experimentsLoaded = false; return; }
+    renderGroupExperiments(data.group_experiments || []);
+
+    const w = data.windows || {};
+    const windowsEl = document.getElementById('experimentsWindows');
+    function windowCard(label, stats) {
+      stats = stats || { total: 0, by_outcome: {} };
+      const won = stats.by_outcome.won || 0;
+      const pending = stats.by_outcome.pending || 0;
+      return `<div style="flex:1;min-width:140px;padding:14px;border:1px solid #e2e8f0;border-radius:10px;">
+        <div style="font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:0.05em;">${label}</div>
+        <div style="font-size:24px;font-weight:700;color:#0A3161;">${stats.total}</div>
+        <div style="font-size:12px;color:#64748b;">${won} won · ${pending} pending</div>
+      </div>`;
+    }
+    windowsEl.innerHTML = windowCard('Last 90 days', w.d90) + windowCard('Last 180 days', w.d180) + windowCard('Last 360 days', w.d360);
+
+    const combosEl = document.getElementById('experimentsCombos');
+    const combos = data.combos || [];
+    if (!combos.length) { combosEl.innerHTML = '<p style="color:#64748b;">No experiments yet.</p>'; return; }
+    // Real, nested rendering: each experiment thread (workflow_combo) is one
+    // collapsible group showing aggregate results, and expanding it reveals
+    // every dated run underneath - hypothesis, steps taken, and outcome - so
+    // hypothesis -> actions -> results over time is visible in one place.
+    combosEl.innerHTML = combos.map((c, ci) => {
+      const winRate = c.total > 0 ? Math.round((c.won / c.total) * 100) : 0;
+      const typeLabel = (c.experiment_type || '').replace(/_/g, ' ');
+      const groupId = 'expGroup' + ci;
+      const runsHtml = (c.runs || []).map(run => {
+        const statusColor = run.outcome === 'won' ? '#16a34a' : run.outcome === 'nurture_exit' ? '#94a3b8' : run.outcome === 'converting' ? '#0A3161' : '#d97706';
+        const dispatchList = (run.dispatch || []).join(' → ');
+        // Real per-step status, from Check Step Results against the actual backend
+        // tables - answers concretely which campaign/page was made, how many real
+        // leads a lookalike found, whether anything actually sent.
+        const stepsHtml = (run.steps || []).map(s => {
+          const sColor = s.status === 'completed' ? '#16a34a' : s.status === 'in_progress' ? '#d97706' : s.status === 'failed' ? '#dc2626' : '#94a3b8';
+          const rd = !s.result_data ? '' : (typeof s.result_data === 'string' ? s.result_data : Object.entries(s.result_data).map(([k,v]) => k.replace(/_/g,' ') + ': ' + (v && typeof v === 'object' ? JSON.stringify(v) : v)).join(', '));
+          return `<div style="font-size:11px;margin-top:3px;padding-left:8px;border-left:2px solid ${sColor};">
+            <span style="color:${sColor};font-weight:600;text-transform:uppercase;">${esc(s.status || 'pending')}</span>
+            <span style="color:#475569;"> ${esc(s.step_name || s.workflow_name || '')}</span>
+            ${rd ? `<div style="color:#94a3b8;">${esc(rd)}</div>` : ''}
+          </div>`;
+        }).join('');
+        const suggestionsHtml = (run.next_experiment_suggestions || []).length
+          ? `<div style="font-size:12px;margin-top:6px;"><b>Next-experiment candidates:</b><ul style="margin:4px 0 0 18px;padding:0;">${run.next_experiment_suggestions.map(s => `<li>${esc(s.workflow_combo || '')} - ${esc(s.hypothesis || '')}</li>`).join('')}</ul></div>`
+          : '';
+        return `<div style="padding:12px;margin-top:8px;border:1px solid #e2e8f0;border-radius:8px;background:#fafbfc;">
+          <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;">
+            <div style="font-size:12px;color:#64748b;font-weight:600;">${esc(run.date || '')}</div>
+            <div style="font-size:11px;color:${statusColor};text-transform:uppercase;font-weight:600;white-space:nowrap;">${esc(run.outcome || '')}</div>
+          </div>
+          ${dispatchList ? `<div style="font-size:12px;color:#94a3b8;margin-top:4px;">Steps: ${esc(dispatchList)}</div>` : ''}
+          ${stepsHtml ? `<div style="margin-top:6px;">${stepsHtml}</div>` : ''}
+          ${run.hypothesis ? `<div style="font-size:12px;color:#64748b;margin-top:6px;font-style:italic;">Hypothesis: ${esc(run.hypothesis)}</div>` : ''}
+          ${run.explanation ? `<div style="font-size:13px;margin-top:6px;">${esc(run.explanation)}</div>` : ''}
+          ${run.lessons_learned ? `<div style="font-size:12px;margin-top:6px;background:#fffbeb;padding:6px 8px;border-radius:6px;"><b>Lesson learned:</b> ${esc(run.lessons_learned)}</div>` : ''}
+          ${(run.victories_linked || []).length ? `<div style="font-size:12px;margin-top:6px;color:#16a34a;"><b>Victories:</b> ${run.victories_linked.length} linked</div>` : ''}
+          ${suggestionsHtml}
+        </div>`;
+      }).join('');
+      return `<div style="padding:12px 0;border-bottom:1px solid #f1f5f9;">
+        <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="const el=document.getElementById('${groupId}');el.style.display=el.style.display==='none'?'block':'none';">
+          <div>
+            <div style="font-weight:600;">▸ ${esc(c.workflow_combo)}</div>
+            <div style="font-size:12px;color:#94a3b8;">${esc(typeLabel)}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:13px;">${c.total} run${c.total===1?'':'s'} · ${c.won} won · ${c.nurture_exit} exited · ${c.pending} pending</div>
+            ${c.won > 0 ? `<div style="font-size:12px;color:#16a34a;">${winRate}% win rate</div>` : ''}
+          </div>
+        </div>
+        <div id="${groupId}" style="display:none;">${runsHtml}</div>
+      </div>`;
+    }).join('');
+  } catch (e) {
+    console.error('[loadExperiments]', e);
+    if (gEl && /Loading experiment results/.test(gEl.innerHTML)) gEl.innerHTML = '<p style="color:#b91c1c;font-size:13px;">Could not load experiment results. Close and reopen this panel to retry.</p>';
+    experimentsLoaded = false;
+  }
+}
+async function addExperimentIdea() {
+  const idea = document.getElementById('newExperimentIdea').value.trim();
+  const notes = document.getElementById('newExperimentNotes').value.trim();
+  if (!idea) { toast('Enter an experiment idea first', 'error'); return; }
+  try {
+    const res = await fetch(N8N + '/experiments/add', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customer_id: CUSTOMER_ID, idea, notes })
+    });
+    const data = await res.json();
+    if (data && data.success) {
+      document.getElementById('newExperimentIdea').value = '';
+      document.getElementById('newExperimentNotes').value = '';
+      toast('Experiment added', 'success');
+      experimentsLoaded = false;
+      loadExperiments();
+      experimentsLoaded = true;
+    } else {
+      toast('Could not add experiment', 'error');
+    }
+  } catch (e) { console.error('[addExperimentIdea]', e); toast('Error adding experiment', 'error'); }
+}
+
+// ─── Master render ─────────────────────────────────────
+function renderAll() {
+  renderFocusNow();
+  renderTopProspects();
+  loadSdrReview();
+  renderStats();
+  renderFunnel();
+  renderAnalytics();
+  renderInsights();
+  renderAttribution();
+  renderTimeline();
+  renderPlans();
+}
+
+async function refreshAll() {
+  toast('Refreshing…', 'info');
+  await loadAllData();
+  populateMasterTagDropdown();
+  updateSummary();
+  renderAll();
+}
+
+// ─── Init ──────────────────────────────────────────────
+async function init() {
+  document.getElementById('authLoading').style.display = 'flex';
+  if (!await checkAuth()) { window.location.href = 'login.html'; return; }
+  document.getElementById('authLoading').style.display = 'none';
+  
+  await Promise.all([loadUser(), loadAllData()]);
+  populateMasterTagDropdown();
+  
+  // Honor URL param ?tag=...&window=...
+  const params = new URLSearchParams(location.search);
+  if (params.get('tag')) {
+    masterTag = params.get('tag');
+    document.getElementById('masterTag').value = masterTag;
+  }
+  if (params.get('window')) {
+    setTimeWindow(params.get('window'));
+  }
+  
+  // Wire up time pills
+  document.querySelectorAll('.time-pill').forEach(p => {
+    p.addEventListener('click', () => setTimeWindow(p.dataset.w));
+  });
+  document.getElementById('sdrToggle').addEventListener('change', e => toggleSdr(e.target.checked));
+  
+  updateSummary();
+  renderAll();
+}
+
+window.addEventListener('DOMContentLoaded', init);
+window.onMasterTagChange = onMasterTagChange;
+window.applyCustomRange = applyCustomRange;
+window.refreshAll = refreshAll;
+window.loadPlans = loadPlans;
+window.requestNewPlan = requestNewPlan;
+window.sendWeeklyEmail = sendWeeklyEmail;
+window.togglePlan = togglePlan;
+window.editPlanDescription = editPlanDescription;
+window.executePlan = executePlan;
+window.markActionComplete = markActionComplete;
+window.editAction = editAction;
+window.removeActionLocal = removeActionLocal;
+window.addAction = addAction;
+window.savePlanActions = savePlanActions;
+window.runAction = runAction;
+window.requestNewFeedback = requestNewFeedback;
+window.sendChat = sendChat;
+window.suggestChat = suggestChat;
+window.onChartTypeChange = onChartTypeChange;
+</script>
+<script src="/gold-path.js?v=1" defer></script>
+<script src="/victory-bot.js?v=1" defer></script>
+</body>
+</html>
