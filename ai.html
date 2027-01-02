@@ -261,6 +261,14 @@
       <button class="chip" data-days="7" onclick="setDays(7)">7 days</button>
       <button class="chip on" data-days="30" onclick="setDays(30)">30 days</button>
       <button class="chip" data-days="90" onclick="setDays(90)">90 days</button>
+      <button class="chip" data-days="365" onclick="setDays(365)">12 months</button>
+      <button class="chip" data-days="custom" onclick="toggleCustom()">Custom dates</button>
+      <span id="customRange" class="hidden" style="display:inline-flex;gap:6px;align-items:center">
+        <input type="date" id="rangeFrom" style="border:1px solid #c9d1dd;border-radius:6px;padding:3px 6px;font:inherit;font-size:12.5px">
+        <span class="muted">to</span>
+        <input type="date" id="rangeTo" style="border:1px solid #c9d1dd;border-radius:6px;padding:3px 6px;font:inherit;font-size:12.5px">
+        <button class="primary sm" onclick="applyCustom()">Apply</button>
+      </span>
       <span class="sep"></span>
       <span class="muted" id="resultsAsOf"></span>
     </div>
@@ -381,6 +389,7 @@ async function boot() {
   TOKEN = session.access_token; ME = String(session.user.email || '').toLowerCase();
   document.getElementById('userEmail').textContent = ME;
   const since = safeLS(LAST_VISIT_KEY + ':' + ME);
+  restorePeriod(); markPeriodChips();
   await loadUser();
   renderGoal();
   loadMetrics(since);
@@ -633,17 +642,55 @@ async function sendChat() {
 }
 
 /* ---------- results ---------- */
+// Period for the Results tab: a preset (DAYS) or a custom range (RANGE = {from, to} as YYYY-MM-DD,
+// Eastern Time calendar days, set server-side). Remembered per user in this browser.
+let RANGE = null;
+function periodKey() { return 'vv_ai_period:' + ME; }
+function savePeriod() { safeLS(periodKey(), JSON.stringify(RANGE ? { range: RANGE } : { days: DAYS })); }
+function restorePeriod() {
+  try { const p = JSON.parse(safeLS(periodKey()) || 'null'); if (!p) return;
+    if (p.range && p.range.from && p.range.to) RANGE = p.range; else if (p.days) DAYS = Number(p.days) || 30;
+  } catch (e) {}
+}
+function markPeriodChips() {
+  document.querySelectorAll('[data-days]').forEach(b => b.classList.toggle('on', RANGE ? b.dataset.days === 'custom' : Number(b.dataset.days) === DAYS));
+  document.getElementById('customRange').classList.toggle('hidden', !RANGE && !document.getElementById('customRange').dataset.open);
+  if (RANGE) { document.getElementById('rangeFrom').value = RANGE.from; document.getElementById('rangeTo').value = RANGE.to; }
+}
+function periodLabel() {
+  if (RANGE) { const f = new Date(RANGE.from + 'T12:00:00'), t = new Date(RANGE.to + 'T12:00:00');
+    const o = { month: 'short', day: 'numeric', year: f.getFullYear() !== t.getFullYear() || f.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined };
+    return f.toLocaleDateString([], o) + ' to ' + t.toLocaleDateString([], o) + ' (ET)'; }
+  return DAYS === 365 ? 'last 12 months' : 'last ' + DAYS + ' days';
+}
 async function loadMetrics(since) {
-  const { data, error } = await sb.rpc('vv_ai_metrics', { p_days: DAYS, p_since: since || (METRICS && METRICS.since ? METRICS.since.at : null) });
+  const args = { p_days: DAYS, p_since: since || (METRICS && METRICS.since ? METRICS.since.at : null) };
+  if (RANGE) { args.p_from = RANGE.from; args.p_to = RANGE.to; }
+  const { data, error } = await sb.rpc('vv_ai_metrics', args);
   if (error) { toast('Could not load results: ' + error.message, true); return; }
   METRICS = data; renderSince();
   if (!document.getElementById('tab-results').classList.contains('hidden')) renderResults();
 }
-function setDays(d) { DAYS = d; document.querySelectorAll('[data-days]').forEach(b => b.classList.toggle('on', Number(b.dataset.days) === d)); loadMetrics(); }
+function setDays(d) { DAYS = d; RANGE = null; delete document.getElementById('customRange').dataset.open; savePeriod(); markPeriodChips(); loadMetrics(); }
+function toggleCustom() {
+  const cr = document.getElementById('customRange');
+  if (cr.dataset.open) delete cr.dataset.open; else cr.dataset.open = '1';
+  if (!RANGE) { const t = new Date(), f = new Date(Date.now() - DAYS * 864e5);
+    const iso = (x) => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+    document.getElementById('rangeFrom').value = document.getElementById('rangeFrom').value || iso(f);
+    document.getElementById('rangeTo').value = document.getElementById('rangeTo').value || iso(t); }
+  cr.classList.toggle('hidden', !cr.dataset.open && !RANGE);
+}
+function applyCustom() {
+  const f = document.getElementById('rangeFrom').value, t = document.getElementById('rangeTo').value;
+  if (!f || !t) { toast('Pick both a start and an end date', true); return; }
+  if (f > t) { toast('The start date is after the end date', true); return; }
+  RANGE = { from: f, to: t }; savePeriod(); markPeriodChips(); loadMetrics();
+}
 function renderResults() {
   const m = METRICS; if (!m) return;
   const f = m.funnel || {}, p = m.pipeline || {};
-  document.getElementById('resultsAsOf').textContent = 'As of ' + when(m.as_of) + ' · last ' + m.days + ' days';
+  document.getElementById('resultsAsOf').textContent = periodLabel() + ' · deal values are as of today, ' + when(m.as_of);
   const k = [
     [num(m.emails_sent), 'Emails sent', num(f.contacted) + ' different people'],
     [num(f.replied), 'People who replied', pct(f.replied, f.contacted) + ' of people emailed'],
